@@ -480,12 +480,18 @@ async function instOpen(){const B=$('instB');$('instM').classList.remove('hide')
  if(wv)ok(0,'This looks like the browser inside another app (WhatsApp, Facebook, Gmail…). Open the address in Chrome itself.');
  if(and&&!chrome)ok(0,'Not Google Chrome. On Android, installing works best in Chrome.');
  if(desk)ok(0,'"Desktop site" seems to be on. Turn it off in Chrome (⋮ menu), then reload.');
- try{const lk=document.querySelector('link[rel=manifest]'),r=await fetch(lk.href,{cache:'no-store'}),m=await r.json(),ic=m.icons||[],has=n=>ic.some(x=>(x.sizes||'').split(' ').some(z=>{const w=parseInt(z);return w>=n})&&(!x.type||/png/.test(x.type)||/\.png/.test(x.src)));
-  ok(r.ok&&(m.name||m.short_name),'Manifest file found: '+esc(m.name||m.short_name||'(no name)'));ok(!!m.start_url,'Start page set: '+esc(m.start_url||'missing'));ok(['standalone','fullscreen','minimal-ui'].includes(m.display),'Display mode: '+esc(m.display||'missing')+' (needs standalone)');
+ ok(1,'Page address: <small>'+esc(location.href.slice(0,70))+'</small>');
+ const chk=async u=>{try{const r=await fetch(u,{cache:'no-store'});return{ok:r.ok,st:r.status,r}}catch(e){return{ok:0,st:0,err:String(e&&e.message||e)}}};
+ const lk=document.querySelector('link[rel=manifest]'),mr=await chk(lk?lk.href:'manifest.webmanifest');
+ if(!mr.ok)ok(0,mr.st?'The manifest file is <b>missing on the site</b> (error '+mr.st+'): <small>'+esc(lk?lk.href:'manifest.webmanifest')+'</small>. Upload <b>manifest.webmanifest</b> next to index.html.':'The manifest could not be loaded ('+esc(mr.err||'blocked')+'). Is the page opened from its web address?');
+ else{try{const m=await mr.r.json(),ic=m.icons||[],has=n=>ic.some(x=>(x.sizes||'').split(' ').some(z=>parseInt(z)>=n)&&(!x.type||/png/.test(x.type)||/\.png/.test(x.src)));
+  ok(m.name||m.short_name,'Manifest file found: '+esc(m.name||m.short_name||'(no name)'));ok(!!m.start_url,'Start page set: '+esc(m.start_url||'missing'));ok(['standalone','fullscreen','minimal-ui'].includes(m.display),'Display mode: '+esc(m.display||'missing')+' (needs standalone)');
   ok(has(192),'Icon 192×192 PNG listed');ok(has(512),'Icon 512×512 PNG listed');
-  for(const x of ic.slice(0,4)){try{const u=new URL(x.src,lk.href),q=await fetch(u,{cache:'no-store'});if(!q.ok)ok(0,'Icon file not found: '+esc(x.src))}catch(e){ok(0,'Icon cannot be loaded: '+esc(x.src))}}
- }catch(e){ok(0,'Could not read the manifest file (manifest.webmanifest). Is it uploaded next to index.html?')}
- ok(!!(navigator.serviceWorker&&navigator.serviceWorker.controller),'Offline helper (service worker) is running'+(navigator.serviceWorker&&navigator.serviceWorker.controller?'':'. Reload the page once while online.'));
+  for(const x of ic.slice(0,4)){const q=await chk(new URL(x.src,lk.href));if(!q.ok)ok(0,'Icon file missing on the site: '+esc(x.src))}
+ }catch(e){ok(0,'The manifest file is there but is not valid JSON. Replace it with the one I sent.')}}
+ const sw=await chk('sw.js');if(!sw.ok)ok(0,'sw.js is missing on the site (error '+(sw.st||'blocked')+'). Upload <b>sw.js</b> next to index.html.');
+ let regOk=0,regErr='';try{if(!('serviceWorker' in navigator))regErr='This browser has no offline helper support here.';else{let rg=await navigator.serviceWorker.getRegistration();if(!rg)rg=await navigator.serviceWorker.register('sw.js');regOk=!!(rg.active||navigator.serviceWorker.controller)}}catch(e){regErr=String(e&&e.message||e)}
+ ok(regOk,regOk?'Offline helper (service worker) is running':regErr?'Offline helper could not start: '+esc(regErr.slice(0,140)):'Offline helper is starting. Close this window, reload the page once while online, then open this check again.');
  let act='';if(DIP)act='<p><button class="go" onclick="instGo()">📲 Install now</button></p>';
  else if(ios)act='<p><b>iPhone / iPad:</b> tap the Share button, then <b>Add to Home Screen</b>.</p>';
  else act='<p>Chrome has not offered an install prompt on this visit. Try the menu: <b>⋮ → Install app</b> (or <b>Add to home screen</b>). It can take a minute after the first visit, and it never appears in Incognito tabs.</p>'+(and?'<p><small>If you see neither option, send me the ⚠️ lines above and I will fix them.</small></p>':'');
