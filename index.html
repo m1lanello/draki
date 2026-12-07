@@ -1515,6 +1515,1183 @@ const picsvg=(em,v,sc)=>{let o='';em.forEach((e,i)=>{const y=8+i*32;o+=`<rect x=
 const barsvg=(em,v,sc)=>{const top=Math.ceil(Math.max(...v)/sc)*sc+sc,H=150,x0=40,bw=Math.floor(200/em.length)-8;let o='';for(let t=0;t<=top;t+=sc){const y=170-H*t/top;o+=`<line x1="${x0}" y1="${y}" x2="250" y2="${y}" stroke="#d7dfef" stroke-width="1.5"/>`+tx(30,y+4,t,'#14213d',11)}
  em.forEach((e,i)=>{const h=H*v[i]/top,x=x0+10+i*(bw+8);o+=`<rect x="${x}" y="${170-h}" width="${bw}" height="${h}" fill="#7fb2ff" stroke="#2f6fed" stroke-width="2"/>`+tx(x+bw/2,190,e,'#14213d',16)});
  return svg(260,200,o)};
+/* ---------- offline Lithuanian for older skills (phrase patterns) ---------- */
+/* ---------- offline Lithuanian for older skills (phrase patterns) ---------- */
+const LTN={stickers:['lipdukas','lipdukai','lipdukų','lipduką','lipdukus'],cards:['kortelė','kortelės','kortelių','kortelę','korteles'],apples:['obuolys','obuoliai','obuolių','obuolį','obuolius'],pencils:['pieštukas','pieštukai','pieštukų','pieštuką','pieštukus'],marbles:['rutuliukas','rutuliukai','rutuliukų','rutuliuką','rutuliukus'],books:['knyga','knygos','knygų','knygą','knygas'],sweets:['saldainis','saldainiai','saldainių','saldainį','saldainius'],pens:['rašiklis','rašikliai','rašiklių','rašiklį','rašiklius'],pieces:['gabalas','gabalai','gabalų','gabalą','gabalus'],carrots:['morka','morkos','morkų','morką','morkas'],balls:['kamuolys','kamuoliai','kamuolių','kamuolį','kamuolius'],plums:['slyva','slyvos','slyvų','slyvą','slyvas'],coins:['moneta','monetos','monetų','monetą','monetas'],eggs:['kiaušinis','kiaušiniai','kiaušinių','kiaušinį','kiaušinius'],matchsticks:['degtukas','degtukai','degtukų','degtuką','degtukus'],cubes:['kubelis','kubeliai','kubelių','kubelį','kubelius'],children:['vaikas','vaikai','vaikų','vaiką','vaikus','vaikui','vaikams'],legs:['koja','kojos','kojų','koją','kojas'],dogs:['šuo','šunys','šunų','šunį','šunis'],spiders:['voras','vorai','vorų','vorą','vorus'],beetles:['vabalas','vabalai','vabalų','vabalą','vabalus'],birds:['paukštis','paukščiai','paukščių','paukštį','paukščius'],bags:['maišelis','maišeliai','maišelių','maišelį','maišelius'],boxes:['dėžė','dėžės','dėžių','dėžę','dėžes']};
+const LTNM={Ona:['Ona','Onos','Onai','Oną'],Matas:['Matas','Mato','Matui','Matą'],'Rūta':['Rūta','Rūtos','Rūtai','Rūtą'],Jonas:['Jonas','Jono','Jonui','Joną'],Ieva:['Ieva','Ievos','Ievai','Ievą'],Lukas:['Lukas','Luko','Lukui','Luką'],Gabija:['Gabija','Gabijos','Gabijai','Gabiją'],Tomas:['Tomas','Tomo','Tomui','Tomą']};
+const LTD={Monday:['pirmadienis','pirmadienį','pirmadienio'],Tuesday:['antradienis','antradienį','antradienio'],Wednesday:['trečiadienis','trečiadienį','trečiadienio'],Thursday:['ketvirtadienis','ketvirtadienį','ketvirtadienio'],Friday:['penktadienis','penktadienį','penktadienio'],Saturday:['šeštadienis','šeštadienį','šeštadienio'],Sunday:['sekmadienis','sekmadienį','sekmadienio']};
+const LTP={},LTG=[];
+const LTMO={'Yes, always':'Taip, visada','No, not always':'Ne, ne visada',odd:'nelyginis',even:'lyginis','They are equal':'Jos lygios',Monday:'pirmadienis',Tuesday:'antradienis',Wednesday:'trečiadienis',Thursday:'ketvirtadienis',Friday:'penktadienis',Saturday:'šeštadienis',Sunday:'sekmadienis'},MOL=o=>S.lt?(LTMO[o]||LTOPT(o)||o):o;
+function LTOPT(o){o=String(o);let m;
+ if((m=/^(?:(\d+) h)?(?: ?(\d+) min)?$/.exec(o))&&(m[1]||m[2]))return(m[1]?m[1]+' val.':'')+(m[1]&&m[2]?' ':'')+(m[2]?m[2]+' min':'');
+ if((m=new RegExp('^('+Object.keys(LTNM).join('|')+'), by (\\d+) (years|cm|kg)$').exec(o))){const n=+m[2];return m[1]+', '+(m[3]=='years'?n+' '+lnum(n,['metais','metais','metų']):n+' '+m[3])}
+ if((m=/^(Jam|Compote), by (\d+) l$/.exec(o)))return(m[1]=='Jam'?'Uogienės':'Kompoto')+' daugiau, '+m[2]+' l';
+ return null}
+const LTSH={'rectangle':['stačiakampis','stačiakampiai','stačiakampių'],'square':['kvadratas','kvadratai','kvadratų'],'triangle':['trikampis','trikampiai','trikampių'],'pentagon':['penkiakampis','penkiakampiai','penkiakampių'],'hexagon':['šešiakampis','šešiakampiai','šešiakampių'],'octagon':['aštuonkampis','aštuonkampiai','aštuonkampių'],'cuboid':['gretasienis','gretasieniai','gretasienių'],'cube':['kubas','kubai','kubų'],'circle':['skritulys','skrituliai','skritulių'],'square-based pyramid':['keturkampė piramidė','keturkampės piramidės','keturkampių piramidžių'],'triangular prism':['trikampė prizmė','trikampės prizmės','trikampių prizmių']};
+const LTHW={one:['vienos','pirmos','antros'],two:['dviejų','antros','trečios'],three:['trijų','trečios','ketvirtos'],four:['keturių','ketvirtos','penktos'],five:['penkių','penktos','šeštos'],six:['šešių','šeštos','septintos'],seven:['septynių','septintos','aštuntos'],eight:['aštuonių','aštuntos','devintos'],nine:['devynių','devintos','dešimtos'],ten:['dešimties','dešimtos','vienuoliktos'],eleven:['vienuolikos','vienuoliktos','dvyliktos'],twelve:['dvylikos','dvyliktos','pirmos']};
+function ltComp(en,lt){const kinds=[],esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=/#th|#s|#\*|#|@|\{N\}|\{D\}|\{S\}|~/g;let src='',last=0,m;
+ while((m=re.exec(en))){src+=esc(en.slice(last,m.index));const t=m[0];
+  if(t=='#th'){src+='(\\d+)(?:st|nd|rd|th)';kinds.push('n')}else if(t=='#s'){src+='(\\d+)s';kinds.push('n')}else if(t=='#*'){src+='(\\d+(?:, \\d+)*)';kinds.push('n')}else if(t=='#'){src+='(\\d+(?:\\.\\d+)?)';kinds.push('n')}else if(t=='@'){src+='('+Object.keys(LTNM).join('|')+')';kinds.push('m')}else if(t=='{N}'){src+='('+Object.keys(LTN).join('|')+')';kinds.push('o')}else if(t=='{D}'){src+='('+Object.keys(LTD).join('|')+')';kinds.push('d')}else if(t=='{S}'){src+='((?:square-based pyramid|triangular prism|rectangle|square|triangle|pentagon|hexagon|octagon|cuboid|cube|circle)s?)';kinds.push('s')}else{src+='(.*)';kinds.push('n')}
+  last=m.index+t.length}
+ src+=esc(en.slice(last));return{re:new RegExp('^'+src+'$'),kinds,lt}}
+function ltAdd(id,txt){const a=id?(LTP[id]=LTP[id]||[]):LTG;txt.trim().split('\n').forEach(l=>{const i=l.indexOf(' ⇒ ');if(i>0)a.push(ltComp(l.slice(0,i),l.slice(i+3)))})}
+const LTNR=new RegExp(Object.keys(LTNM).join('|'),'g');
+function ltLine(line,id){if(!/[A-Za-z]{3,}|p\.m\.|a\.m\.|\d h\b/.test(line.replace(LTNR,'')))return line;
+ const ln=line.replace(/\b([Aa])n (?=octagon)/g,'$1 ').replace(/^a (?=[A-Za-z]{2})/,'A ');
+ for(const e of(LTP[id]||[]).concat(LTG)){const m=e.re.exec(ln);if(!m)continue;const c={n:[],m:[],o:[],d:[],s:[]};e.kinds.forEach((k,i)=>c[k].push(m[i+1]));let last=1;
+  const R=e.lt.replace(/\{([^{}]*)\}|\$(\d+)|@(\d+)([gda]?)/g,(s,br,n,nm,nc)=>{
+   if(n){const v=c.n[n-1];const p=parseInt(v);if(!isNaN(p)&&String(p)==v)last=p;return v}
+   if(nm){const f=LTNM[c.m[nm-1]];return f[{'':0,g:1,d:2,a:3}[nc]]}
+   let x;
+   if((x=/^\$(\d+)\?(.*)$/.exec(br))){const v=c.n[x[1]-1];const h=x[2].split(';').find(q=>q.split('=')[0]==v);return h?h.slice(h.indexOf('=')+1):''}
+   if((x=/^\$(\d+)\|([^|]*)\|([^|]*)\|(.*)$/.exec(br)))return lnum(parseInt(c.n[x[1]-1]),[x[2],x[3],x[4]]);
+   if((x=/^n(\d+)\.([nagpGAd])$/.exec(br))){const f=LTN[c.o[x[1]-1]],k=x[2];return k=='n'?lnum(last,[f[0],f[1],f[2]]):k=='a'?lnum(last,[f[3],f[4],f[2]]):k=='d'?lnum(last,[f[5]||f[1],f[6]||f[1],f[2]]):k=='p'?f[1]:k=='G'?f[2]:f[4]}
+   if((x=/^d(\d+)([ag]?)$/.exec(br)))return LTD[c.d[x[1]-1]][{'':0,a:1,g:2}[x[2]]];
+   if((x=/^s(\d+)(?:\.([npG]))?$/.exec(br))){let w=c.s[x[1]-1],f=LTSH[w];if(!f)f=LTSH[w.replace(/s$/,'')];const k=x[2];return !k?f[0]:k=='n'?lnum(last,f):k=='p'?f[1]:f[2]}
+   if((x=/^g(\d+)\|([^|]*)\|(.*)$/.exec(br)))return /[aė]$/.test(c.m[x[1]-1])?x[3]:x[2];
+   if((x=/^h(\d+)\.([con])$/.exec(br))){const w=LTHW[c.n[x[1]-1]];return w?w[{c:0,o:1,n:2}[x[2]]]:''}
+   return s});return /^[A-Z]/.test(ln)?R.charAt(0).toUpperCase()+R.slice(1):R}
+ return null}
+function ltAuto(q,id){if(!q||q.lt&&q.lt.p)return;if(q.mc&&q.mc.some(o=>{o=String(o);return !(o.startsWith('<svg')||LTMO[o]||LTOPT(o)||!/[A-Za-z]{3,}/.test(o.replace(LTNR,'')))}))return;const o={};for(const f of['p','h','w']){const t=q[f];if(typeof t!='string')return;const ls=t.split('\n').map(l=>ltLine(l,id));if(ls.some(x=>x===null))return;o[f]=ls.join('\n')}q.lt=o}
+ltAdd('',`
+Skip-count by #: #*. ⇒ Skaičiuokite po $1: $2.
+Count in #s: #*. ⇒ Skaičiuokite po $1: $2.
+Count in #s until you get close to #. ⇒ Skaičiuokite po $1, kol priartėsite prie $2.
+Count in #s, once for each row. ⇒ Skaičiuokite po $1 – po vieną kartą kiekvienai eilutei.
+The #th number is #. ⇒ Skaičius, kurio eilės numeris $1, yra $2.
+Swap to check: ~ ⇒ Sukeiskite vietomis ir patikrinkite: $1
+Check: ~ ⇒ Patikrinimas: $1
+The whole is # and one part is #. ⇒ Visuma yra $1, o viena dalis – $2.
+# + # = #, so # are left over. ⇒ $1 + $2 = $3, todėl lieka $4.
+# − # = # left over. ⇒ $1 − $2 = $3 lieka.
+# ÷ # = # remainder #. ⇒ $1 : $2 = $3, liekana $4.
+The answer is #. ⇒ Atsakymas: $1.
+`);
+ltAdd('bond',`
+Find the missing part of #. ⇒ Raskite trūkstamą skaičiaus $1 dalį.
+Which number plus # makes #? ⇒ Kuris skaičius kartu su $1 sudaro $2?
+`);
+ltAdd('mt',`
+Break the second number so the first one reaches a ten. ⇒ Išskaidykite antrąjį skaičių taip, kad pirmasis pasiektų dešimtį.
+Make the next ten: # + # = #. ⇒ Pasiekite kitą dešimtį: $1 + $2 = $3.
+# − # = # is left over. ⇒ $1 − $2 = $3 lieka.
+Round the big number up to #, then fix it. ⇒ Didįjį skaičių apvalinkite iki $1, tada pataisykite.
+# is # less than #. ⇒ $1 yra $2 mažiau nei $3.
+Add to # instead: # + # = #. ⇒ Verčiau pridėkite prie $1: $2 + $3 = $4.
+Take off the extra #: # − # = #. ⇒ Atimkite perteklių $1: $2 − $3 = $4.
+`);
+ltAdd('cmpn',`
+Which is the smallest number: #*? ⇒ Kuris skaičius mažiausias: $1?
+Which is the biggest number: #*? ⇒ Kuris skaičius didžiausias: $1?
+Compare the biggest places first. ⇒ Pirma lyginkite didžiausias skiltis.
+Compare the numbers place by place. ⇒ Lyginkite skaičius skiltis po skilties.
+The smallest is #. ⇒ Mažiausias yra $1.
+The biggest is #. ⇒ Didžiausias yra $1.
+Which sign makes it true?  # ○ # ⇒ Kuris ženklas teisingas?  $1 ○ $2
+# is less than #. ⇒ $1 yra mažiau nei $2.
+# is more than #. ⇒ $1 yra daugiau nei $2.
+# is equal to #. ⇒ $1 lygu $2.
+Is # odd or even? ⇒ Ar $1 nelyginis, ar lyginis?
+Look only at the last digit. ⇒ Žiūrėkite tik į paskutinį skaitmenį.
+Look at the last digit: #. ⇒ Pažiūrėkite į paskutinį skaitmenį: $1.
+Even numbers end in #, #, #, # or #. ⇒ Lyginiai skaičiai baigiasi $1, $2, $3, $4 arba $5.
+# is odd. ⇒ $1 yra nelyginis.
+# is even. ⇒ $1 yra lyginis.
+`);
+ltAdd('round',`
+Round # to the nearest #. ⇒ Suapvalinkite $1 iki artimiaus{$2?10=ios dešimties;100=io šimto;1000=io tūkstančio}.
+Is the ones digit # or more? Then go up. ⇒ Ar vienetų skaitmuo yra $1 ar didesnis? Tada apvalinkite aukštyn.
+Look at the ones digit: #. ⇒ Pažiūrėkite į vienetų skaitmenį: $1.
+Less than #, so round down. ⇒ Mažiau nei $1, todėl apvalinkite žemyn.
+Look at the tens digit. ⇒ Pažiūrėkite į dešimčių skaitmenį.
+Look at the tens digit: #. ⇒ Pažiūrėkite į dešimčių skaitmenį: $1.
+Estimate # + #: round each number to the nearest # first, then add. ⇒ Įvertinkite $1 + $2: pirma kiekvieną skaičių suapvalinkite iki artimiaus{$3?10=ios dešimties;100=io šimto;1000=io tūkstančio}, tada sudėkite.
+Round both numbers, then add. ⇒ Suapvalinkite abu skaičius, tada sudėkite.
+# → # and # → #. ⇒ $1 → $2 ir $3 → $4.
+# or more, so round up. ⇒ $1 ar daugiau, todėl apvalinkite aukštyn.
+`);
+ltAdd('pv',`
+# tens and # ones = ? ⇒ $1 {$1|dešimtis|dešimtys|dešimčių} ir $2 {$2|vienetas|vienetai|vienetų} = ?
+Each ten is worth #. ⇒ Kiekviena dešimtis yra $1.
+# tens = #. ⇒ $1 {$1|dešimtis|dešimtys|dešimčių} = $2.
+# hundreds, # tens and # ones = ? ⇒ $1 {$1|šimtas|šimtai|šimtų}, $2 {$2|dešimtis|dešimtys|dešimčių} ir $3 {$3|vienetas|vienetai|vienetų} = ?
+Each hundred is worth #. ⇒ Kiekvienas šimtas yra $1.
+# hundreds = #, # tens = #, # ones = #. ⇒ $1 {$1|šimtas|šimtai|šimtų} = $2, $3 {$3|dešimtis|dešimtys|dešimčių} = $4, $5 {$5|vienetas|vienetai|vienetų} = $6.
+What is the value of the digit # in #? ⇒ Kokia skaitmens $1 vertė skaičiuje $2?
+Is the digit in the hundreds, tens or ones place? ⇒ Ar skaitmuo yra šimtų, dešimčių ar vienetų skiltyje?
+In # the digit # is in the tens place. ⇒ Skaičiuje $1 skaitmuo $2 yra dešimčių skiltyje.
+In # the digit # is in the hundreds place. ⇒ Skaičiuje $1 skaitmuo $2 yra šimtų skiltyje.
+In # the digit # is in the ones place. ⇒ Skaičiuje $1 skaitmuo $2 yra vienetų skiltyje.
+`);
+ltAdd('fam',`
+Use the same three numbers. ⇒ Naudokite tuos pačius tris skaičius.
+The family is #, # and #. ⇒ Šeima: $1, $2 ir $3.
+Division undoes multiplication. ⇒ Dalyba atšaukia daugybą.
+`);
+ltAdd('nl',`
+Start at #. Jump ~. Where do you land? ⇒ Pradėkite nuo $1. Šokite $2. Kur nusileisite?
+Jump one step at a time and note where you land. ⇒ Šokite po vieną žingsnį ir žymėkite, kur nusileidžiate.
+Start at #. ⇒ Pradėkite nuo $1.
+You land on #. ⇒ Nusileidžiate ties $1.
+`);
+ltAdd('pw',`
+@ has # {N}. @ has #. How many do they have altogether? ⇒ @1 turi $1 {n1.a}. @2 turi $2. Kiek jie turi iš viso?
+Parts together make the whole: add. ⇒ Dalys kartu sudaro visumą: sudėkite.
+Draw the two parts side by side: # and #. ⇒ Nupieškite abi dalis šalia viena kitos: $1 ir $2.
+The whole is the parts together. ⇒ Visuma – tai dalys kartu.
+@ and @ have # {N} altogether. @ has #. How many does @ have? ⇒ @1 ir @2 kartu turi $1 {n1.a}. @3 turi $2. Kiek turi @4?
+Whole − known part = other part. ⇒ Visuma − žinoma dalis = kita dalis.
+Draw one bar for the whole: #. ⇒ Nupieškite vieną juostą visumai: $1.
+One part is #, the other part is unknown. ⇒ Viena dalis yra $1, kita dalis nežinoma.
+`);
+ltAdd('bm',`
+@ and @ have # {N} altogether. @ has #. Which bar model helps to find how many @ has? ⇒ @1 ir @2 kartu turi $1 {n1.a}. @3 turi $2. Kuri juostų schema padeda rasti, kiek turi @4?
+The whole goes on top. The two parts sit side by side underneath. ⇒ Visuma rašoma viršuje. Dvi dalys – šalia viena kitos apačioje.
+The unknown part gets the ?. ⇒ Nežinomą dalį žymime ?.
+@ has # {N} and @ has #. Which bar model shows how many they have altogether? ⇒ @1 turi $1 {n1.a}, o @2 turi $2. Kuri juostų schema parodo, kiek jie turi iš viso?
+The parts are # and #. The whole is unknown. ⇒ Dalys yra $1 ir $2. Visuma nežinoma.
+Put ? on top as the whole. ⇒ Viršuje, kaip visumą, užrašykite ?.
+Then # + # = #. ⇒ Tada $1 + $2 = $3.
+`);
+ltAdd('cmp',`
+@ has # {N}. @ has # more {N} than @. How many {N} does @ have? ⇒ @1 turi $1 {n1.a}. @2 turi $2 {n2.a} daugiau nei @3. Kiek {n3.G} turi @4?
+@'s bar is @'s bar plus the extra part. ⇒ @1g juosta – tai @2g juosta ir papildoma dalis.
+@'s bar shows #. ⇒ @1g juosta rodo $1.
+@'s bar is the same length plus # more. ⇒ @1g juosta tokio pat ilgio ir dar $1.
+@ has # {N}. @ has # {N}. How many more {N} does @ have? ⇒ @1 turi $1 {n1.a}. @2 turi $2 {n2.a}. Kiek {n3.G} daugiau turi @3?
+The difference is the extra part of the longer bar. ⇒ Skirtumas – papildoma ilgesnės juostos dalis.
+Draw both bars. @'s bar is longer. ⇒ Nupieškite abi juostas. @1g juosta ilgesnė.
+The extra part is the difference. ⇒ Papildoma dalis yra skirtumas.
+`);
+ltAdd('tm',`
+@ has # {N}. @ has # times as many. How many {N} does @ have? ⇒ @1 turi $1 {n1.a}. @2 turi $2 {$2|kartą|kartus|kartų} daugiau. Kiek {n2.G} turi @3?
+Draw one box for # unit. How many boxes does the second person have? ⇒ Nupieškite vieną langelį $1 {$1|vienetui|vienetams|vienetų}. Kiek langelių turi antrasis žmogus?
+@ has # unit = #. ⇒ @1 turi $1 {$1|vienetą|vienetus|vienetų} = $2.
+@ has # units. ⇒ @1 turi $1 {$1|vienetą|vienetus|vienetų}.
+@ has # {N}. @ has # times as many. How many do they have altogether? ⇒ @1 turi $1 {n1.a}. @2 turi $2 {$2|kartą|kartus|kartų} daugiau. Kiek jie turi iš viso?
+Altogether # units: # × # = #. ⇒ Iš viso $1 {$1|vienetas|vienetai|vienetų}: $2 × $3 = $4.
+`);
+ltAdd('mul',`
+# rows of # dots. # × # = ? ⇒ $1 {$1|eilė|eilės|eilių}, kiekvienoje – po $2 {$2|tašką|taškus|taškų}. $3 × $4 = ?
+`);
+ltAdd('div',`
+# {N} go into {N} of #. How many full {N} are there? ⇒ Turime $1 {n1.a}. Dedame į {n2.A} po $2. Kiek pilnų {n3.G} gaunasi?
+# {N} go into {N} of #. How many full {N} are there, and how many are left over? ⇒ Turime $1 {n1.a}. Dedame į {n2.A} po $2. Kiek pilnų {n3.G} gaunasi ir kiek {n1.G} lieka?
+That is # jumps, so # full {N}. ⇒ Tai $1 {$1|šuolis|šuoliai|šuolių}, todėl pilnų {n1.G} yra $2.
+`);
+ltAdd('mulw',`
+@ has # {N}. Each bag has # {N}. How many {N} are there altogether? ⇒ @1 turi $1 {n1.a}. Kiekviename maišelyje – po $2 {n2.a}. Kiek {n3.G} yra iš viso?
+Equal groups: multiply the number of groups by the size of one group. ⇒ Lygios grupės: grupių skaičių padauginkite iš vienos grupės dydžio.
+# {N} with # in each bag. ⇒ Yra $1 {n1.n}, kiekviename – po $2.
+How many {N} do # {N} have altogether? ⇒ Kiek {n1.G} iš viso turi $1 {n2.n}?
+One animal has # {N}. ⇒ Vienas gyvūnas turi $1 {n1.a}.
+Each animal has # {N}. ⇒ Kiekvienas gyvūnas turi $1 {n1.a}.
+# ticket costs # €. How many euros do # tickets cost? ⇒ $1 {$1|bilietas|bilietai|bilietų} kainuoja $2 €. Kiek eurų kainuoja $3 {$3|bilietas|bilietai|bilietų}?
+Same price each time: multiply. ⇒ Kaina kaskart ta pati: dauginkite.
+# notebook costs # €. How many euros do # notebooks cost? ⇒ $1 {$1|sąsiuvinis|sąsiuviniai|sąsiuvinių} kainuoja $2 €. Kiek eurų kainuoja $3 {$3|sąsiuvinis|sąsiuviniai|sąsiuvinių}?
+# toy car costs # €. How many euros do # toy cars cost? ⇒ $1 {$1|žaislinė mašinėlė|žaislinės mašinėlės|žaislinių mašinėlių} kainuoja $2 €. Kiek eurų kainuoja $3 {$3|žaislinė mašinėlė|žaislinės mašinėlės|žaislinių mašinėlių}?
+A box holds # {N}. A shop buys # {N} and # {N} break. How many whole {N} are left? ⇒ Dėžėje telpa $1 {n1.n}. Parduotuvė nuperka $2 {n2.a}, ir $3 {n3.n} sudūžta. Kiek sveikų {n4.G} lieka?
+Two steps: find all the {N} first, then take away the broken ones. ⇒ Du žingsniai: pirma raskite, kiek iš viso yra {n1.G}, tada atimkite sudužusius.
+All the {N}: # × # = #. ⇒ Iš viso {n1.G}: $1 × $2 = $3.
+Broken: #. ⇒ Sudužo: $1.
+`);
+ltAdd('divw',`
+@ puts # {N} into {N} of #. How many {N} does @ fill? ⇒ @1 deda $1 {n1.a} į {n2.A} po $2. Kiek {n3.G} @2 užpildo?
+How many groups of # fit in #? ⇒ Kiek grupių po $1 telpa į $2?
+That is # {N}. ⇒ Tai $1 {n1.n}.
+# {N} go into {N} of #. How many {N} are left over? ⇒ Turime $1 {n1.a}. Dedame į {n2.A} po $2. Kiek {n3.G} lieka?
+Fill as many full {N} as you can. What is left? ⇒ Užpildykite kuo daugiau pilnų {n1.G}. Kiek lieka?
+# {N} are shared equally between # {N}. How many does each child get? ⇒ Padalijame $1 {n1.a} po lygiai $2 {n2.d}. Kiek gauna kiekvienas vaikas?
+Sharing equally: divide the total by the number of {N}. ⇒ Dalijame po lygiai: bendrą skaičių padalykite iš {n1.G} skaičiaus.
+# shared into # equal parts. ⇒ $1 padalijama į $2 lygias dalis.
+# {N} go on a trip. Each minibus takes # {N}. How many minibuses are needed? ⇒ Į kelionę važiuoja $1 {n1.n}. Į vieną mikroautobusą telpa $2 {n2.n}. Kiek mikroautobusų reikia?
+The {N} who are left over still need a minibus. ⇒ Likę {n1.p} taip pat turi kuo nuvažiuoti.
+The # {N} left over need one more minibus. ⇒ Likusiems $1 {n1.d} reikia dar vieno mikroautobuso.
+`);
+ltAdd('meas',`
+A rope is # m long. # cm are cut off. How many cm are left? ⇒ Virvė yra $1 m ilgio. Nupjaunama $2 cm. Kiek cm lieka?
+Change metres to centimetres first. ⇒ Pirma metrus paverskite centimetrais.
+`);
+ltAdd('money',`
+A pencil costs # ct and an eraser costs # ct. You pay # €. How many cents change do you get? ⇒ Pieštukas kainuoja $1 ct, o trintukas – $2 ct. Sumokate $3 €. Kiek centų grąžos gaunate?
+# € = # ct. Add the prices, then subtract. ⇒ $1 € = $2 ct. Sudėkite kainas, tada atimkite.
+# + # = # ct spent. ⇒ $1 + $2 = $3 ct išleista.
+# − # = # ct change. ⇒ $1 − $2 = $3 ct grąžos.
+A notebook costs # ct. You buy # and pay with # €. How many cents change do you get? ⇒ Sąsiuvinis kainuoja $1 ct. Perkate $2 ir sumokate $3 €. Kiek centų grąžos gaunate?
+# € = # ct. Find the total price first. ⇒ $1 € = $2 ct. Pirma raskite visą kainą.
+`);
+ltAdd('time',`
+What time does the clock show? ⇒ Kokį laiką rodo laikrodis?
+Short hand = hour. Long hand = minutes: each number is # minutes. ⇒ Trumpoji rodyklė – valandos. Ilgoji rodyklė – minutės: kiekvienas skaičius reiškia $1 min.
+The short hand is at #, so the hour is #. ⇒ Trumpoji rodyklė rodo $1, todėl valanda yra $2.
+The long hand points to #: # × # = # minutes. ⇒ Ilgoji rodyklė rodo $1: $2 × $3 = $4 min.
+The time is #:#. ⇒ Laikas yra $1:$2.
+`);
+ltAdd('elapsed',`
+A lesson starts at #:# and ends at #:#. How many minutes does it last? ⇒ Pamoka prasideda $1:$2 ir baigiasi $3:$4. Kiek minučių ji trunka?
+Jump to the next full hour first, then add the rest. ⇒ Pirma peršokite iki kitos pilnos valandos, tada pridėkite likusią dalį.
+Count on from #:#. ⇒ Skaičiuokite toliau nuo $1:$2.
+To the next hour: # minutes. ⇒ Iki kitos valandos: $1 min.
+In total # minutes pass. ⇒ Iš viso praeina $1 min.
+Start exactly on the hour. ⇒ Pradžia – lygiai pilna valanda.
+`);
+ltAdd('cal',`
+How many days are in # weeks? ⇒ Kiek dienų sudaro $1 {$1|savaitė|savaitės|savaičių}?
+# week = # days. ⇒ $1 {$1|savaitė|savaitės|savaičių} = $2 {$2|diena|dienos|dienų}.
+Today is {D}. What day will it be in # days? ⇒ Šiandien {d1}. Kokia savaitės diena bus po $1 {$1|dienos|dienų|dienų}?
+Count whole weeks first: each one brings you back to the same day. ⇒ Pirma suskaičiuokite pilnas savaites: kiekviena grąžina jus į tą pačią dieną.
+# days = # week and # days. ⇒ $1 {$1|diena|dienos|dienų} = $2 {$2|savaitė|savaitės|savaičių} ir $3 {$3|diena|dienos|dienų}.
+# days = # week and # day. ⇒ $1 {$1|diena|dienos|dienų} = $2 {$2|savaitė|savaitės|savaičių} ir $3 {$3|diena|dienos|dienų}.
+Weeks bring you back to {D}. ⇒ Savaitės grąžina jus į {d1a}.
+Count # more: {D}. ⇒ Suskaičiuokite dar $1: {d1}.
+Her birthday is on day # of the month. Today is day #. How many days until her birthday? ⇒ Jos gimtadienis – mėnesio $1 diena. Šiandien – $2 diena. Kiek dienų liko iki gimtadienio?
+Count on from today to the birthday. ⇒ Skaičiuokite nuo šiandien iki gimtadienio.
+The birthday is on day #, today is day #. ⇒ Gimtadienis – mėnesio $1 diena, šiandien – $2 diena.
+# − # = # days. ⇒ $1 − $2 = $3 {$3|diena|dienos|dienų}.
+`);
+ltAdd('skipb',`
+Each step adds #. ⇒ Kiekvienas žingsnis prideda $1.
+`);
+ltAdd('frac',`
+The bar shows #. It is split into # equal parts and # part is shaded. How much is the shaded part? ⇒ Juosta rodo $1. Ji padalyta į $2 lygias dalis, o $3 dalis užtamsinta. Kokia užtamsintos dalies vertė?
+The bar shows #. It is split into # equal parts and # parts are shaded. How much is the shaded part? ⇒ Juosta rodo $1. Ji padalyta į $2 lygias dalis, o $3 dalys užtamsintos. Kokia užtamsintų dalių vertė?
+Find the value of ONE part first. ⇒ Pirma raskite VIENOS dalies vertę.
+# ÷ # = # in one part. ⇒ $1 : $2 = $3 vienoje dalyje.
+# part: # × # = #. ⇒ $1 dalis: $2 × $3 = $4.
+# parts: # × # = #. ⇒ $1 {$1|dalis|dalys|dalių}: $2 × $3 = $4.
+`);
+ltAdd('peri',`
+A rectangle is # cm long and # cm wide. What is its perimeter in cm? ⇒ Stačiakampis yra $1 cm ilgio ir $2 cm pločio. Koks jo perimetras (cm)?
+Perimeter = the distance all the way around. ⇒ Perimetras – atstumas aplink visą figūrą.
+Two long sides: # + # = #. ⇒ Dvi ilgosios kraštinės: $1 + $2 = $3.
+Two short sides: # + # = #. ⇒ Dvi trumposios kraštinės: $1 + $2 = $3.
+Each small square is # cm². How many squares cover the rectangle? ⇒ Kiekvienas mažas kvadratas yra $1 cm². Kiek kvadratų dengia stačiakampį?
+Count one row, then count the rows. ⇒ Suskaičiuokite vieną eilutę, tada suskaičiuokite eilutes.
+One row has # squares. ⇒ Vienoje eilutėje yra $1 {$1|kvadratas|kvadratai|kvadratų}.
+There are # rows. ⇒ Yra $1 {$1|eilutė|eilutės|eilučių}.
+A rectangle has a perimeter of # cm. One side is # cm. How long is the other side? ⇒ Stačiakampio perimetras yra $1 cm. Viena kraštinė yra $2 cm. Kokio ilgio kita kraštinė?
+Half of the perimeter is one long side plus one short side. ⇒ Pusė perimetro yra viena ilgoji ir viena trumpoji kraštinė kartu.
+Half the perimeter: # ÷ # = #. ⇒ Pusė perimetro: $1 : $2 = $3.
+Take away the known side: # − # = # cm. ⇒ Atimkite žinomą kraštinę: $1 − $2 = $3 cm.
+`);
+ltAdd('fracw',`
+@ has # {N} and gives away #/# of them. How many does @ give away? ⇒ @1 turi $1 {n1.a} ir atiduoda $2/$3 jų. Kiek {n1.G} @2 atiduoda?
+Find one equal part first. ⇒ Pirma raskite vieną lygią dalį.
+@ has # {N} and eats #/# of them. How many are left? ⇒ @1 turi $1 {n1.a} ir suvalgo $2/$3 jų. Kiek lieka?
+Find one part, then count the parts that are left. ⇒ Raskite vieną dalį, tada suskaičiuokite likusias dalis.
+One part: # ÷ # = #. ⇒ Viena dalis: $1 : $2 = $3.
+Parts left: # − # = #. ⇒ Likusios dalys: $1 − $2 = $3.
+#/# of the {N} is #. How many {N} are there altogether? ⇒ $1/$2 {n1.G} yra $3. Kiek {n2.G} yra iš viso?
+One part is #. How many parts are there? ⇒ Viena dalis yra $1. Kiek yra dalių?
+One part is # and there are # equal parts. ⇒ Viena dalis yra $1, o lygių dalių yra $2.
+`);
+ltAdd('fcmp',`
+Which fraction is bigger: #/# or #/#? ⇒ Kuri trupmena didesnė: $1/$2 ar $3/$4?
+Look at the bars: which one has more shaded? ⇒ Pažiūrėkite į juostas: kurioje daugiau užtamsinta?
+Same whole, different number of parts. ⇒ Ta pati visuma, skirtingas dalių skaičius.
+More parts means smaller parts. ⇒ Daugiau dalių – mažesnės dalys.
+#/# is bigger. ⇒ $1/$2 didesnė.
+Same size parts, so count the parts. ⇒ Dalys vienodo dydžio, todėl skaičiuokite dalis.
+# parts is more than # parts. ⇒ $1 {$1|dalis|dalys|dalių} yra daugiau nei $2 {$2|dalis|dalys|dalių}.
+Each part is cut into # smaller equal parts. ⇒ Kiekviena dalis supjaustoma į $1 mažesnes lygias dalis.
+Each of the # parts is cut into # smaller parts. ⇒ Kiekviena iš $1 {$1|dalies|dalių|dalių} supjaustoma į $2 mažesnes dalis.
+The # shaded parts become # × # = #. ⇒ Užtamsintos $1 dalys virsta $2 × $3 = $4.
+The # shaded part become # × # = #. ⇒ Užtamsinta $1 dalis virsta $2 × $3 = $4.
+`);
+ltAdd('pat',`
+Find the next number in the pattern. ⇒ Raskite kitą dėsningumo skaičių.
+Look at the jumps between neighbours. Are they the same? ⇒ Pažiūrėkite į šuolius tarp gretimų skaičių. Ar jie vienodi?
+Each step adds #. ⇒ Kiekvienas žingsnis prideda $1.
+The jumps are #, #, #, # – they grow by # each time. ⇒ Šuoliai yra $1, $2, $3, $4 – jie kaskart didėja po $5.
+The next jump is #. ⇒ Kitas šuolis yra $1.
+The jumps go +#, −#, +#, −#… ⇒ Šuoliai: +$1, −$2, +$3, −$4…
+The next jump is +#. ⇒ Kitas šuolis yra +$1.
+Each number is # times the one before. ⇒ Kiekvienas skaičius yra $1 {$1|kartą|kartus|kartų} didesnis už ankstesnį.
+`);
+ltAdd('skipb',`
+Count back by #. What number comes next? ⇒ Skaičiuokite atgal po $1. Koks skaičius bus kitas?
+Look at the jump between two numbers: subtract # each time. ⇒ Pažiūrėkite į šuolį tarp dviejų skaičių: kaskart atimkite $1.
+Each step subtracts #. ⇒ Kiekvienas žingsnis atima $1.
+Find the missing number in the pattern. ⇒ Raskite trūkstamą dėsningumo skaičių.
+Find the jump between two neighbours that you can see. ⇒ Raskite šuolį tarp dviejų matomų gretimų skaičių.
+The number before is #. ⇒ Ankstesnis skaičius yra $1.
+Start at # and count on by #. What is the #th number you say? (# is the #th.) ⇒ Pradėkite nuo $1 ir skaičiuokite po $2. Koks bus skaičius, kurio eilės numeris $3? ($4 – skaičius, kurio eilės numeris $5.)
+Write the numbers down one by one. ⇒ Užrašykite skaičius vieną po kito.
+Count on by #. What number comes next? ⇒ Skaičiuokite po $1. Koks skaičius bus kitas?
+Look at the jump between two numbers: add # each time. ⇒ Pažiūrėkite į šuolį tarp dviejų skaičių: kaskart pridėkite $1.
+Start at # and count back by #. What is the #th number you say? (# is the #th.) ⇒ Pradėkite nuo $1 ir skaičiuokite atgal po $2. Koks bus skaičius, kurio eilės numeris $3? ($4 – skaičius, kurio eilės numeris $5.)
+How many numbers are in the list #, #, #, …, #? ⇒ Kiek skaičių yra sąraše $1, $2, $3, …, $4?
+Count the jumps, then add one for the first number. ⇒ Suskaičiuokite šuolius, tada pridėkite vienetą pirmajam skaičiui.
+From # to # is # jumps of #. ⇒ Nuo $1 iki $2 yra $3 {$3|šuolis|šuoliai|šuolių} po $4.
+Numbers = jumps + # = #. ⇒ Skaičių = šuolių + $1 = $2.
+`);
+ltAdd('grow',`
+Figures #, #, # are shown. How many dots are needed for Figure #? ⇒ Parodytos figūros $1, $2, $3. Kiek taškų reikia $4 figūrai?
+How much does each figure grow by? ⇒ Kiek kiekviena figūra padidėja?
+Count: Figure # = #, Figure # = #, Figure # = #. ⇒ Suskaičiuokite: $1 figūra = $2, $3 figūra = $4, $5 figūra = $6.
+There are # rows, so Figure n has # × n dots. ⇒ Yra $1 {$1|eilė|eilės|eilių}, todėl n-oje figūroje yra $2 × n taškų.
+Figure #: # × # = #. ⇒ $1 figūra: $2 × $3 = $4.
+Each figure adds # dots, so Figure n has # × n − #. ⇒ Kiekviena figūra prideda $1 {$1|tašką|taškus|taškų}, todėl n-oje figūroje yra $2 × n − $3.
+Figure #: # × # − # = #. ⇒ $1 figūra: $2 × $3 − $4 = $5.
+Figures #, #, # are shown. How many more dots are added each time the figure grows? ⇒ Parodytos figūros $1, $2, $3. Kiek taškų pridedama kaskart, kai figūra padidėja?
+Count Figure # and Figure #. What is the difference? ⇒ Suskaičiuokite $1 ir $2 figūras. Koks skirtumas?
+Each figure is a row of squares made from {N}. Figures #, #, # are shown. How many {N} are needed for Figure #? ⇒ Kiekviena figūra – kvadratų eilė iš {n1.G}. Parodytos figūros $1, $2, $3. Kiek {n2.G} reikia $4 figūrai?
+Each new square adds # {N}, so Figure n has # × n + #. ⇒ Kiekvienas naujas kvadratas prideda $1 {n1.a}, todėl n-oje figūroje yra $2 × n + $3.
+Figure #: # × # + # = #. ⇒ $1 figūra: $2 × $3 + $4 = $5.
+Figures #, #, # are shown. Which figure uses # dots? ⇒ Parodytos figūros $1, $2, $3. Kuri figūra naudoja $4 {$4|tašką|taškus|taškų}?
+Work out the rule, then go backwards. ⇒ Išsiaiškinkite taisyklę, tada eikite atgal.
+We need #: # × # = #. ⇒ Mums reikia $1: $2 × $3 = $4.
+So it is Figure #. ⇒ Vadinasi, tai $1 figūra.
+The figures are squares of dots: Figure n has n × n dots. ⇒ Figūros – taškų kvadratai: n-oje figūroje yra n × n taškų.
+Each figure is a row of squares made from {N}. Figures #, #, # are shown. How many more {N} are added each time the figure grows? ⇒ Kiekviena figūra – kvadratų eilė iš {n1.G}. Parodytos figūros $1, $2, $3. Kiek {n2.G} pridedama kaskart, kai figūra padidėja?
+Figures #, #, # are shown. How many more dots does Figure # have than Figure #? ⇒ Parodytos figūros $1, $2, $3. Kiek taškų daugiau turi $4 figūra nei $5 figūra?
+Count each figure, then subtract. ⇒ Suskaičiuokite kiekvieną figūrą, tada atimkite.
+Each figure adds # dot, so Figure n has n + #. ⇒ Kiekviena figūra prideda $1 tašką, todėl n-oje figūroje yra n + $2.
+Figure #: # + # = #. ⇒ $1 figūra: $2 + $3 = $4.
+Each figure is a row of squares made from {N}. Figures #, #, # are shown. How many more {N} does Figure # have than Figure #? ⇒ Kiekviena figūra – kvadratų eilė iš {n1.G}. Parodytos figūros $1, $2, $3. Kiek {n2.G} daugiau turi $4 figūra nei $5 figūra?
+Each figure is a row of squares made from {N}. Figures #, #, # are shown. Which figure uses # {N}? ⇒ Kiekviena figūra – kvadratų eilė iš {n1.G}. Parodytos figūros $1, $2, $3. Kuri figūra naudoja $4 {n2.a}?
+We need #: # × # + # = #. ⇒ Mums reikia $1: $2 × $3 + $4 = $5.
+We need #: # × # − # = #. ⇒ Mums reikia $1: $2 × $3 − $4 = $5.
+`);
+ltAdd('magic',`
+In this magic square every row, column and diagonal adds up to #. What number goes in the ? box? ⇒ Šiame magiškame kvadrate kiekvienos eilutės, stulpelio ir įstrižainės suma yra $1. Koks skaičius turi būti langelyje su ?
+Find a row, column or diagonal through the ? box. ⇒ Raskite eilutę, stulpelį ar įstrižainę, einančią per langelį su ?.
+Use a line through the ? box: # + # + ? = #. ⇒ Pasinaudokite linija per langelį su ?: $1 + $2 + ? = $3.
+`);
+{const Q={'Who is the shortest?':'Kas yra žemiausias?','Who is the tallest?':'Kas yra aukščiausias?','Who is the second tallest?':'Kas yra antras pagal aukštį?'};
+ let out='';for(let n=2;n<=4;n++)for(const q in Q){let en='',lt='';for(let j=1;j<=n;j++){en+='@ is taller than @. ';lt+='@'+(2*j-1)+' yra aukštesn{g'+(2*j-1)+'|is|ė} už @'+(2*j)+'a. '}out+=en+q+' ⇒ '+lt+Q[q]+'\n'}
+ ltAdd('logic',out+`
+Put the names in a line from tallest to shortest. ⇒ Sustatykite vardus į eilę nuo aukščiausio iki žemiausio.
+Order them from tallest to shortest: ⇒ Išrikiuokite juos nuo aukščiausio iki žemiausio:
+The answer is @. ⇒ Atsakymas: @1.
+`)}
+ltAdd('tally',`
+How many ~ are there? ⇒ Kiek yra $1?
+Read the number on the bar. ⇒ Perskaitykite skaičių ant stulpelio.
+Find the ~ bar. ⇒ Raskite stulpelį su $1.
+The number on it is #. ⇒ Skaičius ant jo yra $1.
+How many fruits are there altogether? ⇒ Kiek iš viso yra vaisių?
+Add all the bars. ⇒ Sudėkite visus stulpelius.
+Add every bar: ⇒ Sudėkite kiekvieną stulpelį:
+How many more ~ than ~? ⇒ Kiek daugiau yra $1 nei $2?
+Subtract the shorter bar from the longer bar. ⇒ Iš ilgesnio stulpelio atimkite trumpesnį.
+~ = # and ~ = #. ⇒ $1 = $2 ir $3 = $4.
+`);
+ltAdd('rep',`
+What comes next in the pattern? ⇒ Kas bus toliau dėsningume?
+Find the part that repeats. How long is it? ⇒ Raskite pasikartojančią dalį. Kokio ji ilgio?
+The pattern repeats every # shapes: ~. ⇒ Dėsningumas kartojasi kas $1 {$1|figūrą|figūras|figūrų}: $2.
+# shapes are shown, so the next one is number # in the line. ⇒ Parodytos $1 {$1|figūra|figūros|figūrų}, todėl kita yra eilėje $2-oji.
+That is ~. ⇒ Tai $1.
+The pattern keeps going. What is shape number #? ⇒ Dėsningumas tęsiasi. Kokia figūra yra $1-oji?
+No remainder means the last shape of the pattern: ~. ⇒ Jei liekanos nėra, tai paskutinė dėsningumo figūra: $1.
+Remainder # means shape # of the pattern: ~. ⇒ Liekana $1 reiškia dėsningumo $2-ąją figūrą: $3.
+`);
+ltAdd('shp',`
+How many corners does a {S} have? ⇒ Kiek kampų turi {s1}?
+Draw it and count. ⇒ Nupieškite ir suskaičiuokite.
+A {S} has # corners. ⇒ {s1} turi $1 {$1|kampą|kampus|kampų}.
+How many more sides does a {S} have than a {S}? ⇒ Kiek kraštinių daugiau turi {s1} nei {s2}?
+Find the number of sides of each shape first. ⇒ Pirma raskite kiekvienos figūros kraštinių skaičių.
+A {S} has # sides and a {S} has #. ⇒ {s1} turi $1 {$1|kraštinę|kraštines|kraštinių}, o {s2} – $2.
+Picture the solid or hold one in your hand. Count carefully. ⇒ Įsivaizduokite kūną arba paimkite jį į rankas. Skaičiuokite atidžiai.
+How many corners do # {S} have altogether? ⇒ Kiek kampų iš viso turi $1 {s1.n}?
+Equal groups: multiply. ⇒ Lygios grupės: dauginkite.
+# {S} has # corners. ⇒ $1 {s1.n} turi $2 {$2|kampą|kampus|kampų}.
+How many faces does a {S} have? ⇒ Kiek sienų turi {s1}?
+A {S} has # faces. ⇒ {s1} turi $1 {$1|sieną|sienas|sienų}.
+How many sides do # {S} have altogether? ⇒ Kiek kraštinių iš viso turi $1 {s1.n}?
+# {S} has # sides. ⇒ $1 {s1.n} turi $2 {$2|kraštinę|kraštines|kraštinių}.
+A {S} and a {S} are put side by side. How many sides do they have altogether? ⇒ {s1} ir {s2} sudedami šalia vienas kito. Kiek kraštinių jie turi iš viso?
+Count the sides of each shape, then add. ⇒ Suskaičiuokite kiekvienos figūros kraštines, tada sudėkite.
+How many sides does a {S} have? ⇒ Kiek kraštinių turi {s1}?
+A {S} has # sides. ⇒ {s1} turi $1 {$1|kraštinę|kraštines|kraštinių}.
+How many edges does a {S} have? ⇒ Kiek briaunų turi {s1}?
+A {S} has # edges. ⇒ {s1} turi $1 {$1|briauną|briaunas|briaunų}.
+`);
+ltAdd('',`
+Undo −#: # + # = #. ⇒ Atšaukite −$1: $2 + $3 = $4.
+Undo +#: # − # = #. ⇒ Atšaukite +$1: $2 − $3 = $4.
+Work backwards. ⇒ Skaičiuokite atgal.
+Work backwards from the end. ⇒ Skaičiuokite atgal, nuo pabaigos.
+Work backwards, one step at a time. ⇒ Skaičiuokite atgal, po vieną žingsnį.
+Take away the extra part. Then both have the same. ⇒ Atimkite papildomą dalį. Tada abu turės po tiek pat.
+Share equally: # ÷ # = #. ⇒ Padalykite po lygiai: $1 : $2 = $3.
+Share equally: # ÷ # = # (@). ⇒ Padalykite po lygiai: $1 : $2 = $3 (@1).
+First find the number. ⇒ Pirma raskite skaičių.
+Multiply first. ⇒ Pirma sudauginkite.
+Write the numbers down and check each one. ⇒ Užrašykite skaičius ir patikrinkite kiekvieną.
+The numbers are #*. ⇒ Skaičiai: $1.
+That is #. ⇒ Tai $1.
+First: ~ °C. Second: ~ °C. ⇒ Pirmas: $1 °C. Antras: $2 °C.
+`);
+ltAdd('miss',`
+What do you add to get the total? ⇒ Ką reikia pridėti, kad gautumėte sumą?
+# is on both sides, so look at the rest. ⇒ $1 yra abiejose pusėse, todėl žiūrėkite į likusią dalį.
+# is on both sides. ⇒ $1 yra abiejose pusėse.
+Make both sides equal. ⇒ Padarykite abi puses lygias.
+Left side without ?: # + # = #. ⇒ Kairė pusė be ?: $1 + $2 = $3.
+Right side: #. ⇒ Dešinė pusė: $1.
+How much was taken away? ⇒ Kiek buvo atimta?
+Do the opposite operation. ⇒ Atlikite priešingą veiksmą.
+`);
+ltAdd('signs',`
+Which signs go in the {N}?  # ☐ # ☐ # = # ⇒ Kokie ženklai tinka langeliuose?  $1 ☐ $2 ☐ $3 = $4
+Try each pair of signs. ⇒ Išbandykite visas ženklų poras.
+Try the pairs of signs. ⇒ Išbandykite ženklų poras.
+The other pairs give different answers. ⇒ Kitos poros duoda kitus atsakymus.
+`);
+ltAdd('ineq',`
+What is the smallest whole number that makes this true?  # < # + ? ⇒ Koks mažiausias sveikasis skaičius daro nelygybę teisingą?  $1 < $2 + ?
+First find the number that makes both sides equal. ⇒ Pirma raskite skaičių, su kuriuo abi pusės būtų lygios.
+# − # = #, so ? must be more than #. ⇒ $1 − $2 = $3, todėl ? turi būti didesnis nei $4.
+The smallest is #. ⇒ Mažiausias yra $1.
+What is the biggest whole number that makes this true?  ? − # < # ⇒ Koks didžiausias sveikasis skaičius daro nelygybę teisingą?  ? − $1 < $2
+What is the biggest whole number that makes this true?  ? × # < # ⇒ Koks didžiausias sveikasis skaičius daro nelygybę teisingą?  ? × $1 < $2
+What is the biggest whole number that makes this true?  # > ? + # ⇒ Koks didžiausias sveikasis skaičius daro nelygybę teisingą?  $1 > ? + $2
+Find the number that makes both sides equal. ⇒ Raskite skaičių, su kuriuo abi pusės būtų lygios.
+# + # = # would make them equal. ⇒ $1 + $2 = $3 padarytų jas lygias.
+? must be less than #, so the biggest is #. ⇒ ? turi būti mažesnis nei $1, todėl didžiausias yra $2.
+Count in steps of # and stop before #. ⇒ Skaičiuokite po $1 ir sustokite prieš $2.
+# × # = # is less than #. ⇒ $1 × $2 = $3 yra mažiau nei $4.
+# × # = # is too big. ⇒ $1 × $2 = $3 yra per daug.
+How many whole numbers make both true?  # < ? < #   and   # > ? > # ⇒ Kiek sveikųjų skaičių tinka abiem nelygybėms?  $1 < ? < $2   ir   $3 > ? > $4
+Find the smallest and the biggest number that fit both. ⇒ Raskite mažiausią ir didžiausią skaičių, kurie tinka abiem.
+First: from # to #. ⇒ Pirma: nuo $1 iki $2.
+Second: from # to #. ⇒ Antra: nuo $1 iki $2.
+Both: from # to #. ⇒ Abi: nuo $1 iki $2.
+# − # + # = # numbers. ⇒ $1 − $2 + $3 = $4 {$4|skaičius|skaičiai|skaičių}.
+`);
+ltAdd('think',`
+@ thinks of a number, subtracts # and gets #. What was the number? ⇒ @1 sugalvoja skaičių, atima $1 ir gauna $2. Koks buvo skaičius?
+@ thinks of a number, adds #, then subtracts #, and gets #. What was the number? ⇒ @1 sugalvoja skaičių, prideda $1, paskui atima $2 ir gauna $3. Koks buvo skaičius?
+@ thinks of a number, adds # and gets #. What would @ get by adding # to the number instead? ⇒ @1 sugalvojo skaičių, pridėjo $1 ir gavo $2. Ką gautų @2, jei vietoj to prie skaičiaus pridėtų $3?
+The number is # − # = #. ⇒ Skaičius yra $1 − $2 = $3.
+@ thinks of a number, adds # and gets #. What was the number? ⇒ @1 sugalvoja skaičių, prideda $1 ir gauna $2. Koks buvo skaičius?
+`);
+ltAdd('order',`
+Do both multiplications first. ⇒ Pirma atlikite abu daugybos veiksmus.
+# × # = # and # × # = #. ⇒ $1 × $2 = $3 ir $4 × $5 = $6.
+Increase the difference of # and # by #. ⇒ Skaičių $1 ir $2 skirtumą padidinkite $3.
+Difference means −. Increase means +. ⇒ Skirtumas reiškia −. Padidinti reiškia +.
+Difference: # − # = #. ⇒ Skirtumas: $1 − $2 = $3.
+Subtract the quotient of # and # from the product of # and #. ⇒ Iš skaičių $3 ir $4 sandaugos atimkite skaičių $1 ir $2 dalmenį.
+Find the product and the quotient first. ⇒ Pirma raskite sandaugą ir dalmenį.
+Product: # × # = #. ⇒ Sandauga: $1 × $2 = $3.
+Quotient: # ÷ # = #. ⇒ Dalmuo: $1 : $2 = $3.
+Add the product of # and # to the quotient of # and #. ⇒ Prie skaičių $3 ir $4 dalmens pridėkite skaičių $1 ir $2 sandaugą.
+Product means ×, quotient means ÷. ⇒ Sandauga reiškia ×, dalmuo reiškia :.
+Decrease the sum of # and # by #. ⇒ Skaičių $1 ir $2 sumą sumažinkite $3.
+Sum means +. Decrease means −. ⇒ Suma reiškia +. Sumažinti reiškia −.
+Sum: # + # = #. ⇒ Suma: $1 + $2 = $3.
+`);
+ltAdd('pyr',`
+Each brick is the sum of the two bricks under it. What number goes in the yellow brick? ⇒ Kiekviena plytelė yra dviejų po ja esančių plytelių suma. Koks skaičius turi būti geltonoje plytelėje?
+Add the two bricks below to get the brick above. To find a lower brick, subtract. ⇒ Sudėkite dvi apatines plyteles ir gausite viršutinę. Norėdami rasti apatinę plytelę, atimkite.
+The brick above is the sum of this brick and #. ⇒ Viršutinė plytelė yra šios plytelės ir $1 suma.
+`);
+ltAdd('dig',`
+How many numbers from # to # have digits that add up to #? ⇒ Kiek skaičių nuo $1 iki $2 turi skaitmenis, kurių suma yra $3?
+How many numbers from # to # have a ones digit that is # more than the tens digit? ⇒ Kiek skaičių nuo $1 iki $2 turi vienetų skaitmenį, kuris $3 didesnis už dešimčių skaitmenį?
+`);
+ltAdd('sumdiff',`
+@ and @ have # {N} altogether. @ has # more than @. How many {N} does @ have? ⇒ @1 ir @2 kartu turi $1 {n1.a}. @3 turi $2 daugiau nei @4. Kiek {n2.G} turi @5?
+Take away the extra #: # − # = #. ⇒ Atimkite papildomus $1: $2 − $3 = $4.
+`);
+ltAdd('ba',`
+A box was full of toys. After # toys were taken out, # more were left than the number taken out. How many toys were in the box at first? ⇒ Dėžė buvo pilna žaislų. Išėmus $1 {$1|žaislą|žaislus|žaislų}, jų liko $2 daugiau, nei išimta. Kiek žaislų buvo dėžėje iš pradžių?
+Find how many are left, then add the toys taken out. ⇒ Raskite, kiek liko, tada pridėkite išimtus žaislus.
+Left: # + # = #. ⇒ Liko: $1 + $2 = $3.
+At first: # + # = #. ⇒ Iš pradžių: $1 + $2 = $3.
+A bus had # passengers. At a stop # got off. Then # more got on than the number still on the bus. How many passengers are on the bus now? ⇒ Autobuse buvo $1 {$1|keleivis|keleiviai|keleivių}. Stotelėje išlipo $2. Tada įlipo $3 daugiau, nei liko autobuse. Kiek keleivių dabar yra autobuse?
+Find how many stayed, then how many got on. ⇒ Raskite, kiek liko, tada – kiek įlipo.
+Stayed: # − # = #. ⇒ Liko: $1 − $2 = $3.
+Got on: # + # = #. ⇒ Įlipo: $1 + $2 = $3.
+Now: # + # = #. ⇒ Dabar: $1 + $2 = $3.
+Rokas had some money. He spent # € on a book, then spent half of the rest on lunch. He had # € left. How much did he have at first? ⇒ Rokas turėjo šiek tiek pinigų. Jis išleido $1 € knygai, paskui pusę likusių pinigų išleido pietums. Jam liko $2 €. Kiek pinigų jis turėjo iš pradžių?
+Half of the rest is # €, so the rest was # + # = # €. ⇒ Pusė likusių pinigų yra $1 €, todėl likutis buvo $2 + $3 = $4 €.
+At first: # + # = # €. ⇒ Iš pradžių: $1 + $2 = $3 €.
+`);
+ltAdd('tot3',`
+@ gave out # {N} to # aunts. One aunt got #, another got # fewer than that. How many {N} did the third aunt get? ⇒ @1 išdalijo $1 {n1.a} $2 {$2|tetai|tetoms|tetų}. Viena teta gavo $3, kita – $4 mažiau. Kiek {n1.G} gavo trečioji teta?
+Find the second aunt first. ⇒ Pirma raskite antrąją tetą.
+Second aunt: # − # = #. ⇒ Antroji teta: $1 − $2 = $3.
+Two aunts together: # + # = #. ⇒ Dvi tetos kartu: $1 + $2 = $3.
+Third aunt: # − # = #. ⇒ Trečioji teta: $1 − $2 = $3.
+A basket has # fruits. # are {N}, which is # more than the oranges. The rest are pears. How many pears are there? ⇒ Krepšelyje yra $1 {$1|vaisius|vaisiai|vaisių}. Iš jų {n1.G} yra $2, tai $3 daugiau nei apelsinų. Likusieji – kriaušės. Kiek yra kriaušių?
+Find the oranges first. ⇒ Pirma raskite apelsinus.
+Oranges: # − # = #. ⇒ Apelsinai: $1 − $2 = $3.
+Apples and oranges: # + # = #. ⇒ Obuoliai ir apelsinai: $1 + $2 = $3.
+Pears: # − # = #. ⇒ Kriaušės: $1 − $2 = $3.
+Three {N} hold # envelopes altogether. The #th box has # more than the #th box. The #th box has # more than the #th box. How many envelopes are in the #th box? ⇒ Trys dėžės kartu talpina $1 {$1|vokas|vokai|vokų}. {$2?1=Pirmoji;2=Antroji;3=Trečioji} dėžė turi $3 daugiau nei {$4?1=pirmoji;2=antroji;3=trečioji} dėžė. {$5?1=Pirmoji;2=Antroji;3=Trečioji} dėžė turi $6 daugiau nei {$7?1=pirmoji;2=antroji;3=trečioji} dėžė. Kiek vokų yra {$8?1=pirmojoje;2=antrojoje;3=trečiojoje} dėžėje?
+Take away the extra envelopes. Then the three {N} are equal. ⇒ Atimkite papildomus vokus. Tada trys dėžės turės po tiek pat.
+Take away the extras: # − # − # = #. ⇒ Atimkite papildomus: $1 − $2 − $3 = $4.
+`);
+ltAdd('pdiff',`
+A book and # {N} cost # €. # {N} and # {N} cost # €. How much does one book cost? ⇒ Knyga ir $1 {n1.n} kainuoja $2 €. $3 {n2.n} ir $4 {n3.n} kainuoja $5 €. Kiek kainuoja viena knyga?
+A book and # {N} cost # €. # {N} and # {N} cost # €. How much does one pen cost? ⇒ Knyga ir $1 {n1.n} kainuoja $2 €. $3 {n2.n} ir $4 {n3.n} kainuoja $5 €. Kiek kainuoja vienas rašiklis?
+What is different between the two shopping lists? ⇒ Kuo skiriasi du pirkinių sąrašai?
+The second list has # more book. ⇒ Antrame sąraše yra $1 {$1|knyga|knygos|knygų} daugiau.
+So one book costs # − # = # €. ⇒ Vadinasi, viena knyga kainuoja $1 − $2 = $3 €.
+Find the price of the book first. ⇒ Pirma raskite knygos kainą.
+Book: # − # = # €. ⇒ Knyga: $1 − $2 = $3 €.
+One pen: # ÷ # = # €. ⇒ Vienas rašiklis: $1 : $2 = $3 €.
+`);
+ltAdd('coins',`
+How many cents are in the purse? (# ct = # €) ⇒ Kiek centų yra piniginėje? ($1 ct = $2 €)
+Add the {N}. Start with the biggest ones. ⇒ Sudėkite monetas. Pradėkite nuo didžiausių.
+`);
+ltAdd('tadd',`
+The clock shows this time. What time will it be in # minutes? ⇒ Laikrodis rodo šį laiką. Kiek bus valandų po $1 {$1|minutės|minučių|minučių}?
+Read the clock first, then count on. ⇒ Pirma perskaitykite laikrodį, tada skaičiuokite toliau.
+The clock shows #:#. ⇒ Laikrodis rodo $1:$2.
+#:# + # minutes = #:#. ⇒ $1:$2 + $3 min. = $4:$5.
+The minute hand makes # full circles. How many hours pass? ⇒ Minutinė rodyklė apsisuka $1 {$1|pilną ratą|pilnus ratus|pilnų ratų}. Kiek valandų praeina?
+One full circle of the minute hand is one hour. ⇒ Vienas pilnas minutinės rodyklės apsisukimas yra viena valanda.
+# full circle = # hour. ⇒ $1 pilnas ratas = $2 valanda.
+# circles = # hours. ⇒ $1 {$1|ratas|ratai|ratų} = $2 {$2|valanda|valandos|valandų}.
+`);
+ltAdd('temp',`
+What temperature does the thermometer show? (in °C) ⇒ Kokią temperatūrą rodo termometras? (°C)
+Find the top of the red line. Count the little marks from the nearest number. ⇒ Raskite raudonos linijos viršų. Skaičiuokite mažus brūkšnelius nuo artimiausio skaičiaus.
+The red line stops at #. ⇒ Raudona linija sustoja ties $1.
+The temperature is # °C. ⇒ Temperatūra yra $1 °C.
+What temperature does the thermometer show? ⇒ Kokią temperatūrą rodo termometras?
+The red line is below #, so the temperature is negative. ⇒ Raudona linija yra žemiau $1, todėl temperatūra neigiama.
+The red line is # marks below #. ⇒ Raudona linija yra $1 {$1|brūkšneliu|brūkšneliais|brūkšnelių} žemiau $2.
+The temperature is −# °C. ⇒ Temperatūra yra −$1 °C.
+The temperature changes from the first thermometer to the second. By how many degrees does it change? ⇒ Temperatūra pasikeičia nuo pirmo termometro iki antro. Per kiek laipsnių ji pasikeičia?
+Count the degrees between the two red lines. Cross # if you need to. ⇒ Suskaičiuokite laipsnius tarp dviejų raudonų linijų. Jei reikia, pereikite per $1.
+The difference is # degrees. ⇒ Skirtumas yra $1 {$1|laipsnis|laipsniai|laipsnių}.
+`);
+ltAdd('pdiff',`
+# {N}: # − # = # €. ⇒ $1 {n1.n}: $2 − $3 = $4 €.
+`);
+ltAdd('stair',`
+How many yellow small squares are in the staircase? ⇒ Kiek geltonų mažų kvadratėlių yra laiptuose?
+Add the rows: #, #, # … ⇒ Sudėkite eilutes: $1, $2, $3 …
+How many more small squares are needed to fill this staircase up to a full # × # square? ⇒ Kiek dar mažų kvadratėlių reikia, kad laiptai taptų pilnu $1 × $2 kvadratu?
+Count the whole square, then take away the yellow squares. ⇒ Suskaičiuokite visą kvadratą, tada atimkite geltonus kvadratėlius.
+Whole square: # × # = #. ⇒ Visas kvadratas: $1 × $2 = $3.
+Yellow: ~ = #. ⇒ Geltonų: $1 = $2.
+`);
+ltAdd('cexp',`
+Which expression has the biggest value? ⇒ Kuri išraiška turi didžiausią reikšmę?
+Which expression has the smallest value? ⇒ Kuri išraiška turi mažiausią reikšmę?
+Work out every expression first. ⇒ Pirma apskaičiuokite kiekvieną išraišką.
+The biggest is ~. ⇒ Didžiausia yra $1.
+The smallest is ~. ⇒ Mažiausia yra $1.
+`);
+ltAdd('ropes',`
+@'s rope is # m longer than @'s rope. @'s rope is # m longer than @'s rope. The ropes are # m, # m, # m long. How long is @'s rope? ⇒ @1g virvė yra $1 m ilgesnė už @2g virvę. @3g virvė yra $2 m ilgesnė už @4g virvę. Virvių ilgiai: $3 m, $4 m, $5 m. Kokio ilgio yra @5g virvė?
+Who has the shortest rope? ⇒ Kas turi trumpiausią virvę?
+@'s rope is the shortest: # m. ⇒ @1g virvė yra trumpiausia: $1 m.
+@'s rope: # + # = # m. ⇒ @1g virvė: $1 + $2 = $3 m.
+`);
+ltAdd('odd1',`
+Three of these numbers belong together. Which number does NOT belong? ⇒ Trys iš šių skaičių tinka kartu. Kuris skaičius NETINKA?
+Look for what the three numbers have in common. ⇒ Ieškokite, kas bendra tiems trims skaičiams.
+Three numbers are odd. ⇒ Trys skaičiai yra nelyginiai.
+# is even, so it does not belong. ⇒ $1 yra lyginis, todėl netinka.
+Three numbers are even. ⇒ Trys skaičiai yra lyginiai.
+# is odd, so it does not belong. ⇒ $1 yra nelyginis, todėl netinka.
+Three numbers are in the # times table. ⇒ Trys skaičiai yra $1 daugybos lentelėje.
+# is not, so it does not belong. ⇒ $1 nėra, todėl netinka.
+In three numbers the digits add up to # (#+#, #+#, #+#). ⇒ Trijų skaičių skaitmenų suma yra $1 ($2+$3, $4+$5, $6+$7).
+#: # + # = #. It does not belong. ⇒ $1: $2 + $3 = $4. Netinka.
+`);
+ltAdd('step2',`
+# boys and # girls take part in a game. All the {N} are split into # equal teams. How many {N} are in each team? ⇒ Žaidime dalyvauja $1 {$1|berniukas|berniukai|berniukų} ir $2 {$2|mergaitė|mergaitės|mergaičių}. Visi vaikai padalyti į $3 {$3|lygią komandą|lygias komandas|lygių komandų}. Kiek vaikų yra kiekvienoje komandoje?
+Find how many {N} there are in all first. ⇒ Pirma raskite, kiek vaikų yra iš viso.
+Children: # + # = #. ⇒ Vaikai: $1 + $2 = $3.
+A pencil costs # ct. A sticker costs # ct less than a pencil. How many cents more do # {N} cost than # {N}? ⇒ Pieštukas kainuoja $1 ct. Lipdukas kainuoja $2 ct mažiau nei pieštukas. Kiek centų daugiau kainuoja $3 {n1.n} nei $4 {n2.n}?
+Find the price of a sticker first. ⇒ Pirma raskite lipduko kainą.
+Sticker: # − # = # ct. ⇒ Lipdukas: $1 − $2 = $3 ct.
+A florist has # roses. # of them go into a vase. The rest are made into bouquets of # roses each. How many bouquets are made? ⇒ Gėlininkė turi $1 {$1|rožę|rožes|rožių}. $2 iš jų įdedama į vazą. Likusios surišamos į puokštes po $3 {$3|rožę|rožes|rožių}. Kiek puokščių gaunasi?
+Take away the roses in the vase first. ⇒ Pirma atimkite vazoje esančias rožes.
+Left: # − # = #. ⇒ Liko: $1 − $2 = $3.
+A florist makes # bouquets with # red roses each and # bouquets with # white roses each. How many roses does the florist use altogether? ⇒ Gėlininkė padaro $1 {$1|puokštę|puokštes|puokščių} po $2 {$2|raudoną rožę|raudonas rožes|raudonų rožių} ir $3 {$3|puokštę|puokštes|puokščių} po $4 {$4|baltą rožę|baltas rožes|baltų rožių}. Kiek rožių iš viso sunaudoja gėlininkė?
+Work out each kind of bouquet first. ⇒ Pirma apskaičiuokite kiekvienos rūšies puokštes.
+Red: # × # = #. ⇒ Raudonos: $1 × $2 = $3.
+White: # × # = #. ⇒ Baltos: $1 × $2 = $3.
+`);
+ltAdd('mnum',`
+Every row, column and diagonal adds up to the same number: the magic number. What is it? ⇒ Kiekvienos eilutės, stulpelio ir įstrižainės suma yra tas pats skaičius – magiškasis skaičius. Koks jis?
+Add the numbers in one full line. ⇒ Sudėkite skaičius vienoje pilnoje linijoje.
+Add one full line: # + # + # = #. ⇒ Sudėkite vieną pilną liniją: $1 + $2 + $3 = $4.
+Every row, column and diagonal adds up to the same number: the magic number. What is it? Tip: look at the middle number. ⇒ Kiekvienos eilutės, stulpelio ir įstrižainės suma yra tas pats skaičius – magiškasis skaičius. Koks jis? Patarimas: pažiūrėkite į vidurinį skaičių.
+Look at the middle number. The magic number is # times the middle number. ⇒ Pažiūrėkite į vidurinį skaičių. Magiškasis skaičius yra $1 {$1|kartą|kartus|kartų} didesnis už vidurinį skaičių.
+The middle number is #. ⇒ Vidurinis skaičius yra $1.
+In a # × # magic square the magic number is # × the middle number. ⇒ $1 × $2 magiškajame kvadrate magiškasis skaičius yra $3 × vidurinis skaičius.
+# and # are opposite each other, so they add up to # × the middle number. ⇒ $1 ir $2 yra priešingose pusėse, todėl jų suma yra $3 × vidurinis skaičius.
+# + # = #, so the middle number is #. ⇒ $1 + $2 = $3, todėl vidurinis skaičius yra $4.
+Magic number = # × # = #. ⇒ Magiškasis skaičius = $1 × $2 = $3.
+`);
+ltAdd('mbox',`
+This is a magic square, but the magic number is NOT given. Tip: in a # × # magic square the magic number is always # × the middle number. Find the number in the yellow box. ⇒ Tai magiškasis kvadratas, bet magiškasis skaičius NEPATEIKTAS. Patarimas: $1 × $2 magiškajame kvadrate magiškasis skaičius visada yra $3 × vidurinis skaičius. Raskite skaičių geltoname langelyje.
+First find the middle number. The magic number is # times the middle number. ⇒ Pirma raskite vidurinį skaičių. Magiškasis skaičius yra $1 {$1|kartą|kartus|kartų} didesnis už vidurinį skaičių.
+The middle number is #, so the magic number is # × # = #. ⇒ Vidurinis skaičius yra $1, todėl magiškasis skaičius yra $2 × $3 = $4.
+This is a magic square, but the magic number is NOT given. Find the number in the yellow box. ⇒ Tai magiškasis kvadratas, bet magiškasis skaičius NEPATEIKTAS. Raskite skaičių geltoname langelyje.
+The middle number is #. Opposite numbers add up to # × # = #. ⇒ Vidurinis skaičius yra $1. Priešingų skaičių suma yra $2 × $3 = $4.
+# and # are opposite, so they add up to # = # × the middle number. ⇒ $1 ir $2 yra priešingose pusėse, todėl jų suma yra $3 = $4 × vidurinis skaičius.
+The middle number is #, so the magic number is #. ⇒ Vidurinis skaičius yra $1, todėl magiškasis skaičius yra $2.
+`);
+ltAdd('sumgrid',`
+In every row and column the first two numbers add up to the third (the green {N} are totals). What number goes in the yellow box? ⇒ Kiekvienoje eilutėje ir stulpelyje pirmųjų dviejų skaičių suma yra trečiasis skaičius (žali langeliai yra sumos). Koks skaičius turi būti geltoname langelyje?
+The two numbers in a row or column add up to the green total. ⇒ Du skaičiai eilutėje ar stulpelyje kartu sudaro žalią sumą.
+Use the left column: # − # = #. ⇒ Naudokite kairįjį stulpelį: $1 − $2 = $3.
+`);
+ltAdd('gridp',`
+Find the rule for the rows and columns. What number goes in the yellow box? ⇒ Raskite eilučių ir stulpelių taisyklę. Koks skaičius turi būti geltoname langelyje?
+Look at two neighbours in a row, then two neighbours in a column. ⇒ Pažiūrėkite į du kaimynus eilutėje, paskui į du kaimynus stulpelyje.
+Going across, each step adds #. ⇒ Einant skersai, kiekvienas žingsnis prideda $1.
+Going down, each step adds #. ⇒ Einant žemyn, kiekvienas žingsnis prideda $1.
+The yellow box is #. ⇒ Geltonas langelis yra $1.
+Going across, each number is # times the one before. ⇒ Einant skersai, kiekvienas skaičius yra $1 {$1|kartą|kartus|kartų} didesnis už ankstesnį.
+Going down, each number is # times the one above. ⇒ Einant žemyn, kiekvienas skaičius yra $1 {$1|kartą|kartus|kartų} didesnis už viršutinį.
+`);
+ltAdd('hmconv',`
+# h # min = ? min ⇒ $1 val. $2 min = ? min
+# hour = # minutes. ⇒ $1 valanda = $2 {$2|minutė|minutės|minučių}.
+# h = # min. ⇒ $1 val. = $2 min.
+# + # = # min. ⇒ $1 + $2 = $3 min.
+# h # min + # min = ? h ? min ⇒ $1 val. $2 min + $3 min = ? val. ? min
+Add the minutes, then change # minutes into # hour. ⇒ Sudėkite minutes, tada $1 {$1|minutę|minutes|minučių} pakeiskite į $2 {$2|valandą|valandas|valandų}.
+Total: # h + # min = # min = # h # min. ⇒ Iš viso: $1 val. + $2 min = $3 min = $4 val. $5 min.
+# min = ? h ? min ⇒ $1 min = ? val. ? min
+How many full hours fit in these minutes? ⇒ Kiek pilnų valandų telpa šiose minutėse?
+So # min = # h # min. ⇒ Taigi $1 min = $2 val. $3 min.
+`);
+ltAdd('hmtime',`
+A plane takes off at #:# and flies for # h # min. When does it land? ⇒ Lėktuvas pakyla $1:$2 ir skrenda $3 val. $4 min. Kada jis nusileidžia?
+Add the hours first, then the minutes. ⇒ Pirma pridėkite valandas, paskui minutes.
+#:# + # min = #:#. ⇒ $1:$2 + $3 min = $4:$5.
+It is #:#. The film started # minutes ago and lasts # minutes. When does the film end? ⇒ Dabar $1:$2. Filmas prasidėjo prieš $3 {$3|minutę|minutes|minučių} ir trunka $4 {$4|minutę|minutes|minučių}. Kada filmas baigiasi?
+Find when the film started first. ⇒ Pirma raskite, kada filmas prasidėjo.
+Start: #:# − # min = #:#. ⇒ Pradžia: $1:$2 − $3 min = $4:$5.
+A lesson starts at #:# and lasts # min. The break lasts # min. When does the next lesson start? ⇒ Pamoka prasideda $1:$2 ir trunka $3 min. Pertrauka trunka $4 min. Kada prasideda kita pamoka?
+Add the lesson and the break to the start time. ⇒ Prie pradžios laiko pridėkite pamoką ir pertrauką.
+# + # = # min. ⇒ $1 + $2 = $3 min.
+Practice starts at #:# and ends at #:#. How long is the practice? ⇒ Treniruotė prasideda $1:$2 ir baigiasi $3:$4. Kiek laiko trunka treniruotė?
+Count on from the start to the end. ⇒ Skaičiuokite nuo pradžios iki pabaigos.
+From #:# to #:# is # min. ⇒ Nuo $1:$2 iki $3:$4 yra $5 min.
+Mindaugas leaves home at #:#. The trip to practice takes # min, practice lasts # h # min, and the trip home takes # min. When is he back home? ⇒ Mindaugas išeina iš namų $1:$2. Kelionė į treniruotę trunka $3 min., treniruotė trunka $4 val. $5 min., o kelionė namo trunka $6 min. Kada jis grįžta namo?
+Mindaugas leaves home at #:#. The trip to practice takes # min, practice lasts # h, and the trip home takes # min. When is he back home? ⇒ Mindaugas išeina iš namų $1:$2. Kelionė į treniruotę trunka $3 min., treniruotė trunka $4 val., o kelionė namo trunka $5 min. Kada jis grįžta namo?
+Add the three times together first. ⇒ Pirma sudėkite tris laikus.
+# + # + # = # min. ⇒ $1 + $2 + $3 = $4 min.
+From #:# to #:# is # h # min. ⇒ Nuo $1:$2 iki $3:$4 yra $5 val. $6 min.
+From #:# to #:# is # h. ⇒ Nuo $1:$2 iki $3:$4 yra $5 val.
+`);
+ltAdd('h24',`
+Write #:# p.m. as #-hour time. ⇒ Užrašykite $1:$2 po pietų $3 valandų formatu.
+After noon, add # hours. ⇒ Po vidurdienio pridėkite $1 {$1|valandą|valandas|valandų}.
+#:# is what time on a #-hour clock? ⇒ $1:$2 – koks tai laikas $3 valandų laikrodyje?
+Take away # hours. ⇒ Atimkite $1 {$1|valandą|valandas|valandų}.
+`);
+ltAdd('chain',`
+@ is # years older than @. @ is # years older than @. Who is older, and by how many years? ⇒ @1 yra $1 {$1|metais|metais|metų} {g1|vyresnis|vyresnė} už @2a. @3 yra $2 {$2|metais|metais|metų} {g3|vyresnis|vyresnė} už @4a. Kas yra vyresnis ir keliais metais?
+Compare how much older each one is than the same person. ⇒ Palyginkite, kiek kiekvienas yra vyresnis už tą patį žmogų.
+@ is # years older than @ and @ is # years older. ⇒ @1 yra $1 {$1|metais|metais|metų} {g1|vyresnis|vyresnė} už @2a, o @3 yra $2 {$2|metais|metais|metų} {g3|vyresnis|vyresnė}.
+The difference is # years. ⇒ Skirtumas yra $1 {$1|metai|metai|metų}.
+@ is # cm taller than @. @ is # cm taller than @. Who is taller, @ or @, and by how many cm? ⇒ @1 yra $1 cm {g1|aukštesnis|aukštesnė} už @2a. @3 yra $2 cm {g3|aukštesnis|aukštesnė} už @4a. Kas yra aukštesnis: @5 ar @6, ir keliais cm?
+Both are taller than the same person. ⇒ Abu yra aukštesni už tą patį žmogų.
+@: # cm above @. @: # cm above @. ⇒ @1: $1 cm virš @2g. @3: $2 cm virš @4g.
+The difference is # cm. ⇒ Skirtumas yra $1 cm.
+@ was born # years ago. @'s brother was born # years earlier. How old is @'s brother? ⇒ @1 gimė prieš $1 {$1|metus|metus|metų}. @2g brolis gimė $2 {$2|metais|metais|metų} anksčiau. Kiek metų @3g broliui?
+He is older. Add the years. ⇒ Jis vyresnis. Sudėkite metus.
+# + # = # years old. ⇒ $1 + $2 = $3 metų.
+@ is # kg lighter than @. @ is # kg lighter than @. How many kg heavier is @ than @? ⇒ @1 yra $1 kg {g1|lengvesnis|lengvesnė} už @2a. @3 yra $2 kg {g3|lengvesnis|lengvesnė} už @4a. Per kiek kg {g5|sunkesnis|sunkesnė} yra @5 nei @6?
+Add the two differences. ⇒ Sudėkite abu skirtumus.
+@ is # kg heavier than @, and @ is # kg heavier than @. ⇒ @1 yra $1 kg {g1|sunkesnis|sunkesnė} už @2a, o @3 yra $2 kg {g3|sunkesnis|sunkesnė} už @4a.
+@ is # cm tall. @ is # cm shorter than @. @ is # cm shorter than @. How tall is @? ⇒ @1g ūgis yra $1 cm. @2 yra $2 cm {g2|žemesnis|žemesnė} už @3a. @4 yra $3 cm {g4|žemesnis|žemesnė} už @5a. Koks yra @6g ūgis?
+Take away the differences one after the other. ⇒ Atimkite skirtumus vieną po kito.
+`);
+ltAdd('equal',`
+@ has # {N} and @ has #. How many {N} must @ give to @ so that they both have the same number? ⇒ @1 turi $1 {n1.a}, o @2 turi $2. Kiek {n1.G} @3 turi atiduoti @4d, kad abu turėtų po tiek pat?
+Find the difference. Share it fairly. ⇒ Raskite skirtumą. Padalykite jį po lygiai.
+The difference is # − # = #. ⇒ Skirtumas yra $1 − $2 = $3.
+Half of the difference moves across. ⇒ Pusė skirtumo pereina kitam.
+`);
+ltAdd('frame',`
+A # cm ribbon is used for a frame # cm × # cm. How many cm of ribbon are missing? ⇒ Rėmeliui $2 cm × $3 cm naudojama $1 cm ilgio juostelė. Kiek cm juostelės trūksta?
+Find the perimeter first. ⇒ Pirma raskite perimetrą.
+Perimeter: # × (# + #) = # cm. ⇒ Perimetras: $1 × ($2 + $3) = $4 cm.
+# − # = # cm missing. ⇒ $1 − $2 = $3 cm trūksta.
+@ has a # cm ribbon. The ribbon goes all the way around a picture frame # cm × # cm. How many cm of ribbon are left over? ⇒ @1 turi $1 cm ilgio juostelę. Ji apjuosia paveikslo rėmelį $2 cm × $3 cm. Kiek cm juostelės lieka?
+The ribbon goes around the frame: that is the perimeter. ⇒ Juostelė eina aplink rėmelį – tai perimetras.
+# − # = # cm left over. ⇒ $1 − $2 = $3 cm lieka.
+A wire # cm long is bent into a square. How long is one side? ⇒ $1 cm ilgio viela sulenkta į kvadratą. Kokio ilgio yra viena kraštinė?
+A square has # equal sides. ⇒ Kvadratas turi $1 lygias kraštines.
+A wire # cm long is bent into a rectangle that is # cm wide. How long is the rectangle? ⇒ $1 cm ilgio viela sulenkta į $2 cm pločio stačiakampį. Koks to stačiakampio ilgis?
+Half of the wire is one length plus one width. ⇒ Pusė vielos yra vienas ilgis ir vienas plotis kartu.
+Half the wire: # ÷ # = #. ⇒ Pusė vielos: $1 : $2 = $3.
+`);
+ltAdd('scale',`
+Two identical puppies balance a # kg, a # kg and a # kg weight on the other side of a scale. How much does one puppy weigh? ⇒ Du vienodi šuniukai atsveria $1 kg, $2 kg ir $3 kg svarsčius kitoje svarstyklių pusėje. Kiek sveria vienas šuniukas?
+Find the total weight on one side first. ⇒ Pirma raskite bendrą svorį vienoje pusėje.
+Two puppies = # kg, so one puppy = # kg. ⇒ Du šuniukai = $1 kg, todėl vienas šuniukas = $2 kg.
+# identical watermelons weigh the same as # identical melons. One melon weighs # kg. How much does one watermelon weigh? ⇒ $1 vienodų arbūzų svoris lygus $2 vienodų melionų svoriui. Vienas melionas sveria $3 kg. Kiek sveria vienas arbūzas?
+Find the total weight first. ⇒ Pirma raskite bendrą svorį.
+# melons: # × # = # kg. ⇒ $1 {$1|melionas|melionai|melionų}: $2 × $3 = $4 kg.
+# watermelons = # kg. ⇒ $1 {$1|arbūzas|arbūzai|arbūzų} = $2 kg.
+One watermelon: # ÷ # = # kg. ⇒ Vienas arbūzas: $1 : $2 = $3 kg.
+`);
+ltAdd('miss2',`
+Work out the part you can, then use the opposite operation. ⇒ Apskaičiuokite, ką galite, tada atlikite priešingą veiksmą.
+`);
+ltAdd('cmpx',`
+Which sign goes in the box?  ~ ⇒ Kuris ženklas tinka langelyje?  $1
+Work out both sides first. ⇒ Pirma apskaičiuokite abi puses.
+`);
+ltAdd('ineq2',`
+How many whole numbers can ~ be?  # < ~ < # × # ⇒ Kiek sveikųjų skaičių gali būti $1?  $2 < $3 < $4 × $5
+Work out # × # first. ⇒ Pirma apskaičiuokite $1 × $2.
+~ can be #, …, #. ⇒ $1 gali būti $2, …, $3.
+# − # = # numbers. ⇒ $1 − $2 = $3 {$3|skaičius|skaičiai|skaičių}.
+What is the biggest whole number ~ can be?  # < ~ < # × # ⇒ Koks didžiausias sveikasis skaičius gali būti $1?  $2 < $3 < $4 × $5
+~ must be less than #, so the biggest is #. ⇒ $1 turi būti mažesnis nei $2, todėl didžiausias yra $3.
+`);
+ltAdd('step2',`
+# {N}: # × # = # ct. ⇒ $1 {n1.n}: $2 × $3 = $4 ct.
+`);
+ltAdd('tword',`
+What time is it?  "# minutes past ~" ⇒ Kiek valandų?  „$1 {$1|minutė|minutės|minučių} po {h2.c}“
+What time is it?  "# minute past ~" ⇒ Kiek valandų?  „$1 minutė po {h2.c}“
+What time is it?  "# minutes to ~" ⇒ Kiek valandų?  „$1 {$1|minutė|minutės|minučių} iki {h2.c}“
+What time is it?  "# minute to ~" ⇒ Kiek valandų?  „$1 minutė iki {h2.c}“
+What time is it?  "half past ~" ⇒ Kiek valandų?  „pusė {h1.n}“
+"Past" means after the hour. "To" means before the next hour. ⇒ „Po“ reiškia po valandos. „Iki“ reiškia prieš kitą valandą.
+# minutes past ~ is # minutes after #:#. ⇒ $1 {$1|minutė|minutės|minučių} po {h2.c} yra $3 {$3|minutė|minutės|minučių} po $4:$5.
+# minute past ~ is # minute after #:#. ⇒ $1 minutė po {h2.c} yra $3 minutė po $4:$5.
+The time is #:#. ⇒ Laikas yra $1:$2.
+Half past means # minutes after the hour. ⇒ Pusė valandos reiškia $1 minučių po pilnos valandos.
+# minutes to ~ is # minutes past #. ⇒ $1 {$1|minutė|minutės|minučių} iki {h2.c} yra $3 {$3|minutė|minutės|minučių} po $4.
+# minute to ~ is # minutes past #. ⇒ $1 minutė iki {h2.c} yra $3 {$3|minutė|minutės|minučių} po $4.
+`);
+ltAdd('wp2',`
+Mum poured jam into # jars of # litres and compote into # jars of # litres. Which is there more of, and by how many litres? ⇒ Mama įpylė uogienės į $1 {$1|stiklainį|stiklainius|stiklainių} po $2 {$2|litrą|litrus|litrų} ir kompoto į $3 {$3|stiklainį|stiklainius|stiklainių} po $4 {$4|litrą|litrus|litrų}. Ko yra daugiau ir keliais litrais?
+Work out the litres of each. ⇒ Apskaičiuokite kiekvieno litrus.
+Jam: # × # = # l. ⇒ Uogienė: $1 × $2 = $3 l.
+Compote: # × # = # l. ⇒ Kompotas: $1 × $2 = $3 l.
+Compote, by # l. ⇒ Kompoto daugiau, $1 l.
+Jam, by # l. ⇒ Uogienės daugiau, $1 l.
+A basket has # {N}. If only the girls of a class came and each took # ball, # {N} would be left. If only the boys came and each took # ball, # {N} would be missing. How many more boys than girls are in the class? ⇒ Krepšyje yra $1 {n1.n}. Jei ateitų tik klasės mergaitės ir kiekviena paimtų po $2 {$2|kamuolį|kamuolius|kamuolių}, liktų $3 {n2.n}. Jei ateitų tik berniukai ir kiekvienas paimtų po $4 {$4|kamuolį|kamuolius|kamuolių}, trūktų $5 {n3.G}. Kiek berniukų klasėje daugiau nei mergaičių?
+Find the number of girls and the number of boys. ⇒ Raskite mergaičių ir berniukų skaičių.
+Girls: # − # = #. ⇒ Mergaitės: $1 − $2 = $3.
+Boys: # + # = #. ⇒ Berniukai: $1 + $2 = $3.
+A costume needs # m of cloth. There are two rolls: # m and # m. How many costumes can be made from both rolls? ⇒ Vienam kostiumui reikia $1 m audinio. Yra du audinio ritiniai: $2 m ir $3 m. Kiek kostiumų galima pasiūti iš abiejų ritinių?
+Find all the cloth first. ⇒ Pirma raskite visą audinį.
+@ takes # {N} to the circus. The tickets cost # € altogether. The adult ticket costs # €. How much is one child's ticket? ⇒ @1 nusiveda $1 {n1.a} į cirką. Bilietai kartu kainuoja $2 €. Suaugusiojo bilietas kainuoja $3 €. Kiek kainuoja vieno vaiko bilietas?
+Take away the adult ticket first. ⇒ Pirma atimkite suaugusiojo bilietą.
+A ditch must be # m long. At the end of the day #/# of the ditch is still left to dig. How many metres were dug? ⇒ Griovys turi būti $1 m ilgio. Dienos pabaigoje dar liko iškasti $2/$3 griovio. Kiek metrų iškasta?
+Find #/# of the ditch first. ⇒ Pirma raskite $1/$2 griovio.
+#/# of # = # m left. ⇒ $1/$2 iš $3 = $4 m liko.
+# − # = # m dug. ⇒ $1 − $2 = $3 m iškasta.
+Dad bought # kg of white and red potatoes in {N} of equal weight: # {N} of white and # {N} of red. How many kg of red potatoes did he buy? ⇒ Tėtis nupirko $1 kg baltų ir raudonų bulvių. Bulvės supiltos į vienodo svorio maišelius: $2 {n2.n} baltų ir $3 {n3.n} raudonų. Kiek kg raudonų bulvių jis nupirko?
+Find the weight of one bag. ⇒ Raskite vieno maišelio svorį.
+Bags: # + # = #. ⇒ Maišeliai: $1 + $2 = $3.
+One bag: # ÷ # = # kg. ⇒ Vienas maišelis: $1 : $2 = $3 kg.
+Red: # × # = # kg. ⇒ Raudonų: $1 × $2 = $3 kg.
+@ has saved # €. A toy car costs # € and a construction set costs # €. How many more euros does @ need to buy both? ⇒ @1 sutaupė $1 €. Žaislinė mašinėlė kainuoja $2 €, o konstruktorius kainuoja $3 €. Kiek daugiau eurų reikia @2d, kad nusipirktų abu?
+Add the prices first. ⇒ Pirma sudėkite kainas.
+`);
+ltAdd('fill',`
+? is # bigger than #. ⇒ ? yra $1 didesnis už $2.
+Think about which operation the words describe. ⇒ Pagalvokite, kokį veiksmą aprašo žodžiai.
+If # is increased by #, we get ? ⇒ Jei $1 padidinti $2, gauname ?
+One sack of potatoes weighs # kg and the other weighs # kg. Together the two sacks weigh ? kg. ⇒ Vienas bulvių maišas sveria $1 kg, o kitas – $2 kg. Abu maišai kartu sveria ? kg.
+If # × # is taken away from ?, we get #. ⇒ Jei iš ? atimame $1 × $2, gauname $3.
+The number # is # smaller than ? ⇒ Skaičius $1 yra $2 mažesnis už ?
+Dainius had # €. He bought # {N} at # € each. He has ? € left. ⇒ Dainius turėjo $1 €. Jis nusipirko $2 {n1.a} po $3 € už vienetą. Jam liko ? €.
+`);
+ltAdd('ab',`
+Two numbers have a product of # and a sum of #. What is the bigger number? ⇒ Dviejų skaičių sandauga yra $1, o suma yra $2. Koks yra didesnis skaičius?
+Two numbers have a product of # and a difference of #. What is the bigger number? ⇒ Dviejų skaičių sandauga yra $1, o skirtumas yra $2. Koks yra didesnis skaičius?
+List the pairs that multiply to the product. Check their sum or difference. ⇒ Išvardykite poras, kurių sandauga tokia. Patikrinkite jų sumą ar skirtumą.
+Pairs with product #: ~. ⇒ Poros, kurių sandauga $1: $2.
+The pair with sum # is # and #. ⇒ Pora, kurios suma $1, yra $2 ir $3.
+The pair with difference # is # and #. ⇒ Pora, kurios skirtumas $1, yra $2 ir $3.
+The bigger number is #. ⇒ Didesnis skaičius yra $1.
+`);
+ltAdd('steps',`
+A staircase with # steps needs # {N}. How many {N} are needed for # steps? ⇒ Laiptams iš $1 {$1|pakopos|pakopų|pakopų} reikia $2 {n1.G}. Kiek {n2.G} reikia laiptams iš $3 {$3|pakopos|pakopų|pakopų}?
+Each new step adds one more cube than the step before. ⇒ Kiekviena nauja pakopa prideda vienu kubeliu daugiau nei ankstesnė.
+A staircase with # steps needs # {N}. How many steps can be built with exactly # {N}? ⇒ Laiptams iš $1 {$1|pakopos|pakopų|pakopų} reikia $2 {n1.G}. Kiek pakopų galima pastatyti iš lygiai $3 {n2.G}?
+Add # + # + # + … until you reach the number of {N}. ⇒ Sudėkite $1 + $2 + $3 + … kol pasieksite {n1.G} skaičių.
+Cubes: ~ = #. ⇒ Kubeliai: $1 = $2.
+So # steps. ⇒ Taigi $1 {$1|pakopa|pakopos|pakopų}.
+`);
+ltAdd('fracl',`
+A ribbon is # cm long. Colour #/# of it. How many cm is that? ⇒ Juostelė yra $1 cm ilgio. Nuspalvinkite $2/$3 jos. Kiek tai cm?
+Find the length of one equal part first. ⇒ Pirma raskite vienos lygios dalies ilgį.
+# ÷ # = # cm is one part. ⇒ $1 : $2 = $3 cm yra viena dalis.
+`);
+ltAdd('multi',`
+Max has fewer than # {N}. He can make groups of #* with no {N} left over. How many {N} does he have? (He has at least one cube.) ⇒ Maksas turi mažiau nei $1 {n1.G}. Jis gali sudėti juos į grupes po $2 be liekanos. Kiek {n3.G} jis turi? (Jis turi bent vieną kubelį.)
+Find the smallest number that is in all of these times tables. ⇒ Raskite mažiausią skaičių, esantį visose šiose daugybos lentelėse.
+Multiples of #: ~… ⇒ Skaičiaus $1 kartotiniai: $2…
+The first number that is in every one of the tables is #. ⇒ Pirmasis skaičius, esantis kiekvienoje lentelėje, yra $1.
+The next would be #, which is too big. ⇒ Kitas būtų $1, o tai per daug.
+Ugnė has fewer than # {N}. In groups of #, one cube is left over. In groups of #, one cube is also left over. What is the biggest number of {N} she could have? ⇒ Ugnė turi mažiau nei $1 {n1.G}. Dalijant į grupes po $2, lieka vienas kubelis. Dalijant į grupes po $3, taip pat lieka vienas kubelis. Koks didžiausias {n2.G} skaičius, kurį ji galėtų turėti?
+Take away the # cube. What is left must fit both times tables. ⇒ Atimkite $1 kubelį. Likusi dalis turi tikti abiem daugybos lentelėms.
+Without the extra cube the number is in both the # and # times tables: ~… ⇒ Be papildomo kubelio skaičius yra ir $1, ir $2 daugybos lentelėse: $3…
+Add #: ~. ⇒ Pridėkite $1: $2.
+The biggest below # is #. ⇒ Didžiausias, mažesnis nei $1, yra $2.
+`);
+ltAdd('order2',`
+Multiplication and division first (left to right). Then addition and subtraction. ⇒ Pirma daugyba ir dalyba (iš kairės į dešinę). Tada sudėtis ir atimtis.
+Do × and ÷ first, from left to right. ⇒ Pirma atlikite × ir :, iš kairės į dešinę.
+Then + and −. ⇒ Tada + ir −.
+`);
+ltAdd('fewest',`
+You must make a # cm ribbon from {N} that are # cm and # cm long. You may not cut any piece. What is the fewest number of {N} you need? ⇒ Turite padaryti $1 cm ilgio juostelę iš gabalų, kurių ilgis $2 cm ir $3 cm. Gabalų pjaustyti negalima. Kiek mažiausiai gabalų jums reikia?
+Use as many of the long {N} as you can. ⇒ Naudokite kuo daugiau ilgųjų gabalų.
+`);
+ltAdd('box',`
+A ribbon is tied round a box. It runs along # edges of the height (# cm), # edges of the width (# cm) and # edges of the length (# cm). How long is the ribbon? ⇒ Aplink dėžę surišta juostelė. Ji eina išilgai $1 {$1|aukščio briaunos|aukščio briaunų|aukščio briaunų} ($2 cm), $3 {$3|pločio briaunos|pločio briaunų|pločio briaunų} ($4 cm) ir $5 {$5|ilgio briaunos|ilgio briaunų|ilgio briaunų} ($6 cm). Kokio ilgio yra juostelė?
+Add the lengths of all # edges. ⇒ Sudėkite visų $1 briaunų ilgius.
+`);
+ltAdd('wp3',`
+One box has # crayons. Another box has # more. # {N} share all the crayons equally. How many crayons does each child get? ⇒ Vienoje dėžėje yra $1 {$1|spalvotas pieštukas|spalvoti pieštukai|spalvotų pieštukų}. Kitoje dėžėje yra $2 daugiau. $3 {n1.n} po lygiai pasidalija visus pieštukus. Kiek pieštukų gauna kiekvienas vaikas?
+Find all the crayons first. ⇒ Pirma raskite visus pieštukus.
+Second box: # + # = #. ⇒ Antra dėžė: $1 + $2 = $3.
+All: # + # = #. ⇒ Iš viso: $1 + $2 = $3.
+A gardener plants # pear trees and # apple trees in # equal rows. How many trees are in each row? ⇒ Sodininkas pasodina $1 {$1|kriaušę|kriaušes|kriaušių} ir $2 {$2|obelį|obelis|obelų} į $3 {$3|lygią eilę|lygias eiles|lygių eilių}. Kiek medžių yra kiekvienoje eilėje?
+Add the trees first. ⇒ Pirma sudėkite medžius.
+# + # = # trees. ⇒ $1 + $2 = $3 {$3|medis|medžiai|medžių}.
+Two numbers have a difference of #. The smaller number is #. What is the sum of the two numbers? ⇒ Dviejų skaičių skirtumas yra $1. Mažesnis skaičius yra $2. Kokia yra tų dviejų skaičių suma?
+Find the bigger number first. ⇒ Pirma raskite didesnį skaičių.
+Bigger: # + # = #. ⇒ Didesnis: $1 + $2 = $3.
+Sum: # + # = #. ⇒ Suma: $1 + $2 = $3.
+@ chose two numbers. If # is taken from one and added to the other, the two numbers are equal and their sum is #. What is the bigger number? ⇒ @1 pasirinko du skaičius. Jei iš vieno atimtume $1 ir pridėtume prie kito, skaičiai taptų lygūs, o jų suma būtų $2. Koks yra didesnis skaičius?
+Each number is half of the sum after the change. ⇒ Kiekvienas skaičius yra pusė sumos po pakeitimo.
+Equal numbers: # ÷ # = # each. ⇒ Lygūs skaičiai: $1 : $2 = $3 kiekvienas.
+Before the change the bigger one was # more: # + # = #. ⇒ Prieš pakeitimą didesnysis skaičius buvo $1 didesnis: $2 + $3 = $4.
+`);
+ltAdd('perim2',`
+A triangle has sides of # cm and # cm. Its perimeter is # cm. How long is the third side? ⇒ Trikampio dvi kraštinės yra $1 cm ir $2 cm. Jo perimetras yra $3 cm. Kokio ilgio yra trečioji kraštinė?
+The perimeter is all the sides added together. ⇒ Perimetras yra visų kraštinių suma.
+A rectangle has a perimeter of # cm. One side is # cm. How long is the other side? ⇒ Stačiakampio perimetras yra $1 cm. Viena kraštinė yra $2 cm. Kokio ilgio yra kita kraštinė?
+Half of the perimeter is one length plus one width. ⇒ Pusė perimetro yra vienas ilgis ir vienas plotis kartu.
+A square has a perimeter of # cm. How long is one side? ⇒ Kvadrato perimetras yra $1 cm. Kokio ilgio yra viena kraštinė?
+A square has # equal sides. ⇒ Kvadratas turi $1 lygias kraštines.
+`);
+ltAdd('fence',`
+A fence has # boards. One child paints #/# of the fence and another child paints #/#. How many boards are not painted? ⇒ Tvoroje yra $1 {$1|lenta|lentos|lentų}. Vienas vaikas nudažo $2/$3 tvoros, o kitas vaikas nudažo $4/$5. Kiek lentų nenudažyta?
+A fence has # boards. One child paints #/# of the fence and another child paints #/#. How many boards are painted altogether? ⇒ Tvoroje yra $1 {$1|lenta|lentos|lentų}. Vienas vaikas nudažo $2/$3 tvoros, o kitas vaikas nudažo $4/$5. Kiek lentų nudažyta iš viso?
+Find #/# of # and #/# of #. ⇒ Raskite $1/$2 iš $3 ir $4/$5 iš $6.
+`);
+ltAdd('gridfrac',`
+A rectangle has # small squares. How many squares must be coloured to show #/# of it? ⇒ Stačiakampį sudaro $1 {$1|mažas kvadratėlis|maži kvadratėliai|mažų kvadratėlių}. Kiek kvadratėlių reikia nuspalvinti, kad parodytume $2/$3 jo?
+Split the # squares into # equal parts. ⇒ Padalykite $1 kvadratėlių į $2 lygias dalis.
+# ÷ # = # squares in one part. ⇒ $1 : $2 = $3 kvadratėlių vienoje dalyje.
+# of the # small squares are coloured. What fraction of the rectangle is coloured? ⇒ $1 iš $2 mažų kvadratėlių nuspalvinta. Kokia stačiakampio dalis nuspalvinta?
+Write the coloured squares over all the squares, then make it simpler. ⇒ Užrašykite nuspalvintus kvadratėlius virš visų kvadratėlių, tada suprastinkite trupmeną.
+`);
+ltAdd('symm',`
+Which letter has a line of symmetry? (You can fold it so both halves match.) ⇒ Kuri raidė turi simetrijos ašį? (Ją galima sulenkti taip, kad abi pusės sutaptų.)
+Imagine folding the letter down the middle. ⇒ Įsivaizduokite, kad raidę sulenkiate per vidurį.
+The letter ~ can be folded so both halves match. ⇒ Raidę $1 galima sulenkti taip, kad abi pusės sutaptų.
+The other letters cannot. ⇒ Kitų raidžių taip sulenkti negalima.
+Which digit becomes # smaller when you turn it upside down? ⇒ Kuris skaitmuo tampa $1 mažesnis, kai jį apverčiate aukštyn kojomis?
+Some digits change when turned. # and # swap. ⇒ Kai kurie skaitmenys apverstus keičiasi. $1 ir $2 sukeičiami vietomis.
+Turn # upside down: it becomes #. ⇒ Apverskite $1 aukštyn kojomis: gaunasi $2.
+`);
+ltAdd('speed',`
+A turtle crawls # m every minute. How many minutes does it need to crawl # m? ⇒ Vėžlys šliaužia $1 m per minutę. Per kiek minučių jis nušliaužs $2 m?
+A turtle must crawl # m to reach the water. It crawls # m every minute. How many metres are left after # minutes? ⇒ Vėžlys turi nušliaužti $1 m iki vandens. Jis šliaužia $2 m per minutę. Kiek metrų liks po $3 {$3|minutės|minučių|minučių}?
+`);
+ltAdd('speed',`
+A snail crawls # m every minute. How many minutes does it need to crawl # m? ⇒ Sraigė šliaužia $1 m per minutę. Per kiek minučių ji nušliaužs $2 m?
+A snail must crawl # m to reach the water. It crawls # m every minute. How many metres are left after # minutes? ⇒ Sraigė turi nušliaužti $1 m iki vandens. Ji šliaužia $2 m per minutę. Kiek metrų liks po $3 {$3|minutės|minučių|minučių}?
+`);
+ltAdd('speed',`
+A beetle crawls # m every minute. How many minutes does it need to crawl # m? ⇒ Vabalas šliaužia $1 m per minutę. Per kiek minučių jis nušliaužs $2 m?
+A beetle must crawl # m to reach the water. It crawls # m every minute. How many metres are left after # minutes? ⇒ Vabalas turi nušliaužti $1 m iki vandens. Jis šliaužia $2 m per minutę. Kiek metrų liks po $3 {$3|minutės|minučių|minučių}?
+`);
+ltAdd('speed',`
+How many groups of # fit in #? ⇒ Kiek grupių po $1 telpa $2?
+# ÷ # = # minutes. ⇒ $1 : $2 = $3 {$3|minutė|minutės|minučių}.
+Find how far it has crawled first. ⇒ Pirma raskite, kiek nušliaužta.
+# × # = # m crawled. ⇒ $1 × $2 = $3 m nušliaužta.
+# − # = # m left. ⇒ $1 − $2 = $3 m liko.
+`);
+ltAdd('fewest',`
+# {N} of # cm = # cm. ⇒ $1 {$1|gabalas|gabalai|gabalų} po $2 cm = $3 cm.
+# + # = # {N}. ⇒ $1 + $2 = $3 {$3|gabalas|gabalai|gabalų}.
+`);
+ltAdd('alg',`
+~ + # = #.  What is ~? ⇒ $1 + $2 = $3.  Kam lygus $4?
+~ − # = #.  What is ~? ⇒ $1 − $2 = $3.  Kam lygus $4?
+# − ~ = #.  What is ~? ⇒ $1 − $2 = $3.  Kam lygus $4?
+Use the opposite operation. ⇒ Naudokite priešingą veiksmą.
+How much was taken away? ⇒ Kiek buvo atimta?
+Is this true for every number ~?  ~ ⇒ Ar tai teisinga su kiekvienu skaičiumi $1?  $2
+Try a few numbers for the letter. ⇒ Išbandykite kelis skaičius vietoj raidės.
+The left side is always # bigger. ⇒ Kairė pusė visada $1 didesnė.
+The order does not matter when you add. ⇒ Dedant eilės tvarka nesvarbi.
+The order does not matter when you multiply. ⇒ Dauginant eilės tvarka nesvarbi.
+The two sides are never equal: they differ by #. ⇒ Šios pusės niekada nėra lygios: jos skiriasi $1.
+The two sides are never equal: one is always # bigger. ⇒ Šios pusės niekada nėra lygios: viena visada $1 didesnė.
+`);
+ltAdd('tally2',`
+Each crossed group of strokes is #. ⇒ Kiekviena perbraukta brūkšnelių grupė yra $1.
+Count in #s for each crossed group, then add the single strokes. ⇒ Skaičiuokite po $1 kiekvienai perbrauktai grupei, tada pridėkite pavienius brūkšnelius.
+How many {N} chose a film type altogether? ⇒ Kiek {n1.G} iš viso pasirinko filmus?
+Count every row and add. ⇒ Suskaičiuokite kiekvieną eilutę ir sudėkite.
+Count both rows, then subtract. ⇒ Suskaičiuokite abi eilutes, tada atimkite.
+Each child chose one favourite film type. How many {N} chose Cartoons? ⇒ Kiekvienas vaikas pasirinko vieną mėgstamiausią filmų rūšį. Kiek {n1.G} pasirinko animacinius filmus?
+Cartoons: #. ⇒ Animaciniai filmai: $1.
+How many more {N} chose Cartoons than Space? ⇒ Kiek daugiau {n1.G} pasirinko animacinius filmus nei kosmoso filmus?
+Cartoons: #. Space: #. ⇒ Animaciniai filmai: $1. Kosmoso filmai: $2.
+How many more {N} chose Cartoons than Adventure? ⇒ Kiek daugiau {n1.G} pasirinko animacinius filmus nei nuotykių filmus?
+Cartoons: #. Adventure: #. ⇒ Animaciniai filmai: $1. Nuotykių filmai: $2.
+How many more {N} chose Cartoons than Animals? ⇒ Kiek daugiau {n1.G} pasirinko animacinius filmus nei filmus apie gyvūnus?
+Cartoons: #. Animals: #. ⇒ Animaciniai filmai: $1. Filmai apie gyvūnus: $2.
+How many more {N} chose Cartoons than Comedies? ⇒ Kiek daugiau {n1.G} pasirinko animacinius filmus nei komedijas?
+Cartoons: #. Comedies: #. ⇒ Animaciniai filmai: $1. Komedijos: $2.
+Each child chose one favourite film type. How many {N} chose Space? ⇒ Kiekvienas vaikas pasirinko vieną mėgstamiausią filmų rūšį. Kiek {n1.G} pasirinko kosmoso filmus?
+Space: #. ⇒ Kosmoso filmai: $1.
+How many more {N} chose Space than Cartoons? ⇒ Kiek daugiau {n1.G} pasirinko kosmoso filmus nei animacinius filmus?
+Space: #. Cartoons: #. ⇒ Kosmoso filmai: $1. Animaciniai filmai: $2.
+How many more {N} chose Space than Adventure? ⇒ Kiek daugiau {n1.G} pasirinko kosmoso filmus nei nuotykių filmus?
+Space: #. Adventure: #. ⇒ Kosmoso filmai: $1. Nuotykių filmai: $2.
+How many more {N} chose Space than Animals? ⇒ Kiek daugiau {n1.G} pasirinko kosmoso filmus nei filmus apie gyvūnus?
+Space: #. Animals: #. ⇒ Kosmoso filmai: $1. Filmai apie gyvūnus: $2.
+How many more {N} chose Space than Comedies? ⇒ Kiek daugiau {n1.G} pasirinko kosmoso filmus nei komedijas?
+Space: #. Comedies: #. ⇒ Kosmoso filmai: $1. Komedijos: $2.
+Each child chose one favourite film type. How many {N} chose Adventure? ⇒ Kiekvienas vaikas pasirinko vieną mėgstamiausią filmų rūšį. Kiek {n1.G} pasirinko nuotykių filmus?
+Adventure: #. ⇒ Nuotykių filmai: $1.
+How many more {N} chose Adventure than Cartoons? ⇒ Kiek daugiau {n1.G} pasirinko nuotykių filmus nei animacinius filmus?
+Adventure: #. Cartoons: #. ⇒ Nuotykių filmai: $1. Animaciniai filmai: $2.
+How many more {N} chose Adventure than Space? ⇒ Kiek daugiau {n1.G} pasirinko nuotykių filmus nei kosmoso filmus?
+Adventure: #. Space: #. ⇒ Nuotykių filmai: $1. Kosmoso filmai: $2.
+How many more {N} chose Adventure than Animals? ⇒ Kiek daugiau {n1.G} pasirinko nuotykių filmus nei filmus apie gyvūnus?
+Adventure: #. Animals: #. ⇒ Nuotykių filmai: $1. Filmai apie gyvūnus: $2.
+How many more {N} chose Adventure than Comedies? ⇒ Kiek daugiau {n1.G} pasirinko nuotykių filmus nei komedijas?
+Adventure: #. Comedies: #. ⇒ Nuotykių filmai: $1. Komedijos: $2.
+Each child chose one favourite film type. How many {N} chose Animals? ⇒ Kiekvienas vaikas pasirinko vieną mėgstamiausią filmų rūšį. Kiek {n1.G} pasirinko filmus apie gyvūnus?
+Animals: #. ⇒ Filmai apie gyvūnus: $1.
+How many more {N} chose Animals than Cartoons? ⇒ Kiek daugiau {n1.G} pasirinko filmus apie gyvūnus nei animacinius filmus?
+Animals: #. Cartoons: #. ⇒ Filmai apie gyvūnus: $1. Animaciniai filmai: $2.
+How many more {N} chose Animals than Space? ⇒ Kiek daugiau {n1.G} pasirinko filmus apie gyvūnus nei kosmoso filmus?
+Animals: #. Space: #. ⇒ Filmai apie gyvūnus: $1. Kosmoso filmai: $2.
+How many more {N} chose Animals than Adventure? ⇒ Kiek daugiau {n1.G} pasirinko filmus apie gyvūnus nei nuotykių filmus?
+Animals: #. Adventure: #. ⇒ Filmai apie gyvūnus: $1. Nuotykių filmai: $2.
+How many more {N} chose Animals than Comedies? ⇒ Kiek daugiau {n1.G} pasirinko filmus apie gyvūnus nei komedijas?
+Animals: #. Comedies: #. ⇒ Filmai apie gyvūnus: $1. Komedijos: $2.
+Each child chose one favourite film type. How many {N} chose Comedies? ⇒ Kiekvienas vaikas pasirinko vieną mėgstamiausią filmų rūšį. Kiek {n1.G} pasirinko komedijas?
+Comedies: #. ⇒ Komedijos: $1.
+How many more {N} chose Comedies than Cartoons? ⇒ Kiek daugiau {n1.G} pasirinko komedijas nei animacinius filmus?
+Comedies: #. Cartoons: #. ⇒ Komedijos: $1. Animaciniai filmai: $2.
+How many more {N} chose Comedies than Space? ⇒ Kiek daugiau {n1.G} pasirinko komedijas nei kosmoso filmus?
+Comedies: #. Space: #. ⇒ Komedijos: $1. Kosmoso filmai: $2.
+How many more {N} chose Comedies than Adventure? ⇒ Kiek daugiau {n1.G} pasirinko komedijas nei nuotykių filmus?
+Comedies: #. Adventure: #. ⇒ Komedijos: $1. Nuotykių filmai: $2.
+How many more {N} chose Comedies than Animals? ⇒ Kiek daugiau {n1.G} pasirinko komedijas nei filmus apie gyvūnus?
+Comedies: #. Animals: #. ⇒ Komedijos: $1. Filmai apie gyvūnus: $2.
+`);
+ltAdd('dates',`
+October # is a {D}. What day of the week is October #? ⇒ Spalio $1 d. yra {d1}. Kokia savaitės diena yra spalio $2 d.?
+Count the days between the two dates. # days is one week. ⇒ Suskaičiuokite dienas tarp dviejų datų. $1 {$1|diena|dienos|dienų} yra viena savaitė.
+From # to # is # days. ⇒ Nuo $1 iki $2 yra $3 {$3|diena|dienos|dienų}.
+# days = # week(s) and # day(s). ⇒ $1 {$1|diena|dienos|dienų} = $2 {$2|savaitė|savaitės|savaičių} ir $3 {$3|diena|dienos|dienų}.
+Count # days forward from {D}: {D}. ⇒ Suskaičiuokite $1 {$1|dieną|dienas|dienų} pirmyn nuo {d1g}: {d2}.
+Count # days back from {D}: {D}. ⇒ Suskaičiuokite $1 {$1|dieną|dienas|dienų} atgal nuo {d1g}: {d2}.
+`);
+ltAdd('dates2',`
+Today is January #, a {D}. The holiday starts on February #. How many whole days are left between today and February #? (Do not count either day.) ⇒ Šiandien yra sausio $1 d., {d1}. Atostogos prasideda vasario $2 d. Kiek pilnų dienų liko tarp šiandienos ir vasario $3 d.? (Nei vienos iš šių dienų neskaičiuokite.)
+Today is January #, a {D}. The holiday starts on February #. On which day of the week does it start? ⇒ Šiandien yra sausio $1 d., {d1}. Atostogos prasideda vasario $2 d. Kurią savaitės dieną jos prasideda?
+Count the days after January # until the end of January. ⇒ Suskaičiuokite dienas po sausio $1 d. iki sausio pabaigos.
+January has # days. ⇒ Sausis turi $1 {$1|dieną|dienas|dienų}.
+February # is # days after today. ⇒ Vasario $1 d. yra po $2 {$2|dienos|dienų|dienų} nuo šiandienos.
+From January # to February # is # days. ⇒ Nuo sausio $1 d. iki vasario $2 d. yra $3 {$3|diena|dienos|dienų}.
+Today is February #, a {D}. The holiday starts on March #. How many whole days are left between today and March #? (Do not count either day.) ⇒ Šiandien yra vasario $1 d., {d1}. Atostogos prasideda kovo $2 d. Kiek pilnų dienų liko tarp šiandienos ir kovo $3 d.? (Nei vienos iš šių dienų neskaičiuokite.)
+Today is February #, a {D}. The holiday starts on March #. On which day of the week does it start? ⇒ Šiandien yra vasario $1 d., {d1}. Atostogos prasideda kovo $2 d. Kurią savaitės dieną jos prasideda?
+Count the days after February # until the end of February. ⇒ Suskaičiuokite dienas po vasario $1 d. iki vasario pabaigos.
+February has # days. ⇒ Vasaris turi $1 {$1|dieną|dienas|dienų}.
+March # is # days after today. ⇒ Kovo $1 d. yra po $2 {$2|dienos|dienų|dienų} nuo šiandienos.
+From February # to March # is # days. ⇒ Nuo vasario $1 d. iki kovo $2 d. yra $3 {$3|diena|dienos|dienų}.
+Today is March #, a {D}. The holiday starts on April #. How many whole days are left between today and April #? (Do not count either day.) ⇒ Šiandien yra kovo $1 d., {d1}. Atostogos prasideda balandžio $2 d. Kiek pilnų dienų liko tarp šiandienos ir balandžio $3 d.? (Nei vienos iš šių dienų neskaičiuokite.)
+Today is March #, a {D}. The holiday starts on April #. On which day of the week does it start? ⇒ Šiandien yra kovo $1 d., {d1}. Atostogos prasideda balandžio $2 d. Kurią savaitės dieną jos prasideda?
+Count the days after March # until the end of March. ⇒ Suskaičiuokite dienas po kovo $1 d. iki kovo pabaigos.
+March has # days. ⇒ Kovas turi $1 {$1|dieną|dienas|dienų}.
+April # is # days after today. ⇒ Balandžio $1 d. yra po $2 {$2|dienos|dienų|dienų} nuo šiandienos.
+From March # to April # is # days. ⇒ Nuo kovo $1 d. iki balandžio $2 d. yra $3 {$3|diena|dienos|dienų}.
+Today is April #, a {D}. The holiday starts on May #. How many whole days are left between today and May #? (Do not count either day.) ⇒ Šiandien yra balandžio $1 d., {d1}. Atostogos prasideda gegužės $2 d. Kiek pilnų dienų liko tarp šiandienos ir gegužės $3 d.? (Nei vienos iš šių dienų neskaičiuokite.)
+Today is April #, a {D}. The holiday starts on May #. On which day of the week does it start? ⇒ Šiandien yra balandžio $1 d., {d1}. Atostogos prasideda gegužės $2 d. Kurią savaitės dieną jos prasideda?
+Count the days after April # until the end of April. ⇒ Suskaičiuokite dienas po balandžio $1 d. iki balandžio pabaigos.
+April has # days. ⇒ Balandis turi $1 {$1|dieną|dienas|dienų}.
+May # is # days after today. ⇒ Gegužės $1 d. yra po $2 {$2|dienos|dienų|dienų} nuo šiandienos.
+From April # to May # is # days. ⇒ Nuo balandžio $1 d. iki gegužės $2 d. yra $3 {$3|diena|dienos|dienų}.
+Today is May #, a {D}. The holiday starts on June #. How many whole days are left between today and June #? (Do not count either day.) ⇒ Šiandien yra gegužės $1 d., {d1}. Atostogos prasideda birželio $2 d. Kiek pilnų dienų liko tarp šiandienos ir birželio $3 d.? (Nei vienos iš šių dienų neskaičiuokite.)
+Today is May #, a {D}. The holiday starts on June #. On which day of the week does it start? ⇒ Šiandien yra gegužės $1 d., {d1}. Atostogos prasideda birželio $2 d. Kurią savaitės dieną jos prasideda?
+Count the days after May # until the end of May. ⇒ Suskaičiuokite dienas po gegužės $1 d. iki gegužės pabaigos.
+May has # days. ⇒ Gegužė turi $1 {$1|dieną|dienas|dienų}.
+June # is # days after today. ⇒ Birželio $1 d. yra po $2 {$2|dienos|dienų|dienų} nuo šiandienos.
+From May # to June # is # days. ⇒ Nuo gegužės $1 d. iki birželio $2 d. yra $3 {$3|diena|dienos|dienų}.
+Today is June #, a {D}. The holiday starts on July #. How many whole days are left between today and July #? (Do not count either day.) ⇒ Šiandien yra birželio $1 d., {d1}. Atostogos prasideda liepos $2 d. Kiek pilnų dienų liko tarp šiandienos ir liepos $3 d.? (Nei vienos iš šių dienų neskaičiuokite.)
+Today is June #, a {D}. The holiday starts on July #. On which day of the week does it start? ⇒ Šiandien yra birželio $1 d., {d1}. Atostogos prasideda liepos $2 d. Kurią savaitės dieną jos prasideda?
+Count the days after June # until the end of June. ⇒ Suskaičiuokite dienas po birželio $1 d. iki birželio pabaigos.
+June has # days. ⇒ Birželis turi $1 {$1|dieną|dienas|dienų}.
+July # is # days after today. ⇒ Liepos $1 d. yra po $2 {$2|dienos|dienų|dienų} nuo šiandienos.
+From June # to July # is # days. ⇒ Nuo birželio $1 d. iki liepos $2 d. yra $3 {$3|diena|dienos|dienų}.
+Today is July #, a {D}. The holiday starts on August #. How many whole days are left between today and August #? (Do not count either day.) ⇒ Šiandien yra liepos $1 d., {d1}. Atostogos prasideda rugpjūčio $2 d. Kiek pilnų dienų liko tarp šiandienos ir rugpjūčio $3 d.? (Nei vienos iš šių dienų neskaičiuokite.)
+Today is July #, a {D}. The holiday starts on August #. On which day of the week does it start? ⇒ Šiandien yra liepos $1 d., {d1}. Atostogos prasideda rugpjūčio $2 d. Kurią savaitės dieną jos prasideda?
+Count the days after July # until the end of July. ⇒ Suskaičiuokite dienas po liepos $1 d. iki liepos pabaigos.
+July has # days. ⇒ Liepa turi $1 {$1|dieną|dienas|dienų}.
+August # is # days after today. ⇒ Rugpjūčio $1 d. yra po $2 {$2|dienos|dienų|dienų} nuo šiandienos.
+From July # to August # is # days. ⇒ Nuo liepos $1 d. iki rugpjūčio $2 d. yra $3 {$3|diena|dienos|dienų}.
+Today is August #, a {D}. The holiday starts on September #. How many whole days are left between today and September #? (Do not count either day.) ⇒ Šiandien yra rugpjūčio $1 d., {d1}. Atostogos prasideda rugsėjo $2 d. Kiek pilnų dienų liko tarp šiandienos ir rugsėjo $3 d.? (Nei vienos iš šių dienų neskaičiuokite.)
+Today is August #, a {D}. The holiday starts on September #. On which day of the week does it start? ⇒ Šiandien yra rugpjūčio $1 d., {d1}. Atostogos prasideda rugsėjo $2 d. Kurią savaitės dieną jos prasideda?
+Count the days after August # until the end of August. ⇒ Suskaičiuokite dienas po rugpjūčio $1 d. iki rugpjūčio pabaigos.
+August has # days. ⇒ Rugpjūtis turi $1 {$1|dieną|dienas|dienų}.
+September # is # days after today. ⇒ Rugsėjo $1 d. yra po $2 {$2|dienos|dienų|dienų} nuo šiandienos.
+From August # to September # is # days. ⇒ Nuo rugpjūčio $1 d. iki rugsėjo $2 d. yra $3 {$3|diena|dienos|dienų}.
+Today is September #, a {D}. The holiday starts on October #. How many whole days are left between today and October #? (Do not count either day.) ⇒ Šiandien yra rugsėjo $1 d., {d1}. Atostogos prasideda spalio $2 d. Kiek pilnų dienų liko tarp šiandienos ir spalio $3 d.? (Nei vienos iš šių dienų neskaičiuokite.)
+Today is September #, a {D}. The holiday starts on October #. On which day of the week does it start? ⇒ Šiandien yra rugsėjo $1 d., {d1}. Atostogos prasideda spalio $2 d. Kurią savaitės dieną jos prasideda?
+Count the days after September # until the end of September. ⇒ Suskaičiuokite dienas po rugsėjo $1 d. iki rugsėjo pabaigos.
+September has # days. ⇒ Rugsėjis turi $1 {$1|dieną|dienas|dienų}.
+October # is # days after today. ⇒ Spalio $1 d. yra po $2 {$2|dienos|dienų|dienų} nuo šiandienos.
+From September # to October # is # days. ⇒ Nuo rugsėjo $1 d. iki spalio $2 d. yra $3 {$3|diena|dienos|dienų}.
+Today is October #, a {D}. The holiday starts on November #. How many whole days are left between today and November #? (Do not count either day.) ⇒ Šiandien yra spalio $1 d., {d1}. Atostogos prasideda lapkričio $2 d. Kiek pilnų dienų liko tarp šiandienos ir lapkričio $3 d.? (Nei vienos iš šių dienų neskaičiuokite.)
+Today is October #, a {D}. The holiday starts on November #. On which day of the week does it start? ⇒ Šiandien yra spalio $1 d., {d1}. Atostogos prasideda lapkričio $2 d. Kurią savaitės dieną jos prasideda?
+Count the days after October # until the end of October. ⇒ Suskaičiuokite dienas po spalio $1 d. iki spalio pabaigos.
+October has # days. ⇒ Spalis turi $1 {$1|dieną|dienas|dienų}.
+November # is # days after today. ⇒ Lapkričio $1 d. yra po $2 {$2|dienos|dienų|dienų} nuo šiandienos.
+From October # to November # is # days. ⇒ Nuo spalio $1 d. iki lapkričio $2 d. yra $3 {$3|diena|dienos|dienų}.
+Today is November #, a {D}. The holiday starts on December #. How many whole days are left between today and December #? (Do not count either day.) ⇒ Šiandien yra lapkričio $1 d., {d1}. Atostogos prasideda gruodžio $2 d. Kiek pilnų dienų liko tarp šiandienos ir gruodžio $3 d.? (Nei vienos iš šių dienų neskaičiuokite.)
+Today is November #, a {D}. The holiday starts on December #. On which day of the week does it start? ⇒ Šiandien yra lapkričio $1 d., {d1}. Atostogos prasideda gruodžio $2 d. Kurią savaitės dieną jos prasideda?
+Count the days after November # until the end of November. ⇒ Suskaičiuokite dienas po lapkričio $1 d. iki lapkričio pabaigos.
+November has # days. ⇒ Lapkritis turi $1 {$1|dieną|dienas|dienų}.
+December # is # days after today. ⇒ Gruodžio $1 d. yra po $2 {$2|dienos|dienų|dienų} nuo šiandienos.
+From November # to December # is # days. ⇒ Nuo lapkričio $1 d. iki gruodžio $2 d. yra $3 {$3|diena|dienos|dienų}.
+Today is December #, a {D}. The holiday starts on January #. How many whole days are left between today and January #? (Do not count either day.) ⇒ Šiandien yra gruodžio $1 d., {d1}. Atostogos prasideda sausio $2 d. Kiek pilnų dienų liko tarp šiandienos ir sausio $3 d.? (Nei vienos iš šių dienų neskaičiuokite.)
+Today is December #, a {D}. The holiday starts on January #. On which day of the week does it start? ⇒ Šiandien yra gruodžio $1 d., {d1}. Atostogos prasideda sausio $2 d. Kurią savaitės dieną jos prasideda?
+Count the days after December # until the end of December. ⇒ Suskaičiuokite dienas po gruodžio $1 d. iki gruodžio pabaigos.
+December has # days. ⇒ Gruodis turi $1 {$1|dieną|dienas|dienų}.
+January # is # days after today. ⇒ Sausio $1 d. yra po $2 {$2|dienos|dienų|dienų} nuo šiandienos.
+From December # to January # is # days. ⇒ Nuo gruodžio $1 d. iki sausio $2 d. yra $3 {$3|diena|dienos|dienų}.
+# days after today. ⇒ $1 {$1|diena|dienos|dienų} po šiandienos.
+# = # weeks and # days. ⇒ $1 = $2 {$2|savaitė|savaitės|savaičių} ir $3 {$3|diena|dienos|dienų}.
+Count on from {D}: {D}. ⇒ Skaičiuokite toliau nuo {d1g}: {d2}.
+`);
+ltAdd('ops',`
+Start with #. Do these steps in order: ~. What number do you get? ⇒ Pradėkite nuo $1. Atlikite šiuos veiksmus iš eilės: $2. Kokį skaičių gaunate?
+Do one step at a time. ⇒ Atlikite po vieną veiksmą.
+`);
+ltAdd('kg',`
+A path is # m long. A lamp stands every # m, including at both ends. How many lamps are there? ⇒ Takas yra $1 m ilgio. Kas $2 m stovi lempa, įskaitant abu galus. Kiek yra lempų?
+Draw the path. Count the gaps first, then the lamps. ⇒ Nupieškite taką. Pirma suskaičiuokite tarpus, paskui lempas.
+# ÷ # = # gaps between lamps. ⇒ $1 : $2 = $3 {$3|tarpas|tarpai|tarpų} tarp lempų.
+There is one more lamp than gaps: # + # = #. ⇒ Lempų yra viena daugiau nei tarpų: $1 + $2 = $3.
+I think of a number and add #. Then I double the result and get #. What was my number? ⇒ Sugalvoju skaičių ir pridedu $1. Tada gautą rezultatą padvigubinu ir gaunu $2. Koks buvo mano skaičius?
+Work backwards: undo the last step first. ⇒ Skaičiuokite atgal: pirma atšaukite paskutinį žingsnį.
+Undo the doubling: # ÷ # = #. ⇒ Atšaukite padvigubinimą: $1 : $2 = $3.
+Undo the adding: # − # = #. ⇒ Atšaukite pridėjimą: $1 − $2 = $3.
+A chocolate bar has # × # squares. Each break cuts one piece into two. How many breaks make all # single squares? ⇒ Šokolado plytelę sudaro $1 × $2 kvadratėlių. Kiekvienas lūžis padalija vieną gabalą į du. Kiek lūžių reikia, kad gautumėte visus $3 pavienius kvadratėlius?
+Each break makes exactly one more piece. ⇒ Kiekvienas lūžis sukuria lygiai vienu gabalu daugiau.
+You start with # piece and need # {N}. ⇒ Pradedate nuo $1 {$1|gabalo|gabalų|gabalų} ir jums reikia $2 {n1.G}.
+Each break adds exactly # piece. ⇒ Kiekvienas lūžis prideda lygiai $1 gabalą.
+# − # = # breaks. ⇒ $1 − $2 = $3 {$3|lūžis|lūžiai|lūžių}.
+A rope is cut into # equal {N}. How many cuts are needed? ⇒ Virvė supjaustoma į $1 {$1|lygų gabalą|lygius gabalus|lygių gabalų}. Kiek reikia pjūvių?
+Draw the rope and mark each cut. How many {N} does one cut make? ⇒ Nupieškite virvę ir pažymėkite kiekvieną pjūvį. Kiek gabalų gaunama po vieno pjūvio?
+One cut makes # {N}, two cuts make # {N}… ⇒ Vienas pjūvis sukuria $1 {$1|gabalą|gabalus|gabalų}, du pjūviai – $2 {$2|gabalą|gabalus|gabalų}…
+You need one cut fewer than the number of {N}. ⇒ Pjūvių reikia vienu mažiau nei gabalų.
+# friends meet. Each one shakes hands once with every other friend. How many handshakes are there? ⇒ Susitinka $1 {$1|draugas|draugai|draugų}. Kiekvienas vieną kartą paspaudžia ranką su kiekvienu kitu draugu. Kiek yra rankos paspaudimų?
+Draw a dot for each friend and join every pair with a line. ⇒ Nupieškite tašką kiekvienam draugui ir sujunkite kiekvieną porą linija.
+The first friend shakes # hands, the next one # new hands, and so on. ⇒ Pirmasis draugas paspaudžia $1 {$1|ranką|rankas|rankų}, kitas – $2 {$2|naują ranką|naujas rankas|naujų rankų}, ir taip toliau.
+On a balance, # apple weighs the same as # {N}. # pear weighs the same as # {N}. How many {N} balance # pear? ⇒ Ant svarstyklių $1 obuolys sveria tiek pat, kiek $2 {n1.n}. $3 kriaušė sveria tiek pat, kiek $4 {n2.n}. Kiek {n3.G} atsveria $5 kriaušę?
+Change the pear into {N}, then the {N} into {N}. ⇒ Pakeiskite kriaušę į {n1.A}, paskui {n2.A} į {n3.A}.
+# pear = # {N}. ⇒ $1 kriaušė = $2 {n1.n}.
+# apple = # {N}. ⇒ $1 obuolys = $2 {n1.n}.
+A bag has socks in # colours. In the dark, how many socks must you take out to be SURE of a matching pair? ⇒ Maiše yra $1 {$1|spalvos|spalvų|spalvų} kojinių. Tamsoje – kiek kojinių reikia ištraukti, kad TIKRAI gautumėte vienodą porą?
+Imagine the unluckiest draw: one sock of every colour. ⇒ Įsivaizduokite nesėkmingiausią traukimą: po vieną kojinę kiekvienos spalvos.
+Unluckiest case: one sock of each of the # colours. ⇒ Nesėkmingiausias atvejis: po vieną kojinę iš kiekvienos iš $1 {$1|spalvos|spalvų|spalvų}.
+The next sock must match one of them. ⇒ Kita kojinė būtinai atitiks vieną iš jų.
+@ is # years old. @ is # years older. How much will their ages add up to in # years? ⇒ @1 yra $1 metų. @2 yra $2 {$2|metais|metais|metų} {g2|vyresnis|vyresnė}. Kiek sudarys jų amžių suma po $3 metų?
+Find each age in the future, then add. ⇒ Raskite kiekvieno amžių ateityje, tada sudėkite.
+In # years @ is # and @ is #. ⇒ Po $1 metų @1 bus $2, o @2 – $3.
+I add the smallest three-digit number to my number and then subtract the biggest two-digit number. I get #. What is my number? ⇒ Prie savo skaičiaus pridedu mažiausią triženklį skaičių, paskui atimu didžiausią dviženklį skaičių. Gaunu $1. Koks yra mano skaičius?
+Work backwards. First write down the two numbers. ⇒ Skaičiuokite atgal. Pirma užrašykite tuos du skaičius.
+The two numbers are # and #. ⇒ Tie du skaičiai yra $1 ir $2.
+# straight rows of beads cross at one bead in the middle. Each row has # beads. How many beads are there altogether? ⇒ $1 {$1|tiesi karoliukų eilė kertasi|tiesios karoliukų eilės kertasi|tiesių karoliukų eilių kertasi} viename viduriniame karoliuke. Kiekvienoje eilėje yra $2 {$2|karoliukas|karoliukai|karoliukų}. Kiek iš viso yra karoliukų?
+The middle bead belongs to every row. Do not count it many times. ⇒ Vidurinis karoliukas priklauso kiekvienai eilei. Neskaičiuokite jo kelis kartus.
+Without the middle bead each row has # beads. ⇒ Be vidurinio karoliuko kiekvienoje eilėje yra $1 {$1|karoliukas|karoliukai|karoliukų}.
+Add the middle bead: # + # = #. ⇒ Pridėkite vidurinį karoliuką: $1 + $2 = $3.
+A frog climbs a wall that is # m high. Each day it climbs # m, and each night it slides back # m. On which day does it reach the top? ⇒ Varlė lipa siena, kuri yra $1 m aukščio. Kiekvieną dieną ji užlipa $2 m, o kiekvieną naktį nuslysta atgal $3 m. Kurią dieną ji pasiekia viršų?
+Do not just divide! Write down where the frog is after each day and night. ⇒ Nedalykite tiesiog! Užrašykite, kur yra varlė po kiekvienos dienos ir nakties.
+Each full day and night the frog gains # m. ⇒ Per kiekvieną pilną dieną ir naktį varlė pakyla $1 m.
+The frog reaches the top during the day, before it can slide back. ⇒ Varlė pasiekia viršų dieną, kol dar nespėjo nuslysti atgal.
+Day # is when it reaches # m. ⇒ $1-ą dieną ji pasiekia $2 m.
+A bag has # red and # blue {N}. You take {N} out without looking. How many must you take to be SURE of one red marble? ⇒ Maiše yra $1 raudonų ir $2 mėlynų {n1.G}. Traukiate {n2.A} nežiūrėdami. Kiek jų reikia ištraukti, kad TIKRAI gautumėte vieną raudoną rutuliuką?
+A bag has # red and # blue {N}. You take {N} out without looking. How many must you take to be SURE of one blue marble? ⇒ Maiše yra $1 raudonų ir $2 mėlynų {n1.G}. Traukiate {n2.A} nežiūrėdami. Kiek jų reikia ištraukti, kad TIKRAI gautumėte vieną mėlyną rutuliuką?
+Think of the unluckiest draw. ⇒ Pagalvokite apie nesėkmingiausią traukimą.
+Unluckiest case: you first take all the blue {N} (#). ⇒ Nesėkmingiausias atvejis: pirma ištraukiate visus mėlynus {n1.A} ($1).
+Unluckiest case: you first take all the red {N} (#). ⇒ Nesėkmingiausias atvejis: pirma ištraukiate visus raudonus {n1.A} ($1).
+The next one must be red. ⇒ Kitas būtinai bus raudonas.
+The next one must be blue. ⇒ Kitas būtinai bus mėlynas.
+How many two-digit numbers have digits that add up to #? ⇒ Kiek dviženklių skaičių turi skaitmenis, kurių suma yra $1?
+List them in order: start with the smallest tens digit. ⇒ Surašykite juos iš eilės: pradėkite nuo mažiausio dešimčių skaitmens.
+List them: ~. ⇒ Surašykime: $1.
+Count them: #. ⇒ Suskaičiuokite: $1.
+Use the digits #, #, #, # once each. What is the biggest number you can make? ⇒ Panaudokite skaitmenis $1, $2, $3, $4 po vieną kartą. Koks didžiausias skaičius, kurį galite sudaryti?
+The biggest digit goes in the highest place. ⇒ Didžiausias skaitmuo rašomas aukščiausioje skiltyje.
+Put the digits in order from biggest to smallest. ⇒ Surikiuokite skaitmenis nuo didžiausio iki mažiausio.
+#, #, #, # makes #. ⇒ $1, $2, $3, $4 sudaro $5.
+A farm has # animals: chickens (# {N}) and pigs (# {N}). Together they have # {N}. How many pigs are there? ⇒ Ūkyje yra $1 {$1|gyvūnas|gyvūnai|gyvūnų}: vištos (po $2 {n1.a}) ir kiaulės (po $3 {n2.a}). Kartu jie turi $4 {n3.a}. Kiek yra kiaulių?
+Pretend every animal is a chicken. How many {N} would that be? ⇒ Įsivaizduokite, kad kiekvienas gyvūnas yra višta. Kiek tai būtų {n1.G}?
+If all were chickens: # × # = # {N}. ⇒ Jei visi būtų vištos: $1 × $2 = $3 {n1.G}.
+Extra {N}: # − # = #. ⇒ Papildomų {n1.G}: $1 − $2 = $3.
+Each pig adds # extra {N}: # ÷ # = #. ⇒ Kiekviena kiaulė prideda $1 {$1|papildomą koją|papildomas kojas|papildomų kojų}: $2 : $3 = $4.
+How many squares of any size can you find in a # × # grid of small squares? ⇒ Kiek bet kokio dydžio kvadratų galite rasti $1 × $2 mažų kvadratėlių tinklelyje?
+Count the small squares, then the # × # squares, then bigger ones. ⇒ Suskaičiuokite mažus kvadratėlius, paskui $1 × $2 kvadratus, paskui didesnius.
+Count by size (#×#, #×#, …): ~. ⇒ Skaičiuokite pagal dydį ($1×$2, $3×$4, …): $5.
+Total: #. ⇒ Iš viso: $1.
+`);
+ltAdd('dates2',`
+# − # = # days. ⇒ $1 − $2 = $3 {$3|diena|dienos|dienų}.
+`);
+ltAdd('kg',`
+# × # = # {N}. ⇒ $1 × $2 = $3 {n1.n}.
+Shelves # and # hold as many {N} as shelves # and # together. Shelf # has # {N} and shelf # has # {N}. How many more {N} are on shelf # than on shelf #? ⇒ Lentynose $1 ir $2 kartu yra tiek pat {n1.G}, kiek lentynose $3 ir $4 kartu. Lentynoje $5 yra $6 {n2.n}, o lentynoje $7 yra $8 {n3.n}. Kiek daugiau {n4.G} yra lentynoje $9 nei lentynoje $10?
+Shelf # has more than shelf #. What does that tell you? ⇒ Lentynoje $1 yra daugiau nei lentynoje $2. Ką tai reiškia?
+Both sides are equal. Shelf # has # more than shelf #. ⇒ Abi pusės lygios. Lentynoje $1 yra $2 daugiau nei lentynoje $3.
+So shelf # must have # more than shelf #. ⇒ Vadinasi, lentynoje $1 turi būti $2 daugiau nei lentynoje $3.
+Answer: #. ⇒ Atsakymas: $1.
+A row of # squares is drawn side by side. How many rectangles of any size can you find? (A square counts as a rectangle.) ⇒ Nupiešta eilė iš $1 {$1|kvadrato|kvadratų|kvadratų}, vienas šalia kito. Kiek bet kokio dydžio stačiakampių galite rasti? (Kvadratas laikomas stačiakampiu.)
+Count rectangles of width #, then width #, and so on. ⇒ Suskaičiuokite stačiakampius, kurių plotis $1, paskui kurių plotis $2, ir taip toliau.
+I add the biggest one-digit number to my number and then subtract the smallest two-digit number. I get #. What is my number? ⇒ Prie savo skaičiaus pridedu didžiausią vienaženklį skaičių, paskui atimu mažiausią dviženklį skaičių. Gaunu $1. Koks yra mano skaičius?
+I add the smallest two-digit number to my number and then subtract the biggest one-digit number. I get #. What is my number? ⇒ Prie savo skaičiaus pridedu mažiausią dviženklį skaičių, paskui atimu didžiausią vienaženklį skaičių. Gaunu $1. Koks yra mano skaičius?
+Baskets # and # hold # {N} together. Baskets # and # hold # {N} together. How many more {N} are in basket # than in basket #? ⇒ Krepšeliuose $1 ir $2 kartu yra $3 {n1.n}. Krepšeliuose $4 ir $5 kartu yra $6 {n2.n}. Kiek daugiau {n3.G} yra krepšelyje $7 nei krepšelyje $8?
+Both pairs share basket #. ⇒ Abi poros turi bendrą krepšelį $1.
+Basket # is in both pairs. ⇒ Krepšelis $1 yra abiejose porose.
+The difference between the pairs is the difference between basket # and basket #. ⇒ Porų skirtumas yra krepšelių $1 ir $2 skirtumas.
+Three numbers in a row (like #, #, #) add up to #. What is the biggest number? ⇒ Trijų iš eilės einančių skaičių (pavyzdžiui, $1, $2, $3) suma yra $4. Koks yra didžiausias skaičius?
+The middle number is the average of the three. ⇒ Vidurinis skaičius yra visų trijų vidurkis.
+The middle number is # ÷ # = #. ⇒ Vidurinis skaičius yra $1 : $2 = $3.
+The numbers are #, # and #. ⇒ Skaičiai yra $1, $2 ir $3.
+The biggest is #. ⇒ Didžiausias yra $1.
+How much bigger is the sum of # and # than their difference? ⇒ Per kiek skaičių $1 ir $2 suma didesnė už jų skirtumą?
+Work out the sum and the difference. ⇒ Apskaičiuokite sumą ir skirtumą.
+Sum: # + # = #. ⇒ Suma: $1 + $2 = $3.
+Difference: # − # = #. ⇒ Skirtumas: $1 − $2 = $3.
+width #: #, width #: #. ⇒ plotis $1: $2, plotis $3: $4.
+width #: #, width #: #, width #: #. ⇒ plotis $1: $2, plotis $3: $4, plotis $5: $6.
+width #: #, width #: #, width #: #, width #: #. ⇒ plotis $1: $2, plotis $3: $4, plotis $5: $6, plotis $7: $8.
+width #: #, width #: #, width #: #, width #: #, width #: #. ⇒ plotis $1: $2, plotis $3: $4, plotis $5: $6, plotis $7: $8, plotis $9: $10.
+width #: #, width #: #, width #: #, width #: #, width #: #, width #: #. ⇒ plotis $1: $2, plotis $3: $4, plotis $5: $6, plotis $7: $8, plotis $9: $10, plotis $11: $12.
+width #: #, width #: #, width #: #, width #: #, width #: #, width #: #, width #: #. ⇒ plotis $1: $2, plotis $3: $4, plotis $5: $6, plotis $7: $8, plotis $9: $10, plotis $11: $12, plotis $13: $14.
+width #: #, width #: #, width #: #, width #: #, width #: #, width #: #, width #: #, width #: #. ⇒ plotis $1: $2, plotis $3: $4, plotis $5: $6, plotis $7: $8, plotis $9: $10, plotis $11: $12, plotis $13: $14, plotis $15: $16.
+`);
+ltAdd('h24',`
+#:# is #:# p.m. ⇒ $1:$2 yra $3:$4 po pietų.
+So #:# p.m. is #:#. ⇒ Taigi $1:$2 po pietų yra $3:$4.
+`);
+ltAdd('hmtime',`
+#:# + # h = #:#. ⇒ $1:$2 + $3 val. = $4:$5.
+`);
+SK.forEach(k=>{const g=k.g;k.g=function(L){const q=g.call(this,L);ltAuto(q,k.id);return q}});
 const STR=[...new Set(SK.map(k=>k.s))],SUB={'Singapore maths':'Column methods, mental tricks, fractions, angles, euros, number words, 4-digit numbers, two-step problems, measures, area stories, tables and more','Workbook sums':'Sums and puzzles from the Lithuanian test book (with Lithuanian text)','Workbook problems':'Word problems from the Lithuanian test book (with Lithuanian text)','Advanced 3':'The last workbook pages: fractions, perimeter, patterns','Advanced 2':'More workbook tasks: time, comparing, word problems','Magic boxes':'Find the magic number yourself','Advanced':'Tasks like the advanced workbook','Data & logic':'Graphs, magic squares, logic','Number sense':'Bonds & smart adding','Bar models':'Singapore bar models','Times & sharing':'Arrays, × and ÷','Measuring':'Length, money, clocks','Fractions & shapes':'Fractions, perimeter, area','Patterns':'What comes next?','Challenge':'Kengūra-style puzzles'};
 
 /* ---------- Skill tracking and session ---------- */
@@ -1533,7 +2710,7 @@ function ltBatch(list){const need=list.filter(q=>q&&!q.lt&&!q._ltf&&!q._ltp);if(
 const ltNote=q=>S.lt&&!q.lt?`<p><small>🇱🇹 ${S.key?'The Lithuanian version did not load, so this one is in English.':'Add an AI key in ⚙️ Settings to get this task in Lithuanian.'}</small></p>`:'';
 function showQ(){const q=Q[i];if(S.lt&&S.key&&!q.lt&&!q._ltf){$('qa').innerHTML='<p class="q">⏳ Verčiame į lietuvių kalbą…</p>';ltBatch(Q.slice(i,i+4)).then(()=>{if(Q[i]===q)showQ()});return}
  tries=0;LTON=false;if(q.key)S.seen=(S.seen||[]).filter(x=>x!==q.key).concat(q.key).slice(-600);$('dots').innerHTML=Q.map((_,j)=>`<i class="${j==i?'cur':res[j]===1?'ok':res[j]===0?'no':''}"></i>`).join('');
- if(q.ex)return showEx(q);const inp=q.mc?`<div class="opts">${q.mc.map((o,j)=>`<button onclick="chk(${j})">${o}</button>`).join('')}</div>`
+ if(q.ex)return showEx(q);const inp=q.mc?`<div class="opts">${q.mc.map((o,j)=>`<button onclick="chk(${j})">${MOL(o)}</button>`).join('')}</div>`
   :`<div class="row ${q.a.length>4?'ig':''}">${q.a.map((_,j)=>`<input class="in" id="i${j}" inputmode="${coarse?'none':'decimal'}" onfocus="FI=this.id" autocomplete="off" placeholder="${(q.lab||[])[j]||U('Answer')}" onkeydown="if(event.key==='Enter')chk()">`).join('')}<button class="go" onclick="chk()">${U('Check ✓')}</button></div>`;
  $('qa').innerHTML=`<div class="sk">${q.ph?q.ph+' · ':''}${nm(q.k.n,q.k.id)}${q.k.id=='custom'?'':' · level '+q.L}</div><p class="q">${QT(q,'p')}</p>${q.lt?`<p class="q ltq ${LTON?'':'hide'}" id="ltq">${FL()} ${QO(q,'p')}</p>`:''}${ltNote(q)}<div class="vis">${q.m?q.m(0):''}</div>${inp}${!q.mc&&coarse?PADH:''}<div class="row" style="margin-top:10px"><button class="alt" onclick="hint()">${U('💡 Hint')}</button>${q.lt?`<button class="alt" onclick="ltq()">${S.lt?'🇬🇧 English':'🇱🇹 Lietuviškai'}</button>`:S.key&&!S.lt?'<button class="alt" onclick="trq()">🇱🇹 Lietuviškai</button>':''}</div><div id="fb"></div>`;
  const f=$('i0');if(f)f.focus()}
@@ -1885,7 +3062,7 @@ const tdueCount=()=>tUniq(tLearned().flatMap(tOwn)).filter(f=>tdue(TM,f[0],f[1])
 function tBuild(kind,T){const w=tw(TM);let f;
  if(kind=='learn')f=tOwn(T);
  else if(kind=='practice'){const rv=S.trv===0?[]:tRev(T);f=shuf([...wsamp(tUniq(tOwn(T)),w,rv.length?7:9),...wsamp(rv,w,rv.length?3:0).map(x=>[x[0],x[1],1]),[T,R(2,10)]])}
- else if(kind=='speed'){const rv=T?tRev(T):[];f=shuf(T?[...tUniq(tOwn(T)),...rv]:tUniq((tLearned().length?tLearned():[2]).flatMap(tOwn)))}
+ else if(kind=='speed'){const rv=T?tRev(T):[];f=shuf(T?tUniq(tOwn(T)):tUniq((tLearned().length?tLearned():[2]).flatMap(tOwn)))}
  else f=wsamp(tUniq((tLearned().length?tLearned():[2]).flatMap(tOwn)),w,12);
  return f.map(x=>({a:x[0],b:x[1],rv:x[2],sw:R(0,1),x:TM=='d'&&R(0,2)==0}))}
 const tqd=q=>{const u=q.sw?q.b:q.a,v=q.sw?q.a:q.b,P2=q.a*q.b;return TM=='m'?{p:`${u} × ${v} = ?`,ans:P2}:q.x?{p:`${u} × ? = ${P2}`,ans:v}:{p:`${P2} ÷ ${u} = ?`,ans:v}};
