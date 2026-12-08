@@ -915,7 +915,7 @@ const SK=[
  if(rv===undefined)rv=0;
  const ans=lv<rv?LTS:lv>rv?GTS:'=',sw=lv<rv?'less than':lv>rv?'greater than':'equal to';
  const w=`Left side: ${ls} = ${lv}\nRight side: ${rs} = ${rv}\n${lv} is ${sw} ${rv}, so the sign is ${ans}.`;
- return T(`Which sign goes in the circle (&lt;, = or &gt;)?<br><b>${ls} ○ ${rs}</b>`,ans,'Work out each side first. Then compare the two answers.',w,`Palyginkite: <b>${lts(ls)} ○ ${lts(rs)}</b>`,'Pirmiausia apskaičiuokite abi puses, paskui palyginkite atsakymus.',w,{mc:[LTS,'=',GTS]})}},
+ return T(`Which sign goes in the circle (&lt;, = or &gt;)?<br><b>${ls} ○ ${rs}</b>`,ans,'Work out each side first. Then compare the two answers.',w,`Palyginkite: <b>${lts(ls)} ○ ${lts(rs)}</b>`,'Pirmiausia apskaičiuokite abi puses, paskui palyginkite atsakymus.',`Kairė pusė: ${lts(ls)} = ${lv}\nDešinė pusė: ${lts(rs)} = ${rv}\n${lv} ${lv<rv?'yra mažiau nei':lv>rv?'yra daugiau nei':'yra lygu'} ${rv}, todėl ženklas yra ${ans}.`,{mc:[LTS,'=',GTS]})}},
 {id:'bkmd',s:'Workbook sums',n:'× and ÷ sums',g:L=>{
  const m=L==1?mdx([['×'],['÷'],['×','−'],['×','+']],2,9):L==2?mdx([['×','+'],['÷','+'],['×','−'],['+','×'],['×','÷'],['÷','×']],2,12):mdx([['÷','÷'],['÷','+','×'],['×','÷','+'],['+','×'],['−','÷'],['÷','×'],['×','÷']],2,20);
  const w=`Multiplication and division come first, from left to right.\nThen + and −.\n${m.st.join('\n')}`;
@@ -997,7 +997,7 @@ const SK=[
  return T(`Fill in the table. ${rule[0]} (Fill the boxes row by row.)`,ans,'Go row by row, from left to right.',w,`Užpildykite lentelę: ${rule[1]} (Rašykite eilutėmis iš kairės į dešinę.)`,'Eikite eilutėmis iš kairės į dešinę.',w,{m:x=>tabsvg(opS,cols,rows,x?ans:null),lab})}},
 {id:'bkfacts',s:'Workbook sums',n:'Units and special numbers',g:L=>{
  const F1=[['How many cm are there in 1 dm?',10,'Kiek centimetrų yra viename decimetre?','1 dm = 10 cm'],['How many cm are there in 1 m?',100,'Kiek centimetrų yra viename metre?','1 m = 100 cm'],['How many cents are there in 1 Eur?',100,'Kiek centų yra viename eure?','1 Eur = 100 ct'],['How many hours does a day have?',24,'Kiek valandų turi para?','1 day = 24 hours'],['How many seconds does a minute have?',60,'Kiek sekundžių turi minutė?','1 minute = 60 seconds'],['How many days does a week have?',7,'Kiek dienų turi savaitė?','1 week = 7 days'],['How many cents is half a euro?',50,'Kiek centų yra pusė euro?','Half of 100 ct is 50 ct'],['How many minutes does an hour have?',60,'Kiek minučių turi valanda?','1 hour = 60 minutes']];
- if(L==1){const f=P(F1);return T(f[0],f[1],'This is a fact worth remembering.',f[3],f[2],'Tai faktas, kurį verta įsiminti.',f[3])}
+ if(L==1){const f=P(F1);return T(f[0],f[1],'This is a fact worth remembering.',f[3],f[2],'Tai faktas, kurį verta įsiminti.',({'1 day = 24 hours':'1 para = 24 valandos','1 minute = 60 seconds':'1 minutė = 60 sekundžių','1 week = 7 days':'1 savaitė = 7 dienos','Half of 100 ct is 50 ct':'Pusė iš 100 ct yra 50 ct','1 hour = 60 minutes':'1 valanda = 60 minučių'})[f[3]]||f[3])}
  if(L==2){const k=R(0,4);
   if(k==0){const x=R(2,9);return T(`Vytautė cut a strip. It was ${x} cm short of 1 dm. How long was the strip? (in cm)`,10-x,'1 dm = 10 cm.',`1 dm = 10 cm\n10 − ${x} = ${10-x}`,`Vytautė atkirpo juostelę. Iki 1 dm trūko ${x} cm. Kokio ilgio juostelę atkirpo mergaitė?`,'1 dm = 10 cm.',`1 dm = 10 cm\n10 − ${x} = ${10-x}`)}
   if(k==1){const d=R(2,6);return T(`Ramūnas spent one week and ${d} days at the seaside. How many days is that?`,7+d,'1 week = 7 days.',`1 week = 7 days\n7 + ${d} = ${7+d}`,`Ramūnas Palangoje praleido vieną savaitę ir ${d} ${lnum(d,['dieną','dienas','dienų'])}. Kiek dienų berniukas praleido Palangoje?`,'1 savaitė = 7 dienos.',`1 savaitė = 7 dienos\n7 + ${d} = ${7+d}`)}
@@ -1526,8 +1526,10 @@ function LTOPT(o){o=String(o);let m;
  if((m=/^(?:(\d+) h)?(?: ?(\d+) min)?$/.exec(o))&&(m[1]||m[2]))return(m[1]?m[1]+' val.':'')+(m[1]&&m[2]?' ':'')+(m[2]?m[2]+' min':'');
  if((m=new RegExp('^('+Object.keys(LTNM).join('|')+'), by (\\d+) (years|cm|kg)$').exec(o))){const n=+m[2];return m[1]+', '+(m[3]=='years'?n+' '+lnum(n,['metais','metais','metų']):n+' '+m[3])}
  if((m=/^(Jam|Compote), by (\d+) l$/.exec(o)))return(m[1]=='Jam'?'Uogienės':'Kompoto')+' daugiau, '+m[2]+' l';
+ if(LTSH[o])return LTSH[o][0];
  return null}
 const LTSH={'rectangle':['stačiakampis','stačiakampiai','stačiakampių'],'square':['kvadratas','kvadratai','kvadratų'],'triangle':['trikampis','trikampiai','trikampių'],'pentagon':['penkiakampis','penkiakampiai','penkiakampių'],'hexagon':['šešiakampis','šešiakampiai','šešiakampių'],'octagon':['aštuonkampis','aštuonkampiai','aštuonkampių'],'cuboid':['gretasienis','gretasieniai','gretasienių'],'cube':['kubas','kubai','kubų'],'circle':['skritulys','skrituliai','skritulių'],'square-based pyramid':['keturkampė piramidė','keturkampės piramidės','keturkampių piramidžių'],'triangular prism':['trikampė prizmė','trikampės prizmės','trikampių prizmių']};
+const LTGS={stickers:'lipduko',cards:'kortelės',apples:'obuolio',pencils:'pieštuko',marbles:'rutuliuko',books:'knygos',sweets:'saldainio',pens:'rašiklio',pieces:'gabalo',carrots:'morkos',balls:'kamuolio',plums:'slyvos',coins:'monetos',eggs:'kiaušinio',matchsticks:'degtuko',cubes:'kubelio',children:'vaiko',legs:'kojos',dogs:'šuns',spiders:'voro',beetles:'vabalo',birds:'paukščio',bags:'maišelio',boxes:'dėžės'};
 const LTHW={one:['vienos','pirmos','antros'],two:['dviejų','antros','trečios'],three:['trijų','trečios','ketvirtos'],four:['keturių','ketvirtos','penktos'],five:['penkių','penktos','šeštos'],six:['šešių','šeštos','septintos'],seven:['septynių','septintos','aštuntos'],eight:['aštuonių','aštuntos','devintos'],nine:['devynių','devintos','dešimtos'],ten:['dešimties','dešimtos','vienuoliktos'],eleven:['vienuolikos','vienuoliktos','dvyliktos'],twelve:['dvylikos','dvyliktos','pirmos']};
 function ltComp(en,lt){const kinds=[],esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=/#th|#s|#\*|#|@|\{N\}|\{D\}|\{S\}|~/g;let src='',last=0,m;
  while((m=re.exec(en))){src+=esc(en.slice(last,m.index));const t=m[0];
@@ -1536,7 +1538,7 @@ function ltComp(en,lt){const kinds=[],esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\
  src+=esc(en.slice(last));return{re:new RegExp('^'+src+'$'),kinds,lt}}
 function ltAdd(id,txt){const a=id?(LTP[id]=LTP[id]||[]):LTG;txt.trim().split('\n').forEach(l=>{const i=l.indexOf(' ⇒ ');if(i>0)a.push(ltComp(l.slice(0,i),l.slice(i+3)))})}
 const LTNR=new RegExp(Object.keys(LTNM).join('|'),'g');
-function ltLine(line,id){if(!/[A-Za-z]{3,}|p\.m\.|a\.m\.|\d h\b/.test(line.replace(LTNR,'')))return line;
+function ltLine(line,id){if(!/[A-Za-z]{3,}|p\.m\.|a\.m\.|\d h\b|\b(of|is|and|so|by|to|in|if|as|it|are|or|no|at|on)\b/.test(line.replace(LTNR,'')))return line;
  const ln=line.replace(/\b([Aa])n (?=octagon)/g,'$1 ').replace(/^a (?=[A-Za-z]{2})/,'A ');
  for(const e of(LTP[id]||[]).concat(LTG)){const m=e.re.exec(ln);if(!m)continue;const c={n:[],m:[],o:[],d:[],s:[]};e.kinds.forEach((k,i)=>c[k].push(m[i+1]));let last=1;
   const R=e.lt.replace(/\{([^{}]*)\}|\$(\d+)|@(\d+)([gda]?)/g,(s,br,n,nm,nc)=>{
@@ -1545,7 +1547,7 @@ function ltLine(line,id){if(!/[A-Za-z]{3,}|p\.m\.|a\.m\.|\d h\b/.test(line.repla
    let x;
    if((x=/^\$(\d+)\?(.*)$/.exec(br))){const v=c.n[x[1]-1];const h=x[2].split(';').find(q=>q.split('=')[0]==v);return h?h.slice(h.indexOf('=')+1):''}
    if((x=/^\$(\d+)\|([^|]*)\|([^|]*)\|(.*)$/.exec(br)))return lnum(parseInt(c.n[x[1]-1]),[x[2],x[3],x[4]]);
-   if((x=/^n(\d+)\.([nagpGAd])$/.exec(br))){const f=LTN[c.o[x[1]-1]],k=x[2];return k=='n'?lnum(last,[f[0],f[1],f[2]]):k=='a'?lnum(last,[f[3],f[4],f[2]]):k=='d'?lnum(last,[f[5]||f[1],f[6]||f[1],f[2]]):k=='p'?f[1]:k=='G'?f[2]:f[4]}
+   if((x=/^n(\d+)\.([nagpGAdg])$/.exec(br))){const f=LTN[c.o[x[1]-1]],k=x[2];return k=='n'?lnum(last,[f[0],f[1],f[2]]):k=='a'?lnum(last,[f[3],f[4],f[2]]):k=='d'?lnum(last,[f[5]||f[1],f[6]||f[1],f[2]]):k=='p'?f[1]:k=='G'?f[2]:k=='g'?lnum(last,[LTGS[c.o[x[1]-1]]||f[2],f[2],f[2]]):f[4]}
    if((x=/^d(\d+)([ag]?)$/.exec(br)))return LTD[c.d[x[1]-1]][{'':0,a:1,g:2}[x[2]]];
    if((x=/^s(\d+)(?:\.([npG]))?$/.exec(br))){let w=c.s[x[1]-1],f=LTSH[w];if(!f)f=LTSH[w.replace(/s$/,'')];const k=x[2];return !k?f[0]:k=='n'?lnum(last,f):k=='p'?f[1]:f[2]}
    if((x=/^g(\d+)\|([^|]*)\|(.*)$/.exec(br)))return /[aė]$/.test(c.m[x[1]-1])?x[3]:x[2];
@@ -1781,7 +1783,7 @@ Find one equal part first. ⇒ Pirma raskite vieną lygią dalį.
 Find one part, then count the parts that are left. ⇒ Raskite vieną dalį, tada suskaičiuokite likusias dalis.
 One part: # ÷ # = #. ⇒ Viena dalis: $1 : $2 = $3.
 Parts left: # − # = #. ⇒ Likusios dalys: $1 − $2 = $3.
-#/# of the {N} is #. How many {N} are there altogether? ⇒ $1/$2 {n1.G} yra $3. Kiek {n2.G} yra iš viso?
+#/# of the {N} is #. How many {N} are there altogether? ⇒ $1/$2 {n1.g} yra $3. Kiek {n2.G} yra iš viso?
 One part is #. How many parts are there? ⇒ Viena dalis yra $1. Kiek yra dalių?
 One part is # and there are # equal parts. ⇒ Viena dalis yra $1, o lygių dalių yra $2.
 `);
@@ -2275,7 +2277,7 @@ Jam: # × # = # l. ⇒ Uogienė: $1 × $2 = $3 l.
 Compote: # × # = # l. ⇒ Kompotas: $1 × $2 = $3 l.
 Compote, by # l. ⇒ Kompoto daugiau, $1 l.
 Jam, by # l. ⇒ Uogienės daugiau, $1 l.
-A basket has # {N}. If only the girls of a class came and each took # ball, # {N} would be left. If only the boys came and each took # ball, # {N} would be missing. How many more boys than girls are in the class? ⇒ Krepšyje yra $1 {n1.n}. Jei ateitų tik klasės mergaitės ir kiekviena paimtų po $2 {$2|kamuolį|kamuolius|kamuolių}, liktų $3 {n2.n}. Jei ateitų tik berniukai ir kiekvienas paimtų po $4 {$4|kamuolį|kamuolius|kamuolių}, trūktų $5 {n3.G}. Kiek berniukų klasėje daugiau nei mergaičių?
+A basket has # {N}. If only the girls of a class came and each took # ball, # {N} would be left. If only the boys came and each took # ball, # {N} would be missing. How many more boys than girls are in the class? ⇒ Krepšyje yra $1 {n1.n}. Jei ateitų tik klasės mergaitės ir kiekviena paimtų po $2 {$2|kamuolį|kamuolius|kamuolių}, liktų $3 {n2.n}. Jei ateitų tik berniukai ir kiekvienas paimtų po $4 {$4|kamuolį|kamuolius|kamuolių}, trūktų $5 {n3.g}. Kiek berniukų klasėje daugiau nei mergaičių?
 Find the number of girls and the number of boys. ⇒ Raskite mergaičių ir berniukų skaičių.
 Girls: # − # = #. ⇒ Mergaitės: $1 − $2 = $3.
 Boys: # + # = #. ⇒ Berniukai: $1 + $2 = $3.
@@ -2314,9 +2316,9 @@ The pair with difference # is # and #. ⇒ Pora, kurios skirtumas $1, yra $2 ir 
 The bigger number is #. ⇒ Didesnis skaičius yra $1.
 `);
 ltAdd('steps',`
-A staircase with # steps needs # {N}. How many {N} are needed for # steps? ⇒ Laiptams iš $1 {$1|pakopos|pakopų|pakopų} reikia $2 {n1.G}. Kiek {n2.G} reikia laiptams iš $3 {$3|pakopos|pakopų|pakopų}?
+A staircase with # steps needs # {N}. How many {N} are needed for # steps? ⇒ Laiptams iš $1 {$1|pakopos|pakopų|pakopų} reikia $2 {n1.g}. Kiek {n2.G} reikia laiptams iš $3 {$3|pakopos|pakopų|pakopų}?
 Each new step adds one more cube than the step before. ⇒ Kiekviena nauja pakopa prideda vienu kubeliu daugiau nei ankstesnė.
-A staircase with # steps needs # {N}. How many steps can be built with exactly # {N}? ⇒ Laiptams iš $1 {$1|pakopos|pakopų|pakopų} reikia $2 {n1.G}. Kiek pakopų galima pastatyti iš lygiai $3 {n2.G}?
+A staircase with # steps needs # {N}. How many steps can be built with exactly # {N}? ⇒ Laiptams iš $1 {$1|pakopos|pakopų|pakopų} reikia $2 {n1.g}. Kiek pakopų galima pastatyti iš lygiai $3 {n2.g}?
 Add # + # + # + … until you reach the number of {N}. ⇒ Sudėkite $1 + $2 + $3 + … kol pasieksite {n1.G} skaičių.
 Cubes: ~ = #. ⇒ Kubeliai: $1 = $2.
 So # steps. ⇒ Taigi $1 {$1|pakopa|pakopos|pakopų}.
@@ -2327,12 +2329,12 @@ Find the length of one equal part first. ⇒ Pirma raskite vienos lygios dalies 
 # ÷ # = # cm is one part. ⇒ $1 : $2 = $3 cm yra viena dalis.
 `);
 ltAdd('multi',`
-Max has fewer than # {N}. He can make groups of #* with no {N} left over. How many {N} does he have? (He has at least one cube.) ⇒ Maksas turi mažiau nei $1 {n1.G}. Jis gali sudėti juos į grupes po $2 be liekanos. Kiek {n3.G} jis turi? (Jis turi bent vieną kubelį.)
+Max has fewer than # {N}. He can make groups of #* with no {N} left over. How many {N} does he have? (He has at least one cube.) ⇒ Maksas turi mažiau nei $1 {n1.g}. Jis gali sudėti juos į grupes po $2 be liekanos. Kiek {n3.G} jis turi? (Jis turi bent vieną kubelį.)
 Find the smallest number that is in all of these times tables. ⇒ Raskite mažiausią skaičių, esantį visose šiose daugybos lentelėse.
 Multiples of #: ~… ⇒ Skaičiaus $1 kartotiniai: $2…
 The first number that is in every one of the tables is #. ⇒ Pirmasis skaičius, esantis kiekvienoje lentelėje, yra $1.
 The next would be #, which is too big. ⇒ Kitas būtų $1, o tai per daug.
-Ugnė has fewer than # {N}. In groups of #, one cube is left over. In groups of #, one cube is also left over. What is the biggest number of {N} she could have? ⇒ Ugnė turi mažiau nei $1 {n1.G}. Dalijant į grupes po $2, lieka vienas kubelis. Dalijant į grupes po $3, taip pat lieka vienas kubelis. Koks didžiausias {n2.G} skaičius, kurį ji galėtų turėti?
+Ugnė has fewer than # {N}. In groups of #, one cube is left over. In groups of #, one cube is also left over. What is the biggest number of {N} she could have? ⇒ Ugnė turi mažiau nei $1 {n1.g}. Dalijant į grupes po $2, lieka vienas kubelis. Dalijant į grupes po $3, taip pat lieka vienas kubelis. Koks didžiausias {n2.G} skaičius, kurį ji galėtų turėti?
 Take away the # cube. What is left must fit both times tables. ⇒ Atimkite $1 kubelį. Likusi dalis turi tikti abiem daugybos lentelėms.
 Without the extra cube the number is in both the # and # times tables: ~… ⇒ Be papildomo kubelio skaičius yra ir $1, ir $2 daugybos lentelėse: $3…
 Add #: ~. ⇒ Pridėkite $1: $2.
@@ -2591,7 +2593,7 @@ Undo the doubling: # ÷ # = #. ⇒ Atšaukite padvigubinimą: $1 : $2 = $3.
 Undo the adding: # − # = #. ⇒ Atšaukite pridėjimą: $1 − $2 = $3.
 A chocolate bar has # × # squares. Each break cuts one piece into two. How many breaks make all # single squares? ⇒ Šokolado plytelę sudaro $1 × $2 kvadratėlių. Kiekvienas lūžis padalija vieną gabalą į du. Kiek lūžių reikia, kad gautumėte visus $3 pavienius kvadratėlius?
 Each break makes exactly one more piece. ⇒ Kiekvienas lūžis sukuria lygiai vienu gabalu daugiau.
-You start with # piece and need # {N}. ⇒ Pradedate nuo $1 {$1|gabalo|gabalų|gabalų} ir jums reikia $2 {n1.G}.
+You start with # piece and need # {N}. ⇒ Pradedate nuo $1 {$1|gabalo|gabalų|gabalų} ir jums reikia $2 {n1.g}.
 Each break adds exactly # piece. ⇒ Kiekvienas lūžis prideda lygiai $1 gabalą.
 # − # = # breaks. ⇒ $1 − $2 = $3 {$3|lūžis|lūžiai|lūžių}.
 A rope is cut into # equal {N}. How many cuts are needed? ⇒ Virvė supjaustoma į $1 {$1|lygų gabalą|lygius gabalus|lygių gabalų}. Kiek reikia pjūvių?
@@ -2641,7 +2643,7 @@ Put the digits in order from biggest to smallest. ⇒ Surikiuokite skaitmenis nu
 #, #, #, # makes #. ⇒ $1, $2, $3, $4 sudaro $5.
 A farm has # animals: chickens (# {N}) and pigs (# {N}). Together they have # {N}. How many pigs are there? ⇒ Ūkyje yra $1 {$1|gyvūnas|gyvūnai|gyvūnų}: vištos (po $2 {n1.a}) ir kiaulės (po $3 {n2.a}). Kartu jie turi $4 {n3.a}. Kiek yra kiaulių?
 Pretend every animal is a chicken. How many {N} would that be? ⇒ Įsivaizduokite, kad kiekvienas gyvūnas yra višta. Kiek tai būtų {n1.G}?
-If all were chickens: # × # = # {N}. ⇒ Jei visi būtų vištos: $1 × $2 = $3 {n1.G}.
+If all were chickens: # × # = # {N}. ⇒ Jei visi būtų vištos: $1 × $2 = $3 {n1.g}.
 Extra {N}: # − # = #. ⇒ Papildomų {n1.G}: $1 − $2 = $3.
 Each pig adds # extra {N}: # ÷ # = #. ⇒ Kiekviena kiaulė prideda $1 {$1|papildomą koją|papildomas kojas|papildomų kojų}: $2 : $3 = $4.
 How many squares of any size can you find in a # × # grid of small squares? ⇒ Kiek bet kokio dydžio kvadratų galite rasti $1 × $2 mažų kvadratėlių tinklelyje?
@@ -2691,7 +2693,42 @@ So #:# p.m. is #:#. ⇒ Taigi $1:$2 po pietų yra $3:$4.
 ltAdd('hmtime',`
 #:# + # h = #:#. ⇒ $1:$2 + $3 val. = $4:$5.
 `);
-SK.forEach(k=>{const g=k.g;k.g=function(L){const q=g.call(this,L);ltAuto(q,k.id);return q}});
+ltAdd('shp',`
+Which shape has # sides and # corners? ⇒ Kuri figūra turi $1 {$1|kraštinę|kraštines|kraštinių} ir $2 {$2|kampą|kampus|kampų}?
+Which shape has # sides? ⇒ Kuri figūra turi $1 {$1|kraštinę|kraštines|kraštinių}?
+A shape has as many corners as sides. ⇒ Figūra turi tiek pat kampų, kiek kraštinių.
+Count the sides of each shape. ⇒ Suskaičiuokite kiekvienos figūros kraštines.
+The {S} has # sides and # corners. ⇒ {s1} turi $1 {$1|kraštinę|kraštines|kraštinių} ir $2 {$2|kampą|kampus|kampų}.
+Picture each shape in your head. ⇒ Įsivaizduokite kiekvieną figūrą.
+Count the sides: only the {S} has #. ⇒ Suskaičiuokite kraštines: tik {s1} turi $1.
+Which shape has # sides, two long and two short? ⇒ Kuri figūra turi $1 kraštines, dvi ilgas ir dvi trumpas?
+A {S} has two long sides and two short sides. ⇒ {s1} turi dvi ilgas ir dvi trumpas kraštines.
+Which shape has # equal sides? ⇒ Kuri figūra turi $1 lygias kraštines?
+A {S} has # sides that are all the same length. ⇒ {s1} turi $1 kraštines, kurios visos vienodo ilgio.
+Which shape has no corners? ⇒ Kuri figūra neturi kampų?
+A {S} is round. It has no corners and no straight sides. ⇒ {s1} yra apvalus. Neturi kampų ir tiesių kraštinių.
+`);
+ltAdd('meas',`
+# m = # cm, so # m = # cm. ⇒ $1 m = $2 cm, todėl $3 m = $4 cm.
+`);
+ltAdd('fam',`
+# + # = #, so # − # = ?  ⇒ $1 + $2 = $3, todėl $4 − $5 = ?
+# + # = #, so # − # = ? ⇒ $1 + $2 = $3, todėl $4 − $5 = ?
+# + # = #, so # − # = #. ⇒ $1 + $2 = $3, todėl $4 − $5 = $6.
+# − # = #, so # + # = ? ⇒ $1 − $2 = $3, todėl $4 + $5 = ?
+# − # = #, so # + # = #. ⇒ $1 − $2 = $3, todėl $4 + $5 = $6.
+# × # = #, so # ÷ # = ? ⇒ $1 × $2 = $3, todėl $4 : $5 = ?
+# × # = #, so # ÷ # = #. ⇒ $1 × $2 = $3, todėl $4 : $5 = $6.
+# ÷ # = #, so # × # = ? ⇒ $1 : $2 = $3, todėl $4 × $5 = ?
+# ÷ # = #, so # × # = #. ⇒ $1 : $2 = $3, todėl $4 × $5 = $6.
+`);
+ltAdd('fracw',`
+#/# of # is #. ⇒ $1/$2 iš $3 yra $4.
+`);
+ltAdd('fence',`
+#/# of # = #. #/# of # = #. ⇒ $1/$2 iš $3 = $4. $5/$6 iš $7 = $8.
+`);
+SK.forEach(k=>{const g=k.g;k.g=function(L){const q=g.call(this,L);ltAuto(q,k.id);if(q.lt)for(const f of['p','h','w'])if(typeof q.lt[f]=='string')q.lt[f]=q.lt[f].replace(/(\d) h\b(?!\w)/g,'$1 val.');return q}});
 const STR=[...new Set(SK.map(k=>k.s))],SUB={'Singapore maths':'Column methods, mental tricks, fractions, angles, euros, number words, 4-digit numbers, two-step problems, measures, area stories, tables and more','Workbook sums':'Sums and puzzles from the Lithuanian test book (with Lithuanian text)','Workbook problems':'Word problems from the Lithuanian test book (with Lithuanian text)','Advanced 3':'The last workbook pages: fractions, perimeter, patterns','Advanced 2':'More workbook tasks: time, comparing, word problems','Magic boxes':'Find the magic number yourself','Advanced':'Tasks like the advanced workbook','Data & logic':'Graphs, magic squares, logic','Number sense':'Bonds & smart adding','Bar models':'Singapore bar models','Times & sharing':'Arrays, × and ÷','Measuring':'Length, money, clocks','Fractions & shapes':'Fractions, perimeter, area','Patterns':'What comes next?','Challenge':'Kengūra-style puzzles'};
 
 /* ---------- Skill tracking and session ---------- */
@@ -3165,11 +3202,11 @@ const GC=new Map();
 function pcm2wav(b64,rate=24000){const bin=atob(b64);let n=bin.length>>1;const cut=n>rate*.6?Math.floor(rate*.24):0;n-=cut;const p=new Int16Array(n);for(let i=0;i<n;i++)p[i]=(bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8))<<16>>16;const f=Math.min(n,Math.floor(rate*.09)),g=Math.min(n,Math.floor(rate*.005));for(let i=0;i<f;i++)p[n-1-i]=p[n-1-i]*(i/f);for(let i=0;i<g;i++)p[i]=p[i]*(i/g);
  const buf=new ArrayBuffer(44+2*n),v=new DataView(buf),w=(o,t)=>[...t].forEach((c,k)=>v.setUint8(o+k,c.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,36+2*n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,2*n,true);for(let i=0;i<n;i++)v.setInt16(44+2*i,p[i],true);return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
 const GP=new Map();
-function gemUrl(text,voice){const key=voice+'|'+text;if(GP.has(key))return GP.get(key);const p=(async()=>{if(!S.key){$('keyM').classList.remove('hide');throw new Error('Add your API key first (🔑 button).')}
+function gemUrl(text,voice,lang='lt'){const key=voice+'|'+lang+'|'+text;if(GP.has(key))return GP.get(key);const p=(async()=>{if(!S.key){$('keyM').classList.remove('hide');throw new Error('Add your API key first (🔑 button).')}
  const ms=[...new Set(['gemini-3.8-flash-lite-tts','gemini-3.8-flash-tts',...(typeof modelList=='function'?modelList():[]).filter(m=>/tts/.test(m)&&!/pro/.test(m))])].slice(0,4);let err;
- for(const m of ms){try{const j=await call(`models/${m}:generateContent`,{method:'POST',body:JSON.stringify({contents:[{parts:[{text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}})}),p=j.candidates?.[0]?.content?.parts?.find(x=>x.inlineData||x.inline_data),d=p&&(p.inlineData||p.inline_data);if(d)return pcm2wav(d.data,+((/rate=(\d+)/.exec(d.mimeType||d.mime_type||'')||[])[1])||24000)}catch(x){err=x}}
+ for(const m of ms){try{const j=await call(`models/${m}:generateContent`,{method:'POST',body:JSON.stringify({contents:[{parts:[{text:lang=='lt'?'Say in clear, natural Lithuanian, calmly: '+text:text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}})}),p=j.candidates?.[0]?.content?.parts?.find(x=>x.inlineData||x.inline_data),d=p&&(p.inlineData||p.inline_data);if(d)return pcm2wav(d.data,+((/rate=(\d+)/.exec(d.mimeType||d.mime_type||'')||[])[1])||24000)}catch(x){err=x}}
  throw err||new Error('No audio returned')})();GP.set(key,p);p.catch(()=>GP.delete(key));if(GP.size>80)GP.delete(GP.keys().next().value);return p}
-async function gemSay(text,voice,slow,done,lang='lt'){const t=ST;try{const url=await gemUrl(text,voice);if(t!==ST)return;['vw','vw2','vw3'].forEach(i=>$(i).classList.add('hide'));const a=new Audio(url);a.playbackRate=slow?.8:1;a.onended=()=>done&&done();au=a;await a.play()}catch(e){if(t!==ST)return;gSay(text,slow,done,lang);warn(`<b>Gemini voice unavailable</b> (${esc(e.message)}). Used the Google voice instead.`)}}
+async function gemSay(text,voice,slow,done,lang='lt'){const t=ST;try{const url=await gemUrl(text,voice,lang);if(t!==ST)return;['vw','vw2','vw3'].forEach(i=>$(i).classList.add('hide'));const a=new Audio(url);a.playbackRate=slow?.8:1;a.onended=()=>done&&done();au=a;await a.play()}catch(e){if(t!==ST)return;gSay(text,slow,done,lang);warn(`<b>Gemini voice unavailable</b> (${esc(e.message)}). Used the Google voice instead.`)}}
 /* Google Translate's Lithuanian voice (needs internet) */
 function gSay(text,slow,done,lang='lt'){const parts=chunk(text);let i=0,u=0;const sp=slow?.4:1,Q=()=>encodeURIComponent(parts[i]),
  U=[()=>`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${lang}&ttsspeed=${sp}&q=${Q()}`,()=>`https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${lang}&ttsspeed=${sp}&q=${Q()}`,()=>`https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=${lang}&q=${Q()}`,()=>`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${lang}&total=1&idx=0&textlen=${parts[i].length}&q=${Q()}`],
@@ -3177,11 +3214,13 @@ function gSay(text,slow,done,lang='lt'){const parts=chunk(text);let i=0,u=0;cons
  const next=()=>{if(i>=parts.length){done&&done();return}u=0;try_()},
  try_=()=>{if(u>=U.length)return fail();const a=new Audio(U[u++]());au=a;let bad=0;const retry=()=>{if(bad||au!==a)return;bad=1;try_()};a.onended=()=>{i++;next()};a.onerror=retry;a.play().catch(retry)};
  ['vw','vw2','vw3'].forEach(i=>$(i).classList.add('hide'));next()}
+const ltDev=()=>V.find(v=>/^(lt|lit)([-_]|$)/i.test(v.lang))||V.find(v=>/lithuan|lietuv|ingut/i.test(v.name));
 function say(text,slow,who,done){if(!text)return;const pref=(who=='d'&&S.dvoice)||S.voice||'auto',tts='speechSynthesis' in window;
- const en=who=='d'||who=='e',v=pref==='google'||!tts?null:(en?(V.find(v=>/^en[-_](GB|US)/i.test(v.lang)&&/google|natural/i.test(v.name))||V.find(v=>/^en/i.test(v.lang))):(V.find(v=>/^lt/i.test(v.lang))||V.find(v=>/lithuan|lietuv/i.test(v.name))));
+ const en=who=='d'||who=='e',v=pref==='google'||!tts?null:(en?(V.find(v=>/^en[-_](GB|US)/i.test(v.lang)&&/google|natural/i.test(v.name))||V.find(v=>/^en/i.test(v.lang))):ltDev());
  stopSay();
+ if(!en&&!v&&pref==='auto'&&S.key)return gemSay(text,'Kore',slow,done,'lt');
  if(pref.startsWith('g:'))return gemSay(text,pref.slice(2),slow,done,en?'en':'lt');
- if(!v){if(pref==='device'){warn('<b>No '+(en?'English':'Lithuanian')+' voice on this device.</b> Choose <b>Voice: Google</b> in the voice menu to use the Google Translate voice instead.');return done&&done(1)}return gSay(text,slow,done,en?'en':'lt')}
+ if(!v){if(pref==='device'){warn('<b>No '+(en?'English':'Lithuanian')+' voice on this device.</b> Android\'s Google voice has no Lithuanian. Choose a <b>Gemini voice</b> in the voice menu (needs your API key and internet), or install the free offline Lithuanian voice <b>Ingutė</b> (search “Android LT Ingutė”) and pick it in Android Settings → Text-to-speech.');return done&&done(1)}return gSay(text,slow,done,en?'en':'lt')}
  ['vw','vw2','vw3'].forEach(i=>$(i).classList.add('hide'));
  (text.match(/[^.!?]+[.!?]*/g)||[text]).forEach((s,k,a)=>{const u=new SpeechSynthesisUtterance(s.trim());u.voice=v;u.lang=v.lang;u.rate=slow?.6:.8;if(k==a.length-1)u.onend=()=>done&&done();speechSynthesis.speak(u)})}
 function gt(){const t=$('tx').value.trim();window.open(`https://translate.google.com/?sl=lt&tl=en&text=${encodeURIComponent(t)}&op=translate`,'_blank')}
@@ -3191,7 +3230,7 @@ const pageText=()=>(storyFor(cur)||{p:[]}).p.join(' ')
 var PL={s:[],i:0,st:'stop',tok:0,slow:0};
 const plSegs=()=>PL.s.length?PL.s:(PL.s=chunk(pageText().replace(/\s+/g,' ').trim()));
 function plUI(){const n=PL.s.length,w=[...document.querySelectorAll('#p0 .w,#p1 .w')];$('plp').textContent=PL.st=='play'?'⏸ Pause':PL.st=='pause'?'▶ Continue':'▶ Listen';$('plc').textContent=PL.st=='stop'?'':hasA()?'🎧 MP3':`${PL.i+1} / ${n}`;$('pls').setAttribute('aria-pressed',!!PL.slow);$('pls').classList.toggle('on',!!PL.slow);w.forEach(x=>x.classList.remove('plon'));if(PL.st=='stop'||!n||hasA())return;let a=0;for(let k=0;k<PL.i;k++)a+=PL.s[k].split(/\s+/).length;w.slice(a,a+PL.s[PL.i].split(/\s+/).length).forEach(x=>x.classList.add('plon'));if(w[a])w[a].scrollIntoView({block:'nearest',behavior:'smooth'})}
-function plRun(){if(hasA())return plAudio();const sg=plSegs();if(!sg.length)return;if(PL.i>=sg.length)PL.i=0;const t=++PL.tok,i=PL.i,pv=S.voice||'auto';PL.st='play';plUI();if(pv.startsWith('g:')&&sg[i+1])gemUrl(sg[i+1],pv.slice(2)).catch(()=>{});say(sg[i],PL.slow,(storyFor(cur)||{}).lang=='en'?'e':0,err=>{if(PL.tok!==t)return;if(err)return plStop();PL.i++;if(PL.i>=sg.length){PL.i=0;PL.st='stop';plUI();return}plRun()})}
+function plRun(){if(hasA())return plAudio();const sg=plSegs();if(!sg.length)return;if(PL.i>=sg.length)PL.i=0;const t=++PL.tok,i=PL.i,pv=S.voice||'auto';PL.st='play';plUI();const gEn=(storyFor(cur)||{}).lang=='en';if(sg[i+1]){if(pv.startsWith('g:'))gemUrl(sg[i+1],pv.slice(2),gEn?'en':'lt').catch(()=>{});else if(pv=='auto'&&S.key&&!gEn&&!ltDev())gemUrl(sg[i+1],'Kore','lt').catch(()=>{})}say(sg[i],PL.slow,(storyFor(cur)||{}).lang=='en'?'e':0,err=>{if(PL.tok!==t)return;if(err)return plStop();PL.i++;if(PL.i>=sg.length){PL.i=0;PL.st='stop';plUI();return}plRun()})}
 function plPause(){if(PL.st!='play')return;PL.tok++;stopSay();PL.st='pause';plUI()}
 function plToggle(){PL.st=='play'?plPause():plRun()}
 function plStop(){PL.tok++;stopSay();if(PA)try{PA.currentTime=0}catch(e){}PL.st='stop';PL.i=0;plUI()}
