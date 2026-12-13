@@ -94,6 +94,7 @@ button.hot{background:var(--pink-d);color:#fff;--sh:#9d1f48}
 .ewt{font:600 1.6rem/1.2 var(--f-head);color:var(--blue-d);border-bottom:3px solid var(--blue);padding-bottom:.25rem;margin:.5rem 0 .1rem}
 .ewi{color:var(--muted);font-weight:700;margin:.4rem 0 .8rem}
 .ewlab{font-weight:800;color:var(--muted);text-align:center;margin-top:.4rem}
+.spi{font:700 1.7rem/1.2 var(--f-head);width:min(15rem,60vw);padding:.5rem .8rem;border:3px solid var(--blue);border-radius:var(--r-s);text-align:center}.spc{touch-action:none;width:100%;max-width:34rem;aspect-ratio:5/2;background:#fff;border:3px solid var(--blue);border-radius:var(--r-m);display:block;margin:.6rem auto}
 .ewbig{font:600 2.4rem/1.2 var(--f-head);text-align:center;margin:.4rem 0 1rem}.ewsp{vertical-align:middle;font-size:1.1rem;min-height:2.5rem;padding:.2rem .7rem}
 .ewdef,.ewsen{font-size:1.3rem;font-weight:600;line-height:1.55;background:var(--blue-t);border-left:6px solid var(--blue);border-radius:var(--r-m);padding:.9rem 1.1rem;margin:.6rem 0 1.1rem}.ewsen b{background:var(--sun-t);border-radius:.4rem;padding:0 .3rem;color:var(--ink)}
 .ewos{display:grid;gap:.6rem}@media(min-width:760px){.ewos.w2{grid-template-columns:1fr 1fr}}
@@ -2866,7 +2867,7 @@ function chk(j){const q=Q[i];let ok;GVX=null;DGX='';
  if(GVX&&q.a.length==1)DGX=diag(q,GVX[0]);
  if(!tries++){snd.no();$('qa').classList.remove('shake');void $('qa').offsetWidth;$('qa').classList.add('shake');$('fb').innerHTML=`<div class="fb">${U('🤔 Not yet – try once more.')}${DGX?`<br>🔎 ${DGX}`:''}<br>💡 ${QT(q,'h')}${lth(q)}</div>`}
  else done(0)}
-const SF={'Workbook problems':1.2,'Singapore maths':1.2,'Magic boxes':1.2,'Advanced':1.2,'Advanced 2':1.4,'Advanced 3':1.4,'Challenge':1.7},qStars=(q,t)=>{const p=Math.round((({1:7,2:10,3:14})[q.L]||10)*(SF[q.k.s]||1));return t?Math.ceil(p/2):p};
+const SF={'Workbook problems':1.2,'Singapore maths':1.2,'Magic boxes':1.2,'Advanced':1.2,'Advanced 2':1.4,'Advanced 3':1.4,'Challenge':1.7},qStars=(q,t)=>{const p=2*Math.round((({1:7,2:10,3:14})[q.L]||10)*(SF[q.k.s]||1));return t?Math.ceil(p/2):p};
 function done(first){const q=Q[i],r=q.k.id=='custom'?{h:[],n:0,ok:0,lv:1}:rec(q.k),pt=qStars(q,tries);
  const okFinal=!tries&&first||(tries&&first);const pts=first?pt:0;got+=pts;S.pts+=pts;
  res[i]=first&&!tries?1:0;hits+=res[i];{const L=S.log||(S.log={}),dk=new Date().toLocaleDateString('en-CA'),e=L[dk]||(L[dk]={n:0,ok:0,by:{}}),b=e.by[q.k.s]||(e.by[q.k.s]=[0,0]);e.n++;e.ok+=res[i];b[0]++;b[1]+=res[i];const ks=Object.keys(L).sort();if(ks.length>90)ks.slice(0,ks.length-90).forEach(x=>delete L[x])}
@@ -2875,7 +2876,7 @@ function done(first){const q=Q[i],r=q.k.id=='custom'?{h:[],n:0,ok:0,lv:1}:rec(q.
  $('qa').querySelectorAll('input,.opts button').forEach(e=>e.disabled=true);$('qa').querySelectorAll('.pad').forEach(e=>e.remove());
  const v=q.m?`<div class="vis">${q.m(1)}</div>`:'';
  $('fb').innerHTML=`<div class="fb ${first?'good pop':''}"><b>${first?(S.lt?`🎉 Teisingai! +${pts} ⭐`:`🎉 Correct! +${pts} ⭐`):(S.lt?`💪 Atsakymas: ${q.a.join(' ir ')}. Pažiūrėkime, kodėl:`:`💪 The answer is ${q.a.join(' and ')}. Let's see why:`)}</b>${DGX&&!first?`<p>🔎 ${DGX}</p>`:''}${v}<ol class="st">${String(QT(q,'w')).split('\n').map(l=>`<li><span>${l}</span></li>`).join('')}</ol>${q.lt&&LTON&&QO(q,'w')?`<ol class="st ltw">${QO(q,'w').split('\n').map(l=>`<li><span>${FL()} ${l}</span></li>`).join('')}</ol>`:''}${S.key?`<button class="alt" onclick="askTask()">${U('🤖 Ask the tutor')}</button> `:''}<button class="go" onclick="next()">${i<Q.length-1?U('Next question ▶'):U('Finish 🎉')}</button></div>`}
-function dailyBonus(){const dw=Q.length?Q.reduce((a,q)=>a+qStars(q,0),0)/Q.length/10:1;return clampN(Math.round((10+10*hits/Math.max(1,TOT))*dw),10,34)}
+function dailyBonus(){const dw=Q.length?Q.reduce((a,q)=>a+qStars(q,0),0)/Q.length/10:1;return 2*clampN(Math.round((10+10*hits/Math.max(1,TOT))*dw),10,34)}
 function next(){if(++i<Q.length)return showQ();
  const t=new Date().toDateString(),eff=got>0,DAILY0=DAILY;let bonus=0;if(eff){touchStreak();award('first');cheer(10);if(DAILY&&S.dailyOn!==t&&hits>=.4*TOT){S.dailyOn=t;bonus=dailyBonus();S.pts+=bonus;got+=bonus;award('daily');if(!NEW.includes('stage')&&stageOf(S.pts)>stageOf(S.pts-bonus)){NEW.push('stage');PS=stageOf(S.pts-bonus)}}giveTreat(DAILY&&bonus?2:1)}DAILY=0;if(hits==TOT)award('perf');if(new Date().getHours()<9)S.early=(S.early||0)+1;save();
  const nw=NEW.splice(0);if(hits>=.6*TOT){confetti();snd.win()} $('qa').innerHTML=`<div class="fin"><div class="mas l" id="sm"></div><div><h2>${U(hits>=.9*TOT?'🏆 Superstar!':hits>=.6*TOT?'🌟 Great job!':'💪 Good practice!')}</h2><p class="q">${S.lt?`${hits} iš ${TOT} teisingai iš pirmo karto`:`${hits} of ${TOT} right first time`}</p><p>${S.lt?`+${got} ⭐ šiandien · iš viso ${Math.round(S.pts)} ⭐`:`+${got} ⭐ today · ${Math.round(S.pts)} ⭐ in total`}</p>${newHtml(nw)}${eff?'':`<p class="fb">${S.lt?'Šį kartą be skanėsto – atsakykite bent į vieną klausimą teisingai 🍎':'No treat this time – get at least one question right to earn one 🍎'}</p>`}${DAILY0&&!bonus&&eff?`<p class="fb">${S.lt?'Dienos bonusas jau gautas šiandien.':'Daily bonus already collected today (or score at least 40%).'}</p>`:''}<div class="row"><button class="go" onclick="start()">${U('Play again')}</button><button class="alt" onclick="go('home')">${U('Home')}</button></div></div></div>`;$('dots').innerHTML='';reveal($('sm'))}
@@ -3079,7 +3080,7 @@ function aiRender(){if(!AIC)return;const{kind,src}=AIC,B=$('aiB');if(AIC.busy){B
  const Q=AIQ;if(Q.i>=Q.qs.length){const p=Q.sc/Q.qs.length;if(!Q.pay)Q.pay=aiPay(src,Q.sc,Q.qs.length);const py=Q.pay,pm=py.earn>0?`<p class="aiq">+${py.earn} ⭐${py.bonus?' (perfect bonus!)':''}</p>`:Q.sc>0?`<p><small>No new stars: you already earned stars for ${py.best>=Q.sc?'this score':'these answers'} on this ${src.bk?'book':'story'}. Beat your best (${py.best} right) to earn more.</small></p>`:'';B.innerHTML=`<h3>${p==1?'🏆 Perfect!':p>=.6?'🌟 Well done!':'💪 Good try!'}</h3><p class="aiq">${Q.sc} / ${Q.qs.length} right</p>${pm}<p>${p>=.6?'You understood the story well.':'Read the story once more and try again.'}</p><div class="row"><button class="go" onclick="AIQ=null;aiRender()">🔁 Same questions again</button><button class="alt" onclick="aiRun(1)">✨ New questions</button></div>`;return}
  const q=Q.qs[Q.i],ans=Q.pick>=0;B.innerHTML=`${aiSel()}<p><small>Question ${Q.i+1} of ${Q.qs.length}</small></p><p class="aiq">${esc(q.q)}</p>${q.o.map((o,j)=>`<button class="alt aio ${ans?(o.c?'ok':j==Q.pick?'no':''):''}" ${ans?'disabled':''} onclick="aiPick(${j})">${esc(o.t)}</button>`).join('')}${ans?`<div class="aiw">${q.o[Q.pick].c?'✅ Right!':'❌ Not quite.'} ${esc(q.why)}</div><div class="row"><button class="go" onclick="AIQ.i++;AIQ.pick=-1;aiRender()">${Q.i+1<Q.qs.length?'Next ▶':'See my score'}</button></div>`:''}`}
 function moreTog(b){const p=b.parentElement,o=p.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕ Less':'⋯ More'}
-function aiPay(src,sc,n){const R_=S.aiQr||(S.aiQr={}),b=R_[src.key]||{c:0,b:0},pq=clampN(Math.min(wcnt(src.text),800)/40,2,20),gain=Math.max(0,sc-b.c)*pq,bonus=(sc==n&&n>0&&!b.b)?2*pq:0,earn=gain+bonus;
+function aiPay(src,sc,n){const R_=S.aiQr||(S.aiQr={}),b=R_[src.key]||{c:0,b:0},pq=2*clampN(Math.min(wcnt(src.text),800)/40,2,20),gain=Math.max(0,sc-b.c)*pq,bonus=(sc==n&&n>0&&!b.b)?2*pq:0,earn=gain+bonus;
  R_[src.key]={c:Math.max(b.c,sc),b:b.b||(sc==n&&n>0?1:0)};if(earn>0){S.pts+=earn;try{confetti()}catch(e){}}save();return{earn,pq,best:b.c,bonus}}
 function aiPick(j){const Q=AIQ;if(!Q||Q.pick>=0)return;Q.pick=j;if(Q.qs[Q.i].o[j].c){Q.sc++;try{snd.ok()}catch(e){}}aiRender()}
 function aiSay(){const r=(S.aiSum||{})[AIC.src.key+'|'+(S.aiL||'same')];if(!r)return;const L=S.aiL||'same',en=L=='English'||(L=='same'&&AIC.src.lang=='English');say(r.summary+' '+r.takeaways.join('. '),0,en?'e':undefined)}
@@ -3175,7 +3176,7 @@ async function btr(){const f=$('bfull');f.classList.remove('hide');f.textContent
 function bpic(e){const b=cb();Promise.all([...e.target.files].map(f=>resize(f,900,.72))).then(a=>{try{localStorage.setItem(ik(b.id,b.pos),JSON.stringify(gimgs(b.id,b.pos).concat(a)))}catch(x){alert('Storage is full. Remove some pictures first.')}bdraw()});e.target.value=''}
 function pdel(i){const b=cb(),l=gimgs(b.id,b.pos);l.splice(i,1);localStorage.setItem(ik(b.id,b.pos),JSON.stringify(l));bdraw()}
 const wcnt=t=>(String(t||'').match(/\S+/g)||[]).length,clampN=(v,a,z)=>Math.max(a,Math.min(z,Math.round(v)));
-const starsStory=s=>clampN(wcnt([s.t,...(s.p||[])].join(' '))/4,20,200),starsPart=(b,p)=>clampN(wcnt(b.parts[p])/6,10,100),starsBook=b=>clampN(wcnt(b.parts.join(' '))/25,20,500);
+const starsStory=s=>2*clampN(wcnt([s.t,...(s.p||[])].join(' '))/4,20,200),starsPart=(b,p)=>2*clampN(wcnt(b.parts[p])/6,10,100),starsBook=b=>2*clampN(wcnt(b.parts.join(' '))/25,20,500);
 function bdone(){const b=cb(),fresh=!b.done.includes(b.pos),last=b.pos==b.parts.length-1;let earn=0;touchStreak();cheer(fresh?5:2);if(fresh){giveTreat(1);earn=starsPart(b,b.pos);if((Date.now()-BT)/1e3<Math.min(wcnt(b.parts[b.pos])/6,45))earn=Math.ceil(earn/2);b.done.push(b.pos);rlg(b.done.length==b.parts.length&&b.parts.length>1?'book':'part');if(b.done.length==b.parts.length&&b.parts.length>1)earn+=starsBook(b);S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}award('bk1');if(b.done.length==b.parts.length)award('bkd')}
  const all=b.done.length==b.parts.length;if(!last)b.pos++;save();if(last||NEW.length)cel(all?'📘 You finished the book!':'✅ Nice reading!',fresh?'+'+earn+' ⭐':'');bdraw();if(!last&&!NEW.length)$('btw').textContent='✅ +'+earn+' ⭐ Next part!'}
 
@@ -3228,7 +3229,7 @@ function tBuild(kind,T){const w=tw(TM);let f;
 const tqd=q=>{const u=q.sw?q.b:q.a,v=q.sw?q.a:q.b,P2=q.a*q.b;return TM=='m'?{p:`${u} × ${v} = ?`,ans:P2}:q.x?{p:`${u} × ? = ${P2}`,ans:v}:{p:`${P2} ÷ ${u} = ?`,ans:v}};
 function ttip(a,b){const t=[a,b].sort((x,y)=>TPR.indexOf(x)-TPR.indexOf(y))[0],o=t==a?b:a;return{1:'Any number × 1 stays the same.',2:`Double ${o}: ${o} + ${o} = ${2*o}.`,10:`${o} tens = ${10*o}. Put a 0 after ${o}.`,5:`Count by 5s, or take half of 10 × ${o}: ${10*o} ÷ 2 = ${5*o}.`,4:`Double, then double again: ${o}+${o} = ${2*o}, ${2*o}+${2*o} = ${4*o}.`,3:`Double ${o}, then add one more ${o}: ${2*o} + ${o} = ${3*o}.`,9:`10 × ${o} − ${o} = ${10*o} − ${o} = ${9*o}.`,6:`5 × ${o} + ${o} = ${5*o} + ${o} = ${6*o}.`,8:`Double 4 × ${o}: ${4*o} + ${4*o} = ${8*o}.`,7:'5 × 7 + 2 × 7 = 35 + 14 = 49.'}[t]}
 const tStars=n=>{if(!n)return;S.pts+=n;if(stageOf(S.pts)>stageOf(S.pts-n)){NEW.push('stage');PS=stageOf(S.pts-n)}};
-function tRec(q,ok,dt){const f=tf(TM,q.a,q.b);f.n++;f.t=Date.now();let st=0;if(ok){f.k++;const fast=dt<=3.5;f.b=fast?Math.min(5,f.b+1):Math.max(1,f.b);st=fast?2:1}else f.b=1;tStars(st);[q.a,q.b].filter((t,i,a)=>TTO.includes(t)&&a.indexOf(t)==i).forEach(t=>{const id=(TM=='m'?'tm':'td')+t;if(tdone(TM,t)&&!S.stk.includes(id))award(id)});if(TTO.every(t=>tdone('m',t)))award('tmall');return st}
+function tRec(q,ok,dt){const f=tf(TM,q.a,q.b);f.n++;f.t=Date.now();let st=0;if(ok){f.k++;const fast=dt<=3.5;f.b=fast?Math.min(5,f.b+1):Math.max(1,f.b);st=fast?4:2}else f.b=1;tStars(st);[q.a,q.b].filter((t,i,a)=>TTO.includes(t)&&a.indexOf(t)==i).forEach(t=>{const id=(TM=='m'?'tm':'td')+t;if(tdone(TM,t)&&!S.stk.includes(id))award(id)});if(TTO.every(t=>tdone('m',t)))award('tmall');return st}
 function tmap(){let h='<table class="tmap"><tr><th></th>'+[1,2,3,4,5,6,7,8,9,10].map(i=>`<th>${i}</th>`).join('')+'</tr>';for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const bx=r==1||c==1?5:((S.tf&&S.tf[TM][tk(r,c)])||{b:0}).b;h+=`<td style="background:${TCOL[bx]}" onclick="tinfo(${r},${c})">${r*c}</td>`}h+='</tr>'}return h+'</table>'}
 function tinfo(a,b){$('tinfo').innerHTML=`<div class="fb"><div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">${bond(a*b,a,b)}<div><b>${a} × ${b} = ${a*b}</b><br>${b} × ${a} = ${a*b}<br>${a*b} ÷ ${a} = ${b}<br>${a*b} ÷ ${b} = ${a}</div></div><p>💡 ${ttip(a,b)}</p></div>`}
 function tshow(){clearInterval(TIV);TR=null;S.tl=S.tl||{};S.tb=S.tb||{};const m=TM=='m',nx=TTO.find(t=>!tdone(TM,t)),du=tdueCount();
@@ -3381,7 +3382,7 @@ function hgLevel(n){hgSet().lv=n;save();hgNew()}
 function hgGuess(c){if(HG.over||HG.g.includes(c))return;HG.g.push(c);if([...HG.w].includes(c)){snd.ok()}else{HG.miss++;snd.no()}
  const won=[...HG.w].every(x=>HG.g.includes(x));if(won||HG.miss>=HG.max){HG.over=won?1:2;hgEnd(won)}hgDraw()}
 function hgEnd(won){const st=hgSet(),t=new Date().toDateString();if(!st.day||st.day.d!==t)st.day={d:t,n:0};let earn=0;
- if(won){touchStreak();cheer(4);if(st.day.n<6){const base=[4,7,11][st.lv-1];earn=Math.max(2,base-HG.miss);st.day.n++;S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}}}
+ if(won){touchStreak();cheer(4);if(st.day.n<6){const base=[8,14,22][st.lv-1];earn=Math.max(4,base-HG.miss*2);st.day.n++;S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}}}
  HG.earn=earn;save();setTimeout(()=>say(HG.w,0,'e'),300);if(won&&earn)cel("🎉 You saved the stick friend!",'+'+earn+' ⭐')}
 function hgSvg(){const m=HG.miss,lost=HG.over==2,won=HG.over==1,n=m;
  const cls=k=>m==k?'pp':'';
@@ -3845,6 +3846,7 @@ const EWM=`1|fast, speedy|quick|fast
 3|damp, moist|wet|wet
 3|rapid, swift|fast|fast`.split('\n').map(l=>{const[a,l1,r,t]=l.split('|');return{lv:+a,l:l1,r,t,mm:1}});
 const EWT=[
+ ['spell','🎧','Spelling by ear','Hear the word, then type or write it','#12a05c','Listen to the word and spell it.'],
  ['defs','📝','Word definitions','Pick the best meaning for the word','#2f6fed','Select the best definition for each word.'],
  ['mean','🔍','Words & meanings','Read the meaning, find the word','#19b38a','Pick the word that matches the meaning.'],
  ['ctx','🧩','Context clues','Use the sentence to work out the meaning','#ff8a3d','Choose the correct meaning of each word in bold.'],
@@ -3865,6 +3867,7 @@ function ewHub(){const st=ewSt();$('ew').innerHTML=`<div class="rhead"><h2>📚 
  <div class="row" style="justify-content:center;gap:.5rem">${[1,2,3].map(n=>`<button class="${st.lv==n?'go':'alt'}" onclick="ewLevel(${n})">${['Easy','Medium','Hard'][n-1]}</button>`).join('')}</div>
  <div class="ewg">${EWT.map(([id,e,n,d,c])=>`<button class="ewc" style="--c:${c}" onclick="ewStart('${id}')"><span class="ewe">${e}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div>
  <div class="row" style="justify-content:center"><button class="go" style="font-size:1.1rem;min-height:3.2rem" onclick="ewStart('mix')">🎲 Mixed round</button></div>
+ <div class="row" style="justify-content:center"><button class="alt" onclick="spEdit()">✏️ My spelling words (${spMine().length})${ewSt().only?' · only mine':''}</button></div>
  <p style="text-align:center"><small>Each round has about 5–8 questions. You earn ⭐ for answers you get right the first time.</small></p>`}
 function ewLevel(n){ewSt().lv=n;save();ewHub()}
 function ewChItem(t,e){const L=EW.lv,nd=t=='mean'?(L==1?2:3):(L==1?1:2),ds=shuf(EWV.filter(x=>x.pos==e.pos&&x.w!=e.w)).slice(0,nd),i=ewInfo(t),sen=esc(e.s).replace(/\*(.+?)\*/g,'<b>$1</b>'),why=`<b>${esc(e.w)}</b> – ${esc(e.d)}`;
@@ -3875,7 +3878,7 @@ function ewChItem(t,e){const L=EW.lv,nd=t=='mean'?(L==1?2:3):(L==1?1:2),ds=shuf(
  return{t,ti:i[2],ins:i[5],q,o,a,why,say:e.w,key:'w:'+e.w,tr:[],done:0,sum:why}}
 function ewSynItem(e){const L=EW.lv,nd=L==1?2:3,ok=P(e.s),opp=shuf(e.o).slice(0,1),oth=shuf(EWY.filter(x=>x.g!=e.g).flatMap(x=>x.s)).filter(w=>!e.s.includes(w)&&w!=e.w&&!opp.includes(w)),ds=[...opp,...oth].slice(0,nd),opt=[ok,...ds],o=shuf(opt),i=ewInfo('syn');
  return{t:'syn',ti:i[2],ins:i[5],q:`<div class="ewlab">Which word means almost the same as…</div><div class="ewbig">${esc(e.w)} <button class="alt ewsp" onclick="ewSay()" aria-label="Hear the word">🔊</button></div>`,o,a:o.indexOf(ok),why:`<b>${esc(e.w)}</b> ≈ ${e.s.map(esc).join(', ')}`,say:e.w,key:'s:'+e.w,tr:[],done:0,sum:`<b>${esc(e.w)}</b> ≈ ${e.s.map(esc).join(', ')}`}}
-function ewStart(t){const st=ewSt(),L=st.lv,mix=t=='mix';EW={t,k:'c',it:[],i:0,ok:0,tot:0,mis:0,over:0,lv:L,msg:'',shk:'',earn:0,act:0,bank:[],used:[],rord:[],sl:null,sr:null};
+function ewStart(t){const st=ewSt(),L=st.lv,mix=t=='mix';EW={t,k:'c',it:[],i:0,ok:0,tot:0,mis:0,over:0,lv:L,msg:'',shk:'',earn:0,act:0,bank:[],used:[],rord:[],sl:null,sr:null};if(t=='spell')return spStart();
  const ty=mix?'mix':t;
  if(ty=='mix'||ty=='defs'||ty=='mean'||ty=='ctx'){const es=ewPick(ewPool(EWV,L),8,x=>'w:'+x.w,L);const kinds=['defs','mean','ctx'];EW.it=es.map((e,j)=>mix?(j%4==3?ewSynItem(ewPick(ewPool(EWY,L),1,x=>'s:'+x.w,L)[0]):ewChItem(kinds[j%3],e)):ewChItem(t,e));if(mix)EW.it=shuf(EW.it);EW.tot=EW.it.length}
  else if(t=='syn'){EW.it=ewPick(ewPool(EWY,L),8,x=>'s:'+x.w,L).map(ewSynItem);EW.tot=EW.it.length}
@@ -3888,13 +3891,13 @@ const ewHead=(ti,ins)=>`<div class="rhead"><h2>📚 English words</h2><b class="
  <div class="ewt">${esc(ti)}</div><p class="ewi">${esc(ins)} <small>· ${['Easy','Medium','Hard'][EW.lv-1]}</small></p>`;
 const ewFoot=()=>`<div class="row" style="justify-content:center;gap:.5rem;margin-top:1rem"><button class="alt" onclick="ewOpen()">← All activities</button></div>`;
 function ewSay(){const it=EW.it[EW.i];if(it&&it.say)say(it.say,0,'e')}
-function ewDraw(){if(EW.over)return ewEnd();if(EW.k=='c')return ewDrawC();if(EW.k=='x')return ewDrawX();if(EW.k=='s')return ewDrawS();return ewDrawJ()}
+function ewDraw(){if(EW.over)return ewEnd();if(EW.k=='p')return ewDrawP();if(EW.k=='c')return ewDrawC();if(EW.k=='x')return ewDrawX();if(EW.k=='s')return ewDrawS();return ewDrawJ()}
 function ewDrawC(){const it=EW.it[EW.i],last=EW.i+1>=EW.it.length,wide=it.o.some(x=>x.length>30);
  const opts=it.o.map((t,j)=>{const wr=it.tr.includes(j),rt=it.done&&j==it.a;return`<button class="ewo ${rt?'ok':wr?'no':''}" ${it.done||wr?'disabled':''} onclick="ewAns(${j})"><i>${'ABCD'[j]}</i><span>${esc(t)}</span></button>`}).join('');
  const fb=it.done?`<div class="fb good"><b>${it.cheer}</b> ${it.why}</div>`:it.tr.length?`<div class="fb">💡 Not quite – read it again and try another answer.</div>`:'';
  $('ew').innerHTML=ewHead(it.ti,it.ins)+it.q+`<div class="ewos ${wide?'':'w2'}">${opts}</div>${fb}`+(it.done?`<div class="row" style="justify-content:center;margin-top:1rem"><button class="go" style="font-size:1.1rem;min-height:3.2rem;min-width:10rem" onclick="ewNext()">${last?'Finish ✓':'Next ➜'}</button></div>`:'')+ewFoot()}
 function ewAns(j){const it=EW.it[EW.i];if(!it||it.done||it.tr.includes(j))return;if(j==it.a){it.done=1;it.cheer=P(['🎉 Yes!','✅ Correct!','🌟 Well done!','👏 Great!']);if(!it.tr.length)EW.ok++;ewKey(it.key,!it.tr.length);snd.ok();if(it.t=='defs'||it.t=='mean'||it.t=='ctx')setTimeout(()=>say(it.say,0,'e'),150)}else{it.tr.push(j);EW.mis++;snd.no()}ewDraw()}
-function ewNext(){if(EW.k!='c')return;EW.i++;if(EW.i>=EW.it.length)ewFinish();else ewDraw();window.scrollTo(0,0)}
+function ewNext(){if(EW.k!='c'&&EW.k!='p')return;EW.i++;if(EW.i>=EW.it.length)ewFinish();else ewDraw();window.scrollTo(0,0)}
 function ewKey(k,good){const c=ewSt().c;c[k]=good?(c[k]||0)+1:Math.max(0,(c[k]||0)-1)}
 /* swap */
 function ewSentence(it){const done=it.done;return esc(it.s).replace(/\*(.+?)\* ___/,(m,p)=>`<b class="${done?'ewx':''}">${p}</b> <span class="slot ${done?'f':''}">${done?esc(it.b):'&nbsp;'}</span>`)}
@@ -3920,16 +3923,115 @@ function ewDrawJ(){const i=ewInfo(EW.t=='match'?'match':'join'),all=EW.it.every(
 function ewJ(side,j){if(EW.it[j].done)return;if(side==0)EW.sl=EW.sl==j?null:j;else EW.sr=EW.sr==j?null:j;
  if(EW.sl!=null&&EW.sr!=null){const a=EW.sl,b=EW.sr;if(a==b){const it=EW.it[a];it.done=1;if(!it.err)EW.ok++;ewKey(it.key,!it.err);EW.msg='';snd.ok();setTimeout(()=>say(ewJT(it).replace(' = ',' means '),0,'e'),100)}else{EW.it[a].err++;EW.mis++;snd.no();EW.shk='r'+b;EW.msg=EW.t=='match'?'Those do not mean the same. Think about what each word means.':'Those two do not fit together. Read both parts and think about the meaning.'}EW.sl=EW.sr=null}ewDraw()}
 /* finish */
-function ewFinish(){const st=ewSt(),t=new Date().toDateString();if(!st.day||st.day.d!==t)st.day={d:t,n:0};const frac=EW.tot?EW.ok/EW.tot:0,base=[6,9,13][EW.lv-1];let earn=0,capped=false;
- if(frac>0){touchStreak();cheer(4);if(st.day.n<8){earn=Math.max(1,Math.round(base*frac))+(frac==1?2:0);st.day.n++;S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}}else capped=true}
+function ewFinish(){const st=ewSt(),t=new Date().toDateString();if(!st.day||st.day.d!==t)st.day={d:t,n:0};const frac=EW.tot?EW.ok/EW.tot:0,base=[12,18,26][EW.lv-1];let earn=0,capped=false;
+ if(frac>0){touchStreak();cheer(4);if(st.day.n<8){earn=Math.max(1,Math.round(base*frac))+(frac==1?4:0);st.day.n++;S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}}else capped=true}
  st.r=(st.r||0)+1;EW.earn=earn;EW.capped=capped;EW.over=1;save();ewEnd();if(earn)cel(frac==1?'🌟 Perfect round!':'📚 Round complete!','+'+earn+' ⭐')}
-function ewSummary(){if(EW.k=='c')return EW.it.map(x=>x.sum).join('<br>');if(EW.k=='x')return EW.it.map(x=>`${esc(x.p)} → <b>${esc(x.b)}</b>`).join('<br>');if(EW.k=='s')return EW.it.map(x=>x.w.map(esc).join(' → ')).join('<br>');return EW.it.map(x=>esc(ewJT(x))).join('<br>')}
+function ewSummary(){if(EW.k=='p')return EW.it.map(x=>`<b>${esc(x.w)}</b>${x.s?' – '+esc(x.s):''}`).join('<br>');if(EW.k=='c')return EW.it.map(x=>x.sum).join('<br>');if(EW.k=='x')return EW.it.map(x=>`${esc(x.p)} → <b>${esc(x.b)}</b>`).join('<br>');if(EW.k=='s')return EW.it.map(x=>x.w.map(esc).join(' → ')).join('<br>');return EW.it.map(x=>esc(ewJT(x))).join('<br>')}
 function ewEnd(){const p=EW.tot?EW.ok/EW.tot:0;$('ew').innerHTML=`<div class="rhead"><h2>📚 English words</h2><b class="pill">Round done</b></div>
  <div class="ewres"><div class="ewbig">${p==1?'🌟':p>=.6?'👏':'💪'} ${EW.ok} / ${EW.tot}</div><p><b>${p==1?'Perfect – every answer right the first time!':p>=.6?'Well done! Most answers were right the first time.':'Good practice! Words get easier each time you see them.'}</b></p>
  <p>${EW.earn?`+${EW.earn} ⭐`:EW.capped?"Today's stars for this activity are collected – keep practising for fun!":''}</p></div>
  <details class="ewsum" open><summary><b>Words in this round</b></summary><div class="ewlist">${ewSummary()}</div></details>
  <div class="row" style="justify-content:center;gap:.5rem;margin-top:1rem"><button class="go" onclick="ewStart('${EW.t}')">Play again</button><button class="alt" onclick="ewOpen()">← All activities</button></div>`}
 document.addEventListener('keydown',e=>{const s=$('english');if(!s||s.classList.contains('hide')||EW.over||EW.k!='c'||!EW.it.length||e.ctrlKey||e.metaKey||e.altKey)return;const it=EW.it[EW.i];if(!it)return;if(it.done&&(e.key=='Enter'||e.key==' ')){e.preventDefault();ewNext();return}const j='1234'.indexOf(e.key);const k='abcd'.indexOf(e.key.toLowerCase());const v=j>=0?j:k;if(v>=0&&v<it.o.length&&!it.done){ewAns(v)}});
+
+/* spelling by ear */
+const SPW=`1|cat|The cat sat on the mat.
+1|dog|The dog can run fast.
+1|sun|The sun is hot today.
+1|red|I have a red ball.
+1|bed|I go to bed at night.
+1|pen|Write it with a pen.
+1|hat|He wears a big hat.
+1|bus|We go to school by bus.
+1|pig|The pig is in the mud.
+1|cup|Put the milk in the cup.
+1|box|The toy is in the box.
+1|fish|A fish can swim.
+1|book|I read a book.
+1|tree|A bird sits in the tree.
+1|milk|I drink milk.
+1|frog|The frog can jump.
+1|duck|The duck is on the lake.
+1|star|I see a star in the sky.
+1|moon|The moon is out tonight.
+1|ball|Kick the ball to me.
+1|door|Please open the door.
+1|hand|Raise your hand.
+1|cake|We eat birthday cake.
+1|nose|Smell it with your nose.
+2|apple|I ate a red apple.
+2|house|We live in a house.
+2|plant|The plant needs water.
+2|green|The grass is green.
+2|horse|The horse runs in the field.
+2|chair|Sit on the chair.
+2|table|Put the plate on the table.
+2|bread|I like bread and butter.
+2|water|Drink some water.
+2|clock|Look at the clock.
+2|happy|I am happy today.
+2|pencil|Draw with a pencil.
+2|school|We go to school.
+2|friend|She is my friend.
+2|mother|My mother is kind.
+2|orange|An orange is a fruit.
+2|yellow|The sun is yellow.
+2|window|Open the window.
+2|garden|Flowers grow in the garden.
+2|summer|It is warm in summer.
+3|elephant|The elephant is very big.
+3|birthday|Today is my birthday.
+3|rainbow|I see a rainbow in the sky.
+3|teacher|My teacher reads to us.
+3|library|We borrow books from the library.
+3|morning|I wake up in the morning.
+3|kitchen|Mum cooks in the kitchen.
+3|holiday|We go on holiday in summer.
+3|butterfly|A butterfly has colourful wings.
+3|umbrella|Take an umbrella when it rains.
+3|because|I smile because I am happy.
+3|together|We play together.
+3|beautiful|What a beautiful flower!
+3|brother|My brother is eight years old.`.split('\n').map(l=>{const[a,w,s]=l.split('|');return{lv:+a,w,s}});
+function spMode(){return ewSt().mode=='write'?'write':'type'}
+function spSet(m){ewSt().mode=m;save();if(EW.k=='p'&&!EW.it.some(x=>x.done)){EW.mode=m;ewDraw()}else ewHub()}
+function spMine(){return(S.spw||[]).filter(x=>x&&x.w)}
+function spEdit(){const st=ewSt(),my=spMine();$('ew').innerHTML=`<div class="rhead"><h2>✏️ My spelling words</h2><b class="pill">${my.length} words</b></div>
+ <p>Add the words he needs to learn to write, one word on each line. You can add a sentence after a <b>|</b> sign, for example:<br><code>because | I smile because I am happy.</code></p>
+ <textarea id="spwt" rows="10" style="width:100%;font:600 1.1rem/1.5 var(--f-head);padding:.6rem;border:2px solid var(--blue);border-radius:var(--r-s)" aria-label="My spelling words" placeholder="friend&#10;because | I smile because I am happy.&#10;ice cream">${esc(my.map(x=>x.s?x.w+' | '+x.s:x.w).join('\n'))}</textarea>
+ <label style="display:flex;gap:.5rem;align-items:center;margin:.7rem 0"><input type="checkbox" id="spon" ${st.only?'checked':''}> <span>Practise <b>only</b> my words (otherwise they are mixed in with the other words)</span></label>
+ <div class="row" style="justify-content:center;gap:.5rem"><button class="go" onclick="spSave()">Save ✓</button><button class="alt" onclick="ewHub()">Cancel</button></div>
+ <p><small>Use letters only (a–z). Capital letters do not matter. Words are saved in this browser and are included in your backup.</small></p>`}
+function spSave(){const seen=new Set(),out=[];($('spwt').value||'').split('\n').forEach(l=>{const[a,...r]=l.split('|');const w=(a||'').trim().toLowerCase().replace(/[^a-z' -]/g,'').replace(/\s+/g,' ').trim(),s=r.join('|').trim();if(w&&w.length<=24&&!seen.has(w)){seen.add(w);out.push({w,s})}});S.spw=out.slice(0,200);ewSt().only=!!$('spon').checked&&out.length>0;save();ewHub()}
+function spStart(){const L=ewSt().lv,m=spMode(),my=spMine().map(x=>({...x,lv:L,mine:1})),only=ewSt().only&&my.length;let pool;
+ if(only)pool=ewPick(my,6,x=>'p:'+x.w,L);else{const a=ewPick(my,Math.min(3,my.length),x=>'p:'+x.w,L),b=ewPick(ewPool(SPW,L).filter(x=>!my.some(y=>y.w==x.w)),6-a.length,x=>'p:'+x.w,L);pool=shuf([...a,...b])}
+ EW.k='p';EW.mode=m;EW.it=pool.map(x=>({...x,key:'p:'+x.w,tries:0,done:0,good:0,rev:0,img:'',ai:'',typed:''}));EW.tot=EW.it.length;ewDraw()}
+function spSay(s){const it=EW.it[EW.i];if(!it)return;if(s==2)say(it.s,0,'e');else say(it.w,s,'e')}
+function spLetters(w,t){return[...w].map((c,i)=>`<span style="color:${t&&t[i]==c?'#2f9e44':'#d6336c'}">${esc(c)}</span>`).join('')}
+function ewDrawP(){const it=EW.it[EW.i],last=EW.i+1>=EW.it.length,wr=EW.mode=='write',i=ewInfo('spell');
+ const hear=`<div class="row" style="justify-content:center;gap:.5rem;margin:.6rem 0"><button class="go" style="font-size:1.2rem;min-height:3.4rem" onclick="spSay(0)">🔊 Hear the word</button><button class="alt" onclick="spSay(1)">🐢 Slowly</button>${it.s?'<button class="alt" onclick="spSay(2)">💬 In a sentence</button>':''}</div>`;
+ const tg=`<div class="row" style="justify-content:center;gap:.4rem;margin:.3rem 0"><button class="${!wr?'go':'alt'}" onclick="spSet('type')" ${EW.it.some(x=>x.done)?'disabled':''}>⌨️ Type it</button><button class="${wr?'go':'alt'}" onclick="spSet('write')" ${EW.it.some(x=>x.done)?'disabled':''}>✍️ Write it by hand</button></div>`;
+ let body='';
+ if(!wr){
+  if(it.done){body=`<div class="fb ${it.good?'good':''}"><b>${it.good?P(['🎉 Yes!','✅ Correct!','🌟 Well done!']):'📖 This is how to spell it:'}</b><div class="ewbig" style="margin:.3rem 0">${it.good?esc(it.w):spLetters(it.w,it.typed)}</div>${it.good?'':`<small>You wrote: ${esc(it.typed)||'–'}</small>`}</div><div class="row" style="justify-content:center;margin-top:1rem"><button class="go" style="font-size:1.1rem;min-height:3.2rem;min-width:10rem" onclick="ewNext()">${last?'Finish ✓':'Next ➜'}</button></div>`}
+  else body=`<div style="text-align:center;margin:.6rem 0"><input id="spi" class="spi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="type the word" aria-label="Type the word you heard" onkeydown="if(event.key=='Enter'){event.preventDefault();spCheck()}"> <button class="go" style="min-height:3.2rem" onclick="spCheck()">Check ✓</button></div>`+(it.tries?`<div class="fb">💡 Not quite. Listen again! It has <b>${it.w.length}</b> letters and starts with <b>${esc(it.w[0])}</b>.</div>`:'');
+ }else{
+  if(!it.rev)body=`<canvas id="spc" class="spc" width="700" height="280" aria-label="Write the word here"></canvas><div class="row" style="justify-content:center;gap:.5rem"><button class="alt" onclick="spClear()">🧽 Clear</button><button class="go" style="min-height:3.2rem" onclick="spDone()">✅ I'm done writing</button></div>`;
+  else body=`<div class="fb ${it.done&&it.good?'good':''}"><b>Here is the word:</b><div class="ewbig" style="margin:.3rem 0">${esc(it.w)}</div>${it.img?`<img src="${it.img}" alt="Your writing" class="spc" style="aspect-ratio:auto">`:''}${it.ai?`<p>${it.ai}</p>`:''}</div>`+(it.done?`<div class="row" style="justify-content:center;margin-top:1rem"><button class="go" style="font-size:1.1rem;min-height:3.2rem;min-width:10rem" onclick="ewNext()">${last?'Finish ✓':'Next ➜'}</button></div>`:`<p style="text-align:center"><b>Is your writing the same? Letter by letter?</b><br><small>A grown-up can check with you.</small></p><div class="row" style="justify-content:center;gap:.5rem"><button class="go" onclick="spSelf(1)">👍 Yes, the same</button><button class="alt" onclick="spSelf(0)">🔁 Not quite</button>${S.key?`<button class="alt" onclick="spAI()" ${it.ai=='…'?'disabled':''}>🤖 Check my writing</button>`:''}</div>`);
+ }
+ $('ew').innerHTML=ewHead(i[2],wr?'Listen, then write the word with your finger or a pen.':'Listen, then type the word.')+(EW.it.some(x=>x.done)?'':tg)+hear+body+ewFoot();
+ if(!wr&&!it.done)setTimeout(()=>{const e=$('spi');if(e)e.focus()},50);if(wr&&!it.rev)spInit();
+ if(!it.said){it.said=1;setTimeout(()=>say(it.w,0,'e'),250)}}
+function spCheck(){const it=EW.it[EW.i],e=$('spi');if(!it||it.done||!e)return;const v=e.value.trim().toLowerCase();if(!v)return;it.typed=v;if(v==it.w){it.done=1;it.good=1;if(!it.tries)EW.ok++;ewKey(it.key,!it.tries);snd.ok();setTimeout(()=>say(it.w,0,'e'),150)}else{it.tries++;EW.mis++;snd.no();if(it.tries>=2){it.done=1;ewKey(it.key,false);setTimeout(()=>say(it.w,1,'e'),200)}}ewDraw()}
+function spInit(){const c=$('spc');if(!c)return;const g=c.getContext('2d');spBg(g,c);let d=0,lx=0,ly=0;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.onpointerdown=e=>{d=1;c.setPointerCapture(e.pointerId);[lx,ly]=pt(e);g.beginPath();g.arc(lx,ly,3.5,0,7);g.fillStyle='#1d2b4f';g.fill();e.preventDefault()};
+ c.onpointermove=e=>{if(!d)return;const[x,y]=pt(e);g.strokeStyle='#1d2b4f';g.lineWidth=7;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(lx,ly);g.lineTo(x,y);g.stroke();lx=x;ly=y;EW.it[EW.i].ink=1;e.preventDefault()};
+ c.onpointerup=c.onpointercancel=()=>{d=0}}
+function spBg(g,c){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#cfe3ff';g.lineWidth=2;[70,140,210].forEach(y=>{g.beginPath();g.moveTo(0,y);g.lineTo(c.width,y);g.stroke()});g.strokeStyle='#ffc9c9';g.setLineDash([8,8]);g.beginPath();g.moveTo(0,140);g.lineTo(c.width,140);g.stroke();g.setLineDash([])}
+function spClear(){const c=$('spc');if(!c)return;spBg(c.getContext('2d'),c);EW.it[EW.i].ink=0}
+function spDone(){const it=EW.it[EW.i],c=$('spc');if(!c)return;if(!it.ink){EW.msg='';snd.no();return}it.img=c.toDataURL('image/jpeg',.8);it.rev=1;ewDraw();setTimeout(()=>say(it.w,1,'e'),200)}
+function spSelf(ok){const it=EW.it[EW.i];if(it.done)return;it.done=1;it.good=ok;if(ok&&!it.tries)EW.ok++;if(!ok)EW.mis++;ewKey(it.key,!!ok);ok?snd.ok():snd.no();ewDraw()}
+async function spAI(){const it=EW.it[EW.i];if(!it||it.done||!it.img)return;it.ai='…';ewDraw();try{const t=(await gemImg('This is a young child\'s handwriting of one English word on a lined page. Read the letters exactly as written. Do NOT correct spelling. Reply with only the lowercase word, nothing else. If you cannot read it, reply ?',it.img.split(',')[1])).trim().toLowerCase().replace(/[^a-z?]/g,'');if(t==it.w){it.ai='🤖 I can read it: <b>'+esc(t)+'</b>. Perfect!';it.done=1;it.good=1;if(!it.tries)EW.ok++;ewKey(it.key,true);snd.ok()}else{it.ai='🤖 I read: <b>'+esc(t||'?')+'</b>. Compare with the word above, then tap your answer.';it.tries++}}catch(e){it.ai='🤖 Could not check right now. Please check it yourself.'}ewDraw()}
 
 /* ---------- Flashcards (spaced repetition) ---------- */
 var FC={q:[],cur:null,flip:0,done:0,good:0,nw:0,dk:[],extra:0};
@@ -3948,7 +4050,7 @@ function fcKnow(){const k=FC.cur;if(!k||!FC.flip)return;S.fcHide=S.fcHide||{};S.
 function fcMore(){FC.extra+=10;fcStart()}
 function fcCard(){const st=fcSt();FC.cur=FC.q.shift()||null;FC.flip=0;
  if(FC.cur){FC.cur.dir=st.m=='mix'?(Math.random()<.5?'lt':'en'):st.m;fcDraw();if(st.a&&!S.mute&&FC.cur.dir=='lt')say(FC.cur.w);return}
- if(FC.done>=5&&FC.good>=3&&S.fcStar!=fcDay()){const fb=clampN(Math.round(FC.good*1.5)+FC.nw*2,5,24);S.fcStar=fcDay();touchStreak();cheer(5);S.pts+=fb;if(stageOf(S.pts)>stageOf(S.pts-fb)){NEW.push('stage');PS=stageOf(S.pts-fb)}giveTreat(1);save();fcDraw();cel('🃏 Cards done!','+'+fb+' ⭐');return}
+ if(FC.done>=5&&FC.good>=3&&S.fcStar!=fcDay()){const fb=2*clampN(Math.round(FC.good*1.5)+FC.nw*2,5,24);S.fcStar=fcDay();touchStreak();cheer(5);S.pts+=fb;if(stageOf(S.pts)>stageOf(S.pts-fb)){NEW.push('stage');PS=stageOf(S.pts-fb)}giveTreat(1);save();fcDraw();cel('🃏 Cards done!','+'+fb+' ⭐');return}
  fcDraw()}
 function fcEx(w){for(const st of allStories())for(const sn of st.p.join(' ').split(/(?<=[.!?])\s+/))if(sn.split(/\s+/).some(t=>norm(t)==w))return sn.split(/(\s+)/).map(t=>norm(t)==w?`<b>${esc(t)}</b>`:esc(t)).join('');return''}
 function fcDraw(){const b=$('fcb'),dk=FC.dk,k=FC.cur,now=Date.now(),learned=dk.filter(c=>S.fc[c.w]&&S.fc[c.w].n>=2).length;const nh=Object.keys(S.fcHide||{}).length,ft=`<div class="row" style="justify-content:center;margin-top:.6rem"><button class="alt" onclick="fcHid(1)">🙈 Hidden words (${nh})</button></div>`;$('fcs').textContent=`${dk.length} cards · ${learned} learned`;
