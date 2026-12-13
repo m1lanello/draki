@@ -87,7 +87,7 @@ button.go{background:var(--blue);color:#fff;--sh:var(--blue-d)}
 button.hot{background:var(--pink-d);color:#fff;--sh:#9d1f48}
 .hgw{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}.hgw b{min-width:2.4rem;height:3.2rem;display:grid;place-items:center;font:800 1.9rem/1 var(--f-head);border-bottom:4px solid var(--blue);text-transform:uppercase}.hgw b.lost{color:#d6336c}
 .hgk{display:grid;grid-template-columns:repeat(auto-fit,minmax(2.6rem,1fr));gap:.4rem;max-width:34rem;margin-inline:auto}.hgk button{min-height:2.8rem;padding:.25rem;font:800 1.15rem/1 var(--f-head);text-transform:uppercase}.hgk button.ok{background:#d3f9d8;border-color:#2f9e44}.hgk button.no{background:#e9ecef;color:#868e96;text-decoration:line-through}
-.hgl{font-size:1.6rem;text-align:center;letter-spacing:.2rem}
+.hgl{text-align:center;margin:.3rem 0}.hgsvg{width:min(15rem,70vw);height:auto;display:block;margin:.2rem auto}.hgsvg .g{stroke:#8a5a2b;stroke-width:6;stroke-linecap:round;fill:none}.hgsvg .p{stroke:#2b3a55;stroke-width:5;stroke-linecap:round;fill:none}.hgsvg .pp{animation:hgp .35s ease-out;transform-box:fill-box;transform-origin:center}@keyframes hgp{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}.hgdots{font-size:1.15rem;letter-spacing:.25rem;margin-top:.1rem}
 .ewg{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:.75rem;margin:1rem 0}
 .ewc{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.2rem;text-align:left;min-height:7.4rem;padding:.8rem .95rem;background:#fff;color:var(--ink);border:2px solid var(--line);border-top:8px solid var(--c);border-radius:var(--r-m);box-shadow:0 3px 0 var(--edge)}
 .ewc .ewe{font-size:2.1rem;line-height:1}.ewc b{font:600 1.15rem/1.2 var(--f-head)}.ewc small{font-weight:600}
@@ -3382,14 +3382,27 @@ function hgGuess(c){if(HG.over||HG.g.includes(c))return;HG.g.push(c);if([...HG.w
  const won=[...HG.w].every(x=>HG.g.includes(x));if(won||HG.miss>=HG.max){HG.over=won?1:2;hgEnd(won)}hgDraw()}
 function hgEnd(won){const st=hgSet(),t=new Date().toDateString();if(!st.day||st.day.d!==t)st.day={d:t,n:0};let earn=0;
  if(won){touchStreak();cheer(4);if(st.day.n<6){const base=[4,7,11][st.lv-1];earn=Math.max(2,base-HG.miss);st.day.n++;S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}}}
- HG.earn=earn;save();setTimeout(()=>say(HG.w,0,'e'),300);if(won&&earn)cel("🎉 You saved the dragon's fire!",'+'+earn+' ⭐')}
+ HG.earn=earn;save();setTimeout(()=>say(HG.w,0,'e'),300);if(won&&earn)cel("🎉 You saved the stick friend!",'+'+earn+' ⭐')}
+function hgSvg(){const m=HG.miss,lost=HG.over==2,won=HG.over==1,n=m;
+ const cls=k=>m==k?'pp':'';
+ const face=lost?'<path class="p" d="M96 52l6 6m0-6l-6 6M114 52l6 6m0-6l-6 6" style="stroke-width:3"/><path class="p" d="M98 72q7-6 14 0" style="stroke-width:3"/>':won?'<circle cx="99" cy="55" r="2.5" fill="#2b3a55"/><circle cx="117" cy="55" r="2.5" fill="#2b3a55"/><path class="p" d="M97 65q11 11 22 0" style="stroke-width:3"/>':'<circle cx="99" cy="55" r="2.5" fill="#2b3a55"/><circle cx="117" cy="55" r="2.5" fill="#2b3a55"/><path class="p" d="M99 68q9 6 18 0" style="stroke-width:3"/>';
+ return`<svg class="hgsvg" viewBox="0 0 200 220" role="img" aria-label="Hangman drawing: ${m} of ${HG.max} parts drawn">
+ <path d="M10 212h110" class="g"/><path d="M35 212V12h85" class="g"/><path d="M35 40l25-28" class="g"/>
+ <path d="M108 12v18" style="stroke:#c9a46a;stroke-width:4;stroke-linecap:round"/>
+ ${n>=1?`<g class="${cls(1)}"><circle cx="108" cy="55" r="22" fill="#fff4d6" stroke="#2b3a55" stroke-width="5"/>${face}</g>`:''}
+ ${n>=2?`<path class="p ${cls(2)}" d="M108 77v58"/>`:''}
+ ${n>=3?`<path class="p ${cls(3)}" d="M108 92l-26 24"/>`:''}
+ ${n>=4?`<path class="p ${cls(4)}" d="M108 92l26 24"/>`:''}
+ ${n>=5?`<path class="p ${cls(5)}" d="M108 135l-24 40"/>`:''}
+ ${n>=6?`<path class="p ${cls(6)}" d="M108 135l24 40"/>`:''}
+ ${won?'<text x="150" y="40" font-size="28">🎉</text>':''}</svg>`}
 function hgDraw(){const left=HG.max-HG.miss;
  const word=[...HG.w].map(c=>{const sh=HG.g.includes(c);return`<b class="${HG.over==2&&!sh?'lost':''}">${sh||HG.over==2?esc(c):'&nbsp;'}</b>`}).join('');
  const keys=HGA.map(c=>{const used=HG.g.includes(c),hit=used&&HG.w.includes(c);return`<button class="alt ${used?(hit?'ok':'no'):''}" ${used||HG.over?'disabled':''} onclick="hgGuess('${c}')" aria-label="${c}">${c}</button>`}).join('');
  let msg='';if(HG.over==1)msg=`<div class="fb good"><b>🎉 Great! You got it: ${esc(HG.w)}</b><br>${HG.earn?`+${HG.earn} ⭐`:"Today's stars for this game are collected – keep playing for fun!"}</div>`;
  if(HG.over==2)msg=`<div class="fb"><b>💨 Not this time. The word was: ${esc(HG.w)}</b><br>That's okay – try another!</div>`;
  $('hg').innerHTML=`<div class="rhead"><h2>🔤 Hangman</h2><b class="pill">Guess the word</b></div>${hgLv()}
- <p class="hgl" aria-label="${left} lives left">${'🔥'.repeat(left)}${'💨'.repeat(HG.miss)}</p>
+ <div class="hgl">${hgSvg()}<div class="hgdots" aria-label="${left} lives left">${'❤️'.repeat(left)}${'🖤'.repeat(HG.miss)}</div></div>
  <p style="text-align:center"><b>Clue:</b> ${esc(HG.c)} · ${HG.w.length} letters</p>
  <div class="hgw" aria-live="polite">${word}</div>${msg}
  <div class="hgk">${keys}</div>
@@ -3545,7 +3558,46 @@ const EWV=`1|v|knit|to make a scarf or sweater by looping yarn with needles|Gran
 3|a|slender|thin in a graceful way|The *slender* tree swayed in the wind.
 3|a|broad|wide from side to side|The river is *broad* here; it takes ten minutes to row across.
 3|a|mean|unkind and not nice to others|It is *mean* to laugh at someone who has fallen over.
-3|v|paste|to stick something on with glue|We *paste* the photos onto the big card.`.split('\n').map(l=>{const[a,b,w,d,s]=l.split('|');return{lv:+a,pos:b,w,d,s}});
+3|v|paste|to stick something on with glue|We *paste* the photos onto the big card.
+1|v|explain|to tell someone clearly so that they understand|The teacher will *explain* the rule again, slowly.
+1|v|enjoy|to like doing something and feel happy about it|I *enjoy* swimming in the lake on hot days.
+1|v|arrive|to reach the place you were going to|We *arrived* at the station just as the train left.
+1|v|share|to give part of what you have to other people|I *shared* my cake with all my friends.
+1|v|clap|to hit your hands together to make a sound|The audience will *clap* when the singer finishes.
+1|v|slip|to slide by accident and lose your balance|Be careful not to *slip* on the icy path.
+1|v|appear|to come into sight|One by one the stars *appear* in the night sky.
+1|v|lift|to raise something up|He can *lift* the heavy box with both arms.
+1|n|fox|a wild animal with red fur and a bushy tail|A *fox* hid in the tall grass.
+1|n|lemon|a yellow fruit with a very sour taste|She squeezed a *lemon* into her tea.
+1|n|ship|a very big boat that carries people or things across the sea|The huge *ship* sailed out of the harbour.
+1|n|rooster|a male chicken|The *rooster* crows every morning at sunrise.
+1|n|refrigerator|a cold machine in the kitchen that keeps food fresh|Put the milk back in the *refrigerator*.
+1|n|mountain|a very high hill with a pointed top|They climbed the *mountain* and saw the whole valley below.
+1|a|special|not ordinary; important or different|Today is a *special* day because it is my birthday.
+1|a|sour|having a sharp taste, like a lemon|The lemon juice tasted very *sour*.
+1|a|juicy|full of juice|The *juicy* orange squirted when I peeled it.
+1|a|heavy|hard to lift because it weighs a lot|The suitcase was too *heavy* for me to lift.
+1|a|bald|having no hair on the head|My grandfather is *bald*, so he wears a hat in the sun.
+2|v|expect|to think that something will happen|We *expect* rain tomorrow, so take an umbrella.
+2|v|blame|to say that someone did something wrong|Do not *blame* the dog for breaking the vase.
+2|v|imagine|to make a picture of something in your mind|*Imagine* a castle floating among the clouds.
+2|v|provide|to give what is needed|Trees *provide* shade on hot days.
+2|v|advise|to tell someone what you think they should do|I *advise* you to wear a warm coat.
+2|v|claim|to say that something is true, often without proof|The boy *claimed* that the dog ate his homework.
+2|v|dye|to change the colour of cloth with a coloured liquid|She will *dye* the white shirt blue.
+2|v|advance|to move forward|The soldiers *advance* slowly across the field.
+2|v|peep|to make a short, high sound like a baby bird|Listen to the chicks *peep* in the nest.
+2|n|craft|skill in making things by hand|She learned the *craft* of pottery from her uncle.
+2|n|blast|a strong rush of air or wind|A cold *blast* of wind blew the door open.
+2|n|effort|hard work when you try to do something|It took a lot of *effort* to push the cart uphill.
+2|n|youth|the time of life when a person is young|In his *youth* he ran every morning.
+2|n|objective|something you are trying to achieve; a goal|Our *objective* is to finish the puzzle before dinner.
+2|n|quality|how good or bad something is|This coat is of high *quality* and will last for years.
+2|n|thread|a thin string used for sewing|She sewed the button on with red *thread*.
+2|n|human|a person, not an animal|Every *human* needs water to live.
+2|n|load|something heavy that is carried|The truck carried a *load* of sand.
+2|a|afloat|floating on water|The raft stayed *afloat* even in the big waves.
+2|a|correct|right, without a mistake|The *correct* answer is twelve.`.split('\n').map(l=>{const[a,b,w,d,s]=l.split('|');return{lv:+a,pos:b,w,d,s}});
 const EWY=`1|big|large,huge|small,tiny|size
 1|small|little,tiny|big,huge|size
 1|fast|quick,speedy|slow,late|speed
@@ -3597,7 +3649,11 @@ const EWY=`1|big|large,huge|small,tiny|size
 2|flee|escape,run away|stay,remain|flee
 2|tumble|fall,topple|climb,rise|tumble
 2|joyful|delighted,overjoyed|miserable,unhappy|mood
-3|vast|huge,wide|tiny,narrow|size`.split('\n').map(l=>{const[a,w,s,o,g]=l.split('|');return{lv:+a,w,s:s.split(','),o:(o||'').split(',').filter(Boolean),g:g||w}});
+3|vast|huge,wide|tiny,narrow|size
+2|correct|exact,right|wrong,false|correct
+2|advise|suggest,recommend|forbid,ignore|advise
+2|thread|yarn,string||thread
+2|peep|chirp,tweet||peep`.split('\n').map(l=>{const[a,w,s,o,g]=l.split('|');return{lv:+a,w,s:s.split(','),o:(o||'').split(',').filter(Boolean),g:g||w}});
 const EWL=`1|warm,hot,boiling
 1|cool,cold,freezing
 1|sleepy,tired,exhausted
@@ -3736,8 +3792,58 @@ const EWJ=`1|bed|The baby fell asleep in her|cradle.
 3|flee|The mouse tried to flee|from the hungry cat.
 1|dentist|My tooth aches, so I must see|the dentist.
 3|sigh|Sam let out a sigh of|relief when he found his lost key.
-2|peach|I like fruits such as grapes and|peaches.`.split('\n').map(l=>{const[a,t,l1,r]=l.split('|');return{lv:+a,t,l:l1,r}});
-
+2|peach|I like fruits such as grapes and|peaches.
+1|rooster|The rooster crows|at sunrise.
+1|fox|A fox is|a wild animal.
+1|lemon|A lemon tastes|very sour.
+1|fridge|A refrigerator keeps|food cold and fresh.
+1|clap|After the song, everyone began to|clap their hands.
+1|slip|Be careful not to slip on|the icy path.
+1|ship|We watched a big ship|sail out of the harbour.
+1|nightsky|At night, the stars shine|in the dark sky.
+2|youth|Youth is the time|when a person is young.
+2|expect|We expect a lot of snow|tomorrow morning.
+2|blame|Please do not blame the cat|for the spilled milk.
+2|imagine|Close your eyes and imagine|a purple elephant.
+2|advance|The tractor began to advance|slowly across the muddy field.
+2|provide|Cows provide|fresh milk for the family.
+2|dye|Mum will dye|the old shirt green.
+2|effort|You can be proud of your effort|even when the task is hard.
+2|quality|Good shoes are of high quality,|so they last a long time.
+2|load|The donkey carried a heavy load|up the steep hill.
+2|explain|Please explain|how this machine works.
+2|share|If you share your toys,|your friends will be happy.
+2|special|My birthday is a special day|because the whole family visits.
+2|arrive|The guests will arrive|at six o'clock.`.split('\n').map(l=>{const[a,t,l1,r]=l.split('|');return{lv:+a,t,l:l1,r}});
+const EWM=`1|fast, speedy|quick|fast
+1|baby, little|young|young
+1|mini, teeny|tiny|tiny
+1|smelly, foul|stinky|smell
+1|fresh, washed|clean|fresh
+1|tasty, yummy|delicious|tasty
+1|big, bulky|huge|big
+1|boiling, heated|hot|hot
+1|icy, chilled|frozen|cold
+1|smooth, slick|slippery|smooth
+1|hairy, woolly|furry|fur
+2|arid, dusty|dry|dry
+2|bumpy, choppy|rough|rough
+2|acid, bitter|sour|sour
+2|knife-like, cutting|sharp|sharp
+2|level, smooth|flat|smooth
+2|recent, fresh|new|fresh
+2|lined, ruled|striped|stripe
+2|shining, blazing|bright|bright
+2|bare, smooth|bald|smooth
+2|tall, big|high|big
+3|enormous, immense|vast|big
+3|furious, enraged|angry|angry
+3|thrilled, overjoyed|delighted|happy
+3|ancient, age-old|old|old
+3|silent, hushed|quiet|quiet
+3|sturdy, solid|strong|strong
+3|damp, moist|wet|wet
+3|rapid, swift|fast|fast`.split('\n').map(l=>{const[a,l1,r,t]=l.split('|');return{lv:+a,l:l1,r,t,mm:1}});
 const EWT=[
  ['defs','📝','Word definitions','Pick the best meaning for the word','#2f6fed','Select the best definition for each word.'],
  ['mean','🔍','Words & meanings','Read the meaning, find the word','#19b38a','Pick the word that matches the meaning.'],
@@ -3745,7 +3851,8 @@ const EWT=[
  ['syn','🔁','Similar meanings','Find the word that means the same','#7b61ff','Pick the word that means almost the same.'],
  ['swap','✏️','Choose the right word','Swap a plain word for a better one','#ff6b8b','Improve each sentence: tap a word from the word bank to replace the bold word.'],
  ['shade','🌡️','Shades of meaning','Order words from weakest to strongest','#e0a800','Put the three words in order from weakest to strongest.'],
- ['join','🔗','Meaningful sentences','Join the two halves of a sentence','#0e9aa7','Tap the start of a sentence, then tap the part that finishes it.']];
+ ['join','🔗','Meaningful sentences','Join the two halves of a sentence','#0e9aa7','Tap the start of a sentence, then tap the part that finishes it.'],
+ ['match','🪢','Match similar words','Match two words to the word that means the same','#d63a66','Match each pair of words to the one word with a similar meaning.']];
 var EW={t:'',k:'',it:[],i:0,ok:0,tot:0,mis:0,over:0,lv:1,msg:'',shk:'',earn:0,act:0,bank:[],used:[],rord:[],sl:null,sr:null};
 function ewSt(){S.ew=S.ew||{lv:1,c:{},day:{d:'',n:0},r:0};return S.ew}
 function ewInfo(t){return EWT.find(x=>x[0]==t)||['mix','🎲','Mixed round','','#2f6fed','']}
@@ -3774,6 +3881,7 @@ function ewStart(t){const st=ewSt(),L=st.lv,mix=t=='mix';EW={t,k:'c',it:[],i:0,o
  else if(t=='syn'){EW.it=ewPick(ewPool(EWY,L),8,x=>'s:'+x.w,L).map(ewSynItem);EW.tot=EW.it.length}
  else if(t=='swap'){EW.k='x';EW.it=ewPick(ewPool(EWX,L),5,x=>'x:'+x.p+'>'+x.b,L).map(x=>({...x,done:0,err:0,key:'x:'+x.p+'>'+x.b}));EW.bank=shuf(EW.it.map(x=>x.b));EW.tot=EW.it.length}
  else if(t=='shade'){EW.k='s';EW.it=ewPick(ewPool(EWL,L),5,x=>'l:'+x.w[0],L).map(x=>{let ch=shuf(x.w);while(ch.join()==x.w.join())ch=shuf(x.w);return{w:x.w,ch,pk:[],err:0,done:0,key:'l:'+x.w[0]}});EW.tot=EW.it.length}
+ else if(t=='match'){EW.k='j';const pk=ewPick(ewPool(EWM,L),EWM.length,x=>'m:'+x.l,L),th={},ch=[];for(const x of pk){if(!th[x.t]&&ch.length<5){th[x.t]=1;ch.push(x)}}EW.it=ch.map(x=>({...x,done:0,err:0,key:'m:'+x.l}));EW.rord=shuf(EW.it.map((_,j)=>j));EW.tot=EW.it.length}
  else if(t=='join'){EW.k='j';EW.it=ewPick(ewPool(EWJ,L),5,x=>'j:'+x.t,L).map(x=>({...x,done:0,err:0,key:'j:'+x.t}));EW.rord=shuf(EW.it.map((_,j)=>j));EW.tot=EW.it.length}
  ewDraw()}
 const ewHead=(ti,ins)=>`<div class="rhead"><h2>📚 English words</h2><b class="pill">${EW.k=='c'?`${EW.i+1} / ${EW.it.length}`:`${EW.it.filter(x=>x.done).length} / ${EW.it.length}`}</b></div><div class="bar"><i style="width:${Math.round(100*(EW.k=='c'?EW.i:EW.it.filter(x=>x.done).length)/EW.it.length)}%"></i></div>
@@ -3804,17 +3912,18 @@ function ewDrawS(){const i=ewInfo('shade'),it=EW.it.find(x=>!x.done),all=!it,n=E
  $('ew').innerHTML=ewHead(i[2],i[5])+`<div class="ewlad">${sl}</div><div class="ewlad ewlb"><small>weakest</small><small></small><small>strongest</small></div><div class="ewb">${ch}</div>`+(EW.msg?`<div class="fb">💡 ${EW.msg}</div>`:'')+ewFoot();EW.shk=''}
 function ewPk(j){const it=EW.it.find(x=>!x.done);if(!it)return;const w=it.ch[j];if(w==it.w[it.pk.length]){it.pk.push(w);snd.ok();EW.msg='';setTimeout(()=>say(w,0,'e'),80);if(it.pk.length==3){it.done=1;if(!it.err)EW.ok++;ewKey(it.key,!it.err)}}else{it.err++;EW.mis++;EW.shk=w;snd.no();EW.msg=it.pk.length==0?'Not that one first. Start with the gentlest, weakest word.':it.pk.length==1?'Not that one. Which is a bit stronger than the first word, but not the strongest?':'Not that one. This place is for the strongest word.'}ewDraw()}
 /* join */
-function ewDrawJ(){const i=ewInfo('join'),all=EW.it.every(x=>x.done),pal=['#cfe3ff','#d3f9d8','#ffe3c2','#e5dbff','#ffd6e0'];
+function ewJT(x){return x.mm?x.l+' = '+x.r:x.l+' '+x.r}
+function ewDrawJ(){const i=ewInfo(EW.t=='match'?'match':'join'),all=EW.it.every(x=>x.done),pal=['#cfe3ff','#d3f9d8','#ffe3c2','#e5dbff','#ffd6e0'];//const i=ewInfo('join'),all=EW.it.every(x=>x.done),pal=['#cfe3ff','#d3f9d8','#ffe3c2','#e5dbff','#ffd6e0'];
  const L=EW.it.map((x,j)=>`<button class="ewj ${x.done?'f':''} ${EW.sl==j?'sel':''} ${EW.shk=='l'+j?'shk':''}" style="${x.done?`background:${pal[j]}`:''}" ${x.done?'disabled':''} onclick="ewJ(0,${j})"><span class="ewn">${j+1}</span><span>${esc(x.l)}</span></button>`).join('');
  const Rt=EW.rord.map(m=>{const x=EW.it[m];return`<button class="ewj ${x.done?'f':''} ${EW.sr==m?'sel':''} ${EW.shk=='r'+m?'shk':''}" style="${x.done?`background:${pal[m]}`:''}" ${x.done?'disabled':''} onclick="ewJ(1,${m})"><span>${esc(x.r)}</span></button>`}).join('');
- $('ew').innerHTML=ewHead(i[2],i[5])+`<div class="ewjg"><div class="ewjc">${L}</div><div class="ewjc">${Rt}</div></div>`+(EW.msg&&!all?`<div class="fb">💡 ${EW.msg}</div>`:'')+(all?`<div class="fb good"><b>🌟 All sentences joined!</b><br>${EW.it.map(x=>esc(x.l+' '+x.r)).join('<br>')}</div><div class="row" style="justify-content:center;margin-top:1rem"><button class="go" style="font-size:1.1rem;min-height:3.2rem;min-width:10rem" onclick="ewFinish()">Finish ✓</button></div>`:'')+ewFoot();EW.shk=''}
+ $('ew').innerHTML=ewHead(i[2],i[5])+`<div class="ewjg"><div class="ewjc">${L}</div><div class="ewjc">${Rt}</div></div>`+(EW.msg&&!all?`<div class="fb">💡 ${EW.msg}</div>`:'')+(all?`<div class="fb good"><b>🌟 All matched!</b><br>${EW.it.map(x=>esc(ewJT(x))).join('<br>')}</div><div class="row" style="justify-content:center;margin-top:1rem"><button class="go" style="font-size:1.1rem;min-height:3.2rem;min-width:10rem" onclick="ewFinish()">Finish ✓</button></div>`:'')+ewFoot();EW.shk=''}
 function ewJ(side,j){if(EW.it[j].done)return;if(side==0)EW.sl=EW.sl==j?null:j;else EW.sr=EW.sr==j?null:j;
- if(EW.sl!=null&&EW.sr!=null){const a=EW.sl,b=EW.sr;if(a==b){const it=EW.it[a];it.done=1;if(!it.err)EW.ok++;ewKey(it.key,!it.err);EW.msg='';snd.ok();setTimeout(()=>say(it.l+' '+it.r,0,'e'),100)}else{EW.it[a].err++;EW.mis++;snd.no();EW.shk='r'+b;EW.msg='Those two do not fit together. Read both parts and think about the meaning.'}EW.sl=EW.sr=null}ewDraw()}
+ if(EW.sl!=null&&EW.sr!=null){const a=EW.sl,b=EW.sr;if(a==b){const it=EW.it[a];it.done=1;if(!it.err)EW.ok++;ewKey(it.key,!it.err);EW.msg='';snd.ok();setTimeout(()=>say(ewJT(it).replace(' = ',' means '),0,'e'),100)}else{EW.it[a].err++;EW.mis++;snd.no();EW.shk='r'+b;EW.msg=EW.t=='match'?'Those do not mean the same. Think about what each word means.':'Those two do not fit together. Read both parts and think about the meaning.'}EW.sl=EW.sr=null}ewDraw()}
 /* finish */
 function ewFinish(){const st=ewSt(),t=new Date().toDateString();if(!st.day||st.day.d!==t)st.day={d:t,n:0};const frac=EW.tot?EW.ok/EW.tot:0,base=[6,9,13][EW.lv-1];let earn=0,capped=false;
  if(frac>0){touchStreak();cheer(4);if(st.day.n<8){earn=Math.max(1,Math.round(base*frac))+(frac==1?2:0);st.day.n++;S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}}else capped=true}
  st.r=(st.r||0)+1;EW.earn=earn;EW.capped=capped;EW.over=1;save();ewEnd();if(earn)cel(frac==1?'🌟 Perfect round!':'📚 Round complete!','+'+earn+' ⭐')}
-function ewSummary(){if(EW.k=='c')return EW.it.map(x=>x.sum).join('<br>');if(EW.k=='x')return EW.it.map(x=>`${esc(x.p)} → <b>${esc(x.b)}</b>`).join('<br>');if(EW.k=='s')return EW.it.map(x=>x.w.map(esc).join(' → ')).join('<br>');return EW.it.map(x=>esc(x.l+' '+x.r)).join('<br>')}
+function ewSummary(){if(EW.k=='c')return EW.it.map(x=>x.sum).join('<br>');if(EW.k=='x')return EW.it.map(x=>`${esc(x.p)} → <b>${esc(x.b)}</b>`).join('<br>');if(EW.k=='s')return EW.it.map(x=>x.w.map(esc).join(' → ')).join('<br>');return EW.it.map(x=>esc(ewJT(x))).join('<br>')}
 function ewEnd(){const p=EW.tot?EW.ok/EW.tot:0;$('ew').innerHTML=`<div class="rhead"><h2>📚 English words</h2><b class="pill">Round done</b></div>
  <div class="ewres"><div class="ewbig">${p==1?'🌟':p>=.6?'👏':'💪'} ${EW.ok} / ${EW.tot}</div><p><b>${p==1?'Perfect – every answer right the first time!':p>=.6?'Well done! Most answers were right the first time.':'Good practice! Words get easier each time you see them.'}</b></p>
  <p>${EW.earn?`+${EW.earn} ⭐`:EW.capped?"Today's stars for this activity are collected – keep practising for fun!":''}</p></div>
