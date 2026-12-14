@@ -342,7 +342,7 @@ input[type=checkbox],input[type=radio]{width:1.25rem;height:1.25rem;min-height:0
 </style></head><body>
 <header><h1>Drako</h1><nav id="nav" aria-label="Main"></nav><div class="row tools"><button class="hide alt" id="tbr" onclick="tabReset()" aria-label="Reset tab order" title="Reset tab order">↺</button><button class="alt" id="tbe" onclick="tabEdit()" aria-label="Rearrange tabs" title="Rearrange tabs">✥<span class="wide"> Tabs</span></button><button class="alt" id="mb" onclick="mute()" aria-label="Sound on or off">🔊</button><button class="alt" onclick="gate()" aria-label="Settings">⚙️<span class="wide"> Settings</span></button></div></header>
 <main>
-<section id="home"><div class="hl"><div class="card hero" id="hero"></div><div class="stats"><div class="card stat">Streak<b class="big" id="s1"></b></div><div class="card stat">Stars<b class="big" id="s2"></b></div><div class="card stat">Skills<b class="big" id="s3"></b></div><div class="card stat">Stories<b class="big" id="s4"></b></div></div>
+<section id="home"><div class="hl"><div class="card hero" id="hero"></div><div class="card" id="qst"></div><div class="stats"><div class="card stat">Streak<b class="big" id="s1"></b></div><div class="card stat">Stars<b class="big" id="s2"></b></div><div class="card stat">Skills<b class="big" id="s3"></b></div><div class="card stat">Stories<b class="big" id="s4"></b></div></div>
 <div class="card story"><div><b>📖 Today's reading</b><br><small>Picks from your own books and stories first.</small></div><button class="go" onclick="jumpStory()">Today's story</button></div>
 <div class="card prefs"><div class="pref"><div><b>Challenge level</b><br><small>Advanced makes every skill one level harder and adds Kengūra puzzles.</small></div><div class="seg"><button id="t0" onclick="tier(0)">Standard</button><button id="t1" onclick="tier(1)">Advanced</button></div></div>
 <div class="pref"><div><b>🌍 Task language</b><br><small>Lithuanian shows every math task, hint and solution in Lithuanian. Tasks without a saved translation are translated by the AI (needs an AI key).</small></div><div class="seg"><button id="ltE" onclick="setLang(0)">🇬🇧 English</button><button id="ltL" onclick="setLang(1)">🇱🇹 Lietuvių</button></div></div>
@@ -2878,7 +2878,7 @@ function done(first){const q=Q[i],r=q.k.id=='custom'?{h:[],n:0,ok:0,lv:1}:rec(q.
  $('fb').innerHTML=`<div class="fb ${first?'good pop':''}"><b>${first?(S.lt?`🎉 Teisingai! +${pts} ⭐`:`🎉 Correct! +${pts} ⭐`):(S.lt?`💪 Atsakymas: ${q.a.join(' ir ')}. Pažiūrėkime, kodėl:`:`💪 The answer is ${q.a.join(' and ')}. Let's see why:`)}</b>${DGX&&!first?`<p>🔎 ${DGX}</p>`:''}${v}<ol class="st">${String(QT(q,'w')).split('\n').map(l=>`<li><span>${l}</span></li>`).join('')}</ol>${q.lt&&LTON&&QO(q,'w')?`<ol class="st ltw">${QO(q,'w').split('\n').map(l=>`<li><span>${FL()} ${l}</span></li>`).join('')}</ol>`:''}${S.key?`<button class="alt" onclick="askTask()">${U('🤖 Ask the tutor')}</button> `:''}<button class="go" onclick="next()">${i<Q.length-1?U('Next question ▶'):U('Finish 🎉')}</button></div>`}
 function dailyBonus(){const dw=Q.length?Q.reduce((a,q)=>a+qStars(q,0),0)/Q.length/10:1;return 2*clampN(Math.round((10+10*hits/Math.max(1,TOT))*dw),10,34)}
 function next(){if(++i<Q.length)return showQ();
- const t=new Date().toDateString(),eff=got>0,DAILY0=DAILY;let bonus=0;if(eff){touchStreak();award('first');cheer(10);if(DAILY&&S.dailyOn!==t&&hits>=.4*TOT){S.dailyOn=t;bonus=dailyBonus();S.pts+=bonus;got+=bonus;award('daily');if(!NEW.includes('stage')&&stageOf(S.pts)>stageOf(S.pts-bonus)){NEW.push('stage');PS=stageOf(S.pts-bonus)}}giveTreat(DAILY&&bonus?2:1)}DAILY=0;if(hits==TOT)award('perf');if(new Date().getHours()<9)S.early=(S.early||0)+1;save();
+ const t=new Date().toDateString(),eff=got>0,DAILY0=DAILY;let bonus=0;if(eff){touchStreak();fxMark('math');award('first');cheer(10);if(DAILY&&S.dailyOn!==t&&hits>=.4*TOT){S.dailyOn=t;bonus=dailyBonus();S.pts+=bonus;got+=bonus;award('daily');if(!NEW.includes('stage')&&stageOf(S.pts)>stageOf(S.pts-bonus)){NEW.push('stage');PS=stageOf(S.pts-bonus)}}giveTreat(DAILY&&bonus?2:1)}DAILY=0;if(hits==TOT)award('perf');if(new Date().getHours()<9)S.early=(S.early||0)+1;save();
  const nw=NEW.splice(0);if(hits>=.6*TOT){confetti();snd.win()} $('qa').innerHTML=`<div class="fin"><div class="mas l" id="sm"></div><div><h2>${U(hits>=.9*TOT?'🏆 Superstar!':hits>=.6*TOT?'🌟 Great job!':'💪 Good practice!')}</h2><p class="q">${S.lt?`${hits} iš ${TOT} teisingai iš pirmo karto`:`${hits} of ${TOT} right first time`}</p><p>${S.lt?`+${got} ⭐ šiandien · iš viso ${Math.round(S.pts)} ⭐`:`+${got} ⭐ today · ${Math.round(S.pts)} ⭐ in total`}</p>${newHtml(nw)}${eff?'':`<p class="fb">${S.lt?'Šį kartą be skanėsto – atsakykite bent į vieną klausimą teisingai 🍎':'No treat this time – get at least one question right to earn one 🍎'}</p>`}${DAILY0&&!bonus&&eff?`<p class="fb">${S.lt?'Dienos bonusas jau gautas šiandien.':'Daily bonus already collected today (or score at least 40%).'}</p>`:''}<div class="row"><button class="go" onclick="start()">${U('Play again')}</button><button class="alt" onclick="go('home')">${U('Home')}</button></div></div></div>`;$('dots').innerHTML='';reveal($('sm'))}
 
 /* ---------- Screens ---------- */
@@ -2916,7 +2916,7 @@ function wkOpen(){const w=wkData(),pc=(a,b)=>b?Math.round(100*a/b):0,D=['Su','Mo
  $('wkS').textContent='';$('wkM').classList.remove('hide')}
 async function wkCopy(){const t=wkText();try{await navigator.clipboard.writeText(t);$('wkS').textContent='✅ Copied'}catch(e){window.prompt('Copy this:',t)}}
 function bkLater(){S.bkSnooze=Date.now()+3*864e5;save();bkrDraw()}
-function home(){heroDraw();focus();cntDraw();bkrDraw();rvwDraw();stDraw();{const fd=S.focusAt?Math.floor((Date.now()-S.focusAt)/864e5):0;$('focs').innerHTML=(S.focus&&S.focus.length)?esc(S.focus.map(x=>nm(x,x)).join(', '))+' · about half of Mixed practice and the Daily routine'+(fd>=7?`<br><b>Set ${fd} days ago. Still right?</b> <button class="alt" onclick="focKeep()">Keep</button> <button class="alt" onclick="focOpen()">Change</button>`:` · set ${fd==0?'today':fd+' day'+(fd==1?'':'s')+' ago'}`):'Not set. Pick up to 3 sections to practise more.'}$('ltE').className=S.lt?'alt':'on';$('ltL').className=S.lt?'on':'alt';$('s1').textContent=streakNow()+' 🔥';$('s2').textContent=Math.round(S.pts);$('s3').textContent=Object.values(S.sk).filter(r=>r.lv>=3).length+' / '+SK.length;
+function home(){heroDraw();qstDraw();focus();cntDraw();bkrDraw();rvwDraw();stDraw();{const fd=S.focusAt?Math.floor((Date.now()-S.focusAt)/864e5):0;$('focs').innerHTML=(S.focus&&S.focus.length)?esc(S.focus.map(x=>nm(x,x)).join(', '))+' · about half of Mixed practice and the Daily routine'+(fd>=7?`<br><b>Set ${fd} days ago. Still right?</b> <button class="alt" onclick="focKeep()">Keep</button> <button class="alt" onclick="focOpen()">Change</button>`:` · set ${fd==0?'today':fd+' day'+(fd==1?'':'s')+' ago'}`):'Not set. Pick up to 3 sections to practise more.'}$('ltE').className=S.lt?'alt':'on';$('ltL').className=S.lt?'on':'alt';$('s1').textContent=streakNow()+' 🔥';$('s2').textContent=Math.round(S.pts);$('s3').textContent=Object.values(S.sk).filter(r=>r.lv>=3).length+' / '+SK.length;
  $('s4').textContent=S.read.length+' / 60';$('t0').className=S.adv?'alt':'on';$('t1').className=S.adv?'on':'alt';
  const ids=['daily','mixed','sample',...STR.map(x=>'s:'+x)],sv=S.tileOrder||[];OR=[...sv.filter(x=>ids.includes(x)),...ids.filter(x=>!sv.includes(x))];const o=id=>2*OR.indexOf(id),tmo=2*Math.max(...['daily','mixed','sample'].map(i=>OR.indexOf(i)))+1,op=$('strands').classList.contains('open');
  $('strands').innerHTML=`<button class="go" data-id="daily" style="border-left-color:var(--sun);order:${o('daily')}" onclick="startDaily()">📅 Daily routine<small style="color:#fff">Warm-up, lesson, practice &amp; challenge</small></button><button class="go" data-id="mixed" style="border-left-color:var(--pink);order:${o('mixed')}" onclick="start()">▶ Mixed practice<small style="color:#fff">10 questions, chosen for you</small></button><button data-id="sample" onclick="start('sample')" style="border-left-color:var(--pink);order:${o('sample')}">🎲 Surprise mix<small>2 questions from every section</small></button>`+STR.map((s,j)=>`<button data-id="s:${s}" onclick="start(STR[${j}])" style="${s=='Challenge'?'border-left-color:var(--pink);':''}order:${o('s:'+s)}">${nm(s,s)}<small>${SUB[s]}</small>${sm(s)}</button>`).join('')+`<button id="tmore" class="alt" aria-expanded="${op}" style="order:${tmo}" onclick="topTog()">${op?'▴ Hide topics':'▾ More topics ('+STR.length+')'}</button>`}
@@ -3106,7 +3106,7 @@ const HAB=st=>{const R_=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" heigh
 function hh(l){const p=S.pts-(S.base||0),st=stageOf(S.pts),nx=STG[st+1],pr=nx?Math.round(100*(p-th(st))/(th(st+1)-th(st))):100,nm_=STG[st][1].replace('Drako',TYPES[S.type||'drako'].n);return`<div class="mas ${l}" ${l?'id="dm" onclick="pet()" ':'id="hm" ondblclick="hype()" title="Double-tap me!" '}style="background-image:${HAB(VT[st])}">${mascot(st,0,pr/100)}</div><div style="flex:1;min-width:0"><h2>${nm_}</h2><div class="meter"><i style="width:${pr}%"></i></div><small>${nx?`${Math.ceil(th(st+1)-p)} ⭐ until ${nx[1].replace('Drako',TYPES[S.type||'drako'].n)}`:'Top level reached!'}</small></div>`}
 const heroDraw=()=>{$('hero').innerHTML=hh('');checkProps()};
 function kengi(){checkProps();$('kh').innerHTML=hh('l');care();sanct();dress();const ids=Object.keys(STK);$('kc').textContent=`${S.stk.length} / ${ids.length}`;$('stks').innerHTML=ids.map(id=>{const on=S.stk.includes(id);return`<div class="stk ${on?'on':''}">${on?STK[id][0]:'❔'}<small>${STK[id][1]}</small></div>`}).join('')}
-function cel(t,sub){const nw=NEW.splice(0);reveal($('celMas'));$('celT').textContent=t;$('celS').textContent=sub||'';$('celK').innerHTML=newHtml(nw);$('celM').classList.remove('hide');confetti();snd.win();}
+function cel(t,sub){if(FXN){sub=(sub?sub+' ':'')+FXN;FXN=''}const nw=NEW.splice(0);reveal($('celMas'));$('celT').textContent=t;$('celS').textContent=sub||'';$('celK').innerHTML=newHtml(nw);$('celM').classList.remove('hide');confetti();snd.win();}
 
 /* ---------- Words, focus, keypad, hatching ---------- */
 const LT={qfact:'Greitos sudėtys ir atimtys',dbl:'Dvigubai ir pusė',evod:'Lyginiai ir nelyginiai',shp3:'Erdvinės figūros',fracl:'Juostelės dalis',multi:'Grupės be liekanos',order2:'Veiksmų tvarka',fewest:'Mažiausiai dalių',box:'Juosta aplink dėžę',speed:'Vienodas greitis',wp3:'Daugiau uždavinių',perim2:'Vienodas perimetras',fence:'Tvoros dažymas',gridfrac:'Nuspalvink trupmeną',symm:'Simetrija',dates2:'Atostogos ir savaitės dienos','Advanced 3':'Sudėtingesni uždaviniai III',hmconv:'Valandos ir minutės',hmtime:'Laiko uždaviniai',tword:'Laikas žodžiais',h24:'24 valandų laikas',chain:'Žmonių palyginimas',equal:'Padaryk po lygiai',frame:'Juostelė ir vielelė',scale:'Svarstyklės',tally2:'Skaičiavimo lentelės',miss2:'Trūkstami skaičiai: × ir :',cmpx:'Palyginimas ženklais',ineq2:'Tinkantys skaičiai',wp2:'Daugiau uždavinių',fill:'Įrašyk skaičių',ab:'Du skaičiai',ops:'Veiksmų grandinės',steps:'Kubelių laiptai','Advanced 2':'Sudėtingesni uždaviniai II',mnum:'Magiškas skaičius',mbox:'Magiškas langelis',sumgrid:'Sumų langeliai',gridp:'Skaičių lentelės',cexp:'Reiškinių palyginimas',ropes:'Šokdynės',odd1:'Kuris nepriklauso?',step2:'Dviejų žingsnių uždaviniai','Magic boxes':'Magiški langeliai',miss:'Trūkstami skaičiai',signs:'Pliusas ar minusas',ineq:'Nelygybės',think:'Sugalvotas skaičius',alg:'Lygtys su raidėmis',order:'Reiškiniai',pyr:'Skaičių piramidės',dig:'Skaitmenų galvosūkiai',sumdiff:'Suma ir skirtumas',ba:'Prieš ir po',tot3:'Trys dydžiai',pdiff:'Kainų uždaviniai',coins:'Monetos',tadd:'Laikrodis: vėliau',temp:'Temperatūra',dates:'Datos ir savaitės dienos',stair:'Laiptelių kvadratai',Advanced:'Sudėtingesni uždaviniai',skipb:'Skaičiavimas šuoliais',grow:'Augantys paveikslėliai',rep:'Pasikartojantys dėsningumai',mulw:'Daugybos uždaviniai',divw:'Dalybos uždaviniai',fracw:'Trupmenų uždaviniai',fcmp:'Trupmenų palyginimas',shp:'Figūrų savybės',cmpn:'Palyginimas, lyginis/nelyginis',round:'Apvalinimas',pv:'Skaitmenų vertė',fam:'Veiksmų šeimos',nl:'Skaičių tiesė',elapsed:'Praėjęs laikas',cal:'Kalendorius',tally:'Diagramos',magic:'Magiškas kvadratas',logic:'Logikos uždavinys','Data & logic':'Duomenys ir logika',bond:'Skaičiaus sudėtis',mt:'Gudrus sudėjimas',pw:'Dalys ir visuma',bm:'Parink juostų schemą',cmp:'Kiek daugiau?',tm:'Kelis kartus daugiau',mul:'Daugyba',div:'Dalyba',meas:'Ilgis ir masė',money:'Eurai ir centai',time:'Laikrodis',frac:'Trupmenos',peri:'Perimetras ir plotas',pat:'Skaičių dėsningumai',kg:'Kengūros galvosūkis','Number sense':'Skaičiai','Bar models':'Juostų schemos','Times & sharing':'Daugyba ir dalyba','Measuring':'Matavimai','Fractions & shapes':'Trupmenos ir figūros','Patterns':'Dėsningumai','Challenge':'Iššūkis'};
@@ -3177,7 +3177,7 @@ function bpic(e){const b=cb();Promise.all([...e.target.files].map(f=>resize(f,90
 function pdel(i){const b=cb(),l=gimgs(b.id,b.pos);l.splice(i,1);localStorage.setItem(ik(b.id,b.pos),JSON.stringify(l));bdraw()}
 const wcnt=t=>(String(t||'').match(/\S+/g)||[]).length,clampN=(v,a,z)=>Math.max(a,Math.min(z,Math.round(v)));
 const starsStory=s=>2*clampN(wcnt([s.t,...(s.p||[])].join(' '))/4,20,200),starsPart=(b,p)=>2*clampN(wcnt(b.parts[p])/6,10,100),starsBook=b=>2*clampN(wcnt(b.parts.join(' '))/25,20,500);
-function bdone(){const b=cb(),fresh=!b.done.includes(b.pos),last=b.pos==b.parts.length-1;let earn=0;touchStreak();cheer(fresh?5:2);if(fresh){giveTreat(1);earn=starsPart(b,b.pos);if((Date.now()-BT)/1e3<Math.min(wcnt(b.parts[b.pos])/6,45))earn=Math.ceil(earn/2);b.done.push(b.pos);rlg(b.done.length==b.parts.length&&b.parts.length>1?'book':'part');if(b.done.length==b.parts.length&&b.parts.length>1)earn+=starsBook(b);S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}award('bk1');if(b.done.length==b.parts.length)award('bkd')}
+function bdone(){const b=cb(),fresh=!b.done.includes(b.pos),last=b.pos==b.parts.length-1;let earn=0;touchStreak();cheer(fresh?5:2);if(fresh){fxMark('read');giveTreat(1);earn=starsPart(b,b.pos);if((Date.now()-BT)/1e3<Math.min(wcnt(b.parts[b.pos])/6,45))earn=Math.ceil(earn/2);b.done.push(b.pos);rlg(b.done.length==b.parts.length&&b.parts.length>1?'book':'part');if(b.done.length==b.parts.length&&b.parts.length>1)earn+=starsBook(b);S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}award('bk1');if(b.done.length==b.parts.length)award('bkd')}
  const all=b.done.length==b.parts.length;if(!last)b.pos++;save();if(last||NEW.length)cel(all?'📘 You finished the book!':'✅ Nice reading!',fresh?'+'+earn+' ⭐':'');bdraw();if(!last&&!NEW.length)$('btw').textContent='✅ +'+earn+' ⭐ Next part!'}
 
 function clearAll(){if(!confirm('Clear ALL progress?\n\nThis resets stars, Drako, stickers, streak, math skill levels, stories read and book progress.\nYour stories, books, dictionary words and API key are kept.'))return;Object.assign(S,{tf:{m:{},d:{}},tl:{},tb:{},ts:null,fc:{},fcHide:{},fcn:{d:'',n:0},fcs:null,fcStar:'',type:'drako',base:0,dragons:[],treats:{apple:0,fish:0,chili:0},mood:60,mt:0,skin:'em',gear:[],seenU:[],seen:[],sk:{},pts:0,stk:[],streak:0,last:'',read:[],done:[],scores:{}});S.books.forEach(b=>{b.pos=0;b.done=[]});save();pm();go('home')}
@@ -3228,7 +3228,7 @@ function tBuild(kind,T){const w=tw(TM);let f;
  return f.map(x=>({a:x[0],b:x[1],rv:x[2],sw:R(0,1),x:TM=='d'&&R(0,2)==0}))}
 const tqd=q=>{const u=q.sw?q.b:q.a,v=q.sw?q.a:q.b,P2=q.a*q.b;return TM=='m'?{p:`${u} × ${v} = ?`,ans:P2}:q.x?{p:`${u} × ? = ${P2}`,ans:v}:{p:`${P2} ÷ ${u} = ?`,ans:v}};
 function ttip(a,b){const t=[a,b].sort((x,y)=>TPR.indexOf(x)-TPR.indexOf(y))[0],o=t==a?b:a;return{1:'Any number × 1 stays the same.',2:`Double ${o}: ${o} + ${o} = ${2*o}.`,10:`${o} tens = ${10*o}. Put a 0 after ${o}.`,5:`Count by 5s, or take half of 10 × ${o}: ${10*o} ÷ 2 = ${5*o}.`,4:`Double, then double again: ${o}+${o} = ${2*o}, ${2*o}+${2*o} = ${4*o}.`,3:`Double ${o}, then add one more ${o}: ${2*o} + ${o} = ${3*o}.`,9:`10 × ${o} − ${o} = ${10*o} − ${o} = ${9*o}.`,6:`5 × ${o} + ${o} = ${5*o} + ${o} = ${6*o}.`,8:`Double 4 × ${o}: ${4*o} + ${4*o} = ${8*o}.`,7:'5 × 7 + 2 × 7 = 35 + 14 = 49.'}[t]}
-const tStars=n=>{if(!n)return;S.pts+=n;if(stageOf(S.pts)>stageOf(S.pts-n)){NEW.push('stage');PS=stageOf(S.pts-n)}};
+const tStars=n=>{if(!n)return;fxMark('math');S.pts+=n;if(stageOf(S.pts)>stageOf(S.pts-n)){NEW.push('stage');PS=stageOf(S.pts-n)}};
 function tRec(q,ok,dt){const f=tf(TM,q.a,q.b);f.n++;f.t=Date.now();let st=0;if(ok){f.k++;const fast=dt<=3.5;f.b=fast?Math.min(5,f.b+1):Math.max(1,f.b);st=fast?4:2}else f.b=1;tStars(st);[q.a,q.b].filter((t,i,a)=>TTO.includes(t)&&a.indexOf(t)==i).forEach(t=>{const id=(TM=='m'?'tm':'td')+t;if(tdone(TM,t)&&!S.stk.includes(id))award(id)});if(TTO.every(t=>tdone('m',t)))award('tmall');return st}
 function tmap(){let h='<table class="tmap"><tr><th></th>'+[1,2,3,4,5,6,7,8,9,10].map(i=>`<th>${i}</th>`).join('')+'</tr>';for(let r=1;r<=10;r++){h+=`<tr><th>${r}</th>`;for(let c=1;c<=10;c++){const bx=r==1||c==1?5:((S.tf&&S.tf[TM][tk(r,c)])||{b:0}).b;h+=`<td style="background:${TCOL[bx]}" onclick="tinfo(${r},${c})">${r*c}</td>`}h+='</tr>'}return h+'</table>'}
 function tinfo(a,b){$('tinfo').innerHTML=`<div class="fb"><div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">${bond(a*b,a,b)}<div><b>${a} × ${b} = ${a*b}</b><br>${b} × ${a} = ${a*b}<br>${a*b} ÷ ${a} = ${b}<br>${a*b} ÷ ${b} = ${a}</div></div><p>💡 ${ttip(a,b)}</p></div>`}
@@ -3366,7 +3366,7 @@ function loadRead(d){cur=+d||1;trReset();SPG=0;if(window.PL){PL.s=[];if(PL.st!='
  const en=s.lang=='en';$('tr').innerHTML=en?'👆 Click any English word to see its Lithuanian meaning.':'👆 Hover or click any Lithuanian word to see the English meaning.';[0,1].forEach(i=>{const box=$('p'+i);box.innerHTML='';(s.p[i]||'').split(/\s+/).filter(Boolean).forEach(w=>{const sp=document.createElement('span');sp.className='w';sp.textContent=w+' ';sp.title=(en?lookE(w):look(w))||'Click to look it up';sp.onmouseenter=()=>en?showE(w):show(w);sp.onclick=()=>{pgSet(i);en?clickE(w,sp):show(w);plPause();say(norm(w),0,en?'e':0)};box.appendChild(sp)})});
  const q=$('quiz');q.innerHTML='';const qtried=new Set();(s.q||[]).forEach(([qq,o,a],qi)=>{const el=document.createElement('div'),r=document.createElement('b');el.innerHTML=`<p><b>${esc(qq)}</b></p>`;o.forEach((t,i)=>{const b=document.createElement('button');b.className='alt';b.style.margin='3px';b.textContent=t;b.onclick=()=>{if(i==a){r.textContent=' 🎉 Teisingai! Correct!';if(!qtried.has(qi)){const m=S.rq=S.rq||{},k=s.id||('s'+cur),pd=m[k]=m[k]||{};if(!pd[qi]){pd[qi]=1;const e=Math.max(1,Math.round(starsStory(s)/2/(s.q||[]).length));S.pts+=e;if(stageOf(S.pts)>stageOf(S.pts-e)){NEW.push('stage');PS=stageOf(S.pts-e)}save();r.textContent+=' +'+e+' ⭐'}}}else{qtried.add(qi);r.textContent=' 💡 Bandyk dar kartą! Try again'}};el.appendChild(b)});el.appendChild(r);q.appendChild(el)});
  pgSet(0);const dn=S.read.includes(cur);$('mk').classList.toggle('hide',dn||!!s.none);$('rd').classList.toggle('hide',!dn);libCount();mp3UI()}
-function markRead(){if(!storyFor(cur))return;const fresh=!S.read.includes(cur);let earn=0;touchStreak();cheer(fresh?8:3);if(fresh){giveTreat(1);S.read.push(cur);rlg('story');const sf=storyFor(cur),tot=starsStory(sf),nq=(sf.q||[]).length;earn=nq?Math.round(tot/2):tot;S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}if(S.read.length>=5)award('rd5');if(S.read.length>=20)award('rd20')}save();loadRead(cur);cel(fresh?'📖 Story complete!':'Nice re-read!',fresh?'+'+earn+' ⭐':'')}
+function markRead(){if(!storyFor(cur))return;const fresh=!S.read.includes(cur);let earn=0;touchStreak();cheer(fresh?8:3);if(fresh){fxMark('read');giveTreat(1);S.read.push(cur);rlg('story');const sf=storyFor(cur),tot=starsStory(sf),nq=(sf.q||[]).length;earn=nq?Math.round(tot/2):tot;S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}if(S.read.length>=5)award('rd5');if(S.read.length>=20)award('rd20')}save();loadRead(cur);cel(fresh?'📖 Story complete!':'Nice re-read!',fresh?'+'+earn+' ⭐':'')}
 fillRsel();
 
 
@@ -3382,7 +3382,7 @@ function hgLevel(n){hgSet().lv=n;save();hgNew()}
 function hgGuess(c){if(HG.over||HG.g.includes(c))return;HG.g.push(c);if([...HG.w].includes(c)){snd.ok()}else{HG.miss++;snd.no()}
  const won=[...HG.w].every(x=>HG.g.includes(x));if(won||HG.miss>=HG.max){HG.over=won?1:2;hgEnd(won)}hgDraw()}
 function hgEnd(won){const st=hgSet(),t=new Date().toDateString();if(!st.day||st.day.d!==t)st.day={d:t,n:0};let earn=0;
- if(won){touchStreak();cheer(4);if(st.day.n<6){const base=[8,14,22][st.lv-1];earn=Math.max(4,base-HG.miss*2);st.day.n++;S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}}}
+ if(won){touchStreak();fxMark('eng');cheer(4);if(st.day.n<6){const base=[8,14,22][st.lv-1];earn=Math.max(4,base-HG.miss*2);st.day.n++;S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}}}
  HG.earn=earn;save();setTimeout(()=>say(HG.w,0,'e'),300);if(won&&earn)cel("🎉 You saved the stick friend!",'+'+earn+' ⭐')}
 function hgSvg(){const m=HG.miss,lost=HG.over==2,won=HG.over==1,n=m;
  const cls=k=>m==k?'pp':'';
@@ -3598,7 +3598,30 @@ const EWV=`1|v|knit|to make a scarf or sweater by looping yarn with needles|Gran
 2|n|human|a person, not an animal|Every *human* needs water to live.
 2|n|load|something heavy that is carried|The truck carried a *load* of sand.
 2|a|afloat|floating on water|The raft stayed *afloat* even in the big waves.
-2|a|correct|right, without a mistake|The *correct* answer is twelve.`.split('\n').map(l=>{const[a,b,w,d,s]=l.split('|');return{lv:+a,pos:b,w,d,s}});
+2|a|correct|right, without a mistake|The *correct* answer is twelve.
+1|a|huge|very big|A *huge* whale swam past the boat.
+1|a|dirty|not clean|His shoes were *dirty* after the game.
+1|a|hungry|wanting to eat|I am *hungry* after swimming.
+1|v|hurry|to move or do something fast|We must *hurry* or we will miss the bus.
+1|v|carry|to hold something and take it somewhere|Can you *carry* this bag for me?
+1|n|farmer|a person who grows food or keeps animals|The *farmer* feeds the cows.
+1|n|nurse|a person who helps sick people get better|The *nurse* put a plaster on my knee.
+1|n|island|land with water all around it|We sailed to a small *island*.
+1|n|forest|a large area full of trees|A deer ran into the *forest*.
+2|a|delicious|tasting very good|Grandma's soup is *delicious*.
+2|a|peaceful|calm and quiet, without trouble|The lake was *peaceful* at dawn.
+2|a|dangerous|likely to cause harm|It is *dangerous* to cross the road without looking.
+2|a|polite|having good manners|It is *polite* to say thank you.
+2|v|discover|to find something for the first time|Scientists *discover* new animals every year.
+2|v|invite|to ask someone to come to an event|I will *invite* my friends to my party.
+2|v|wander|to walk slowly without a plan|We like to *wander* through the park.
+2|n|adventure|an exciting or unusual experience|The children went on an *adventure* in the woods.
+2|n|journey|a long trip from one place to another|The *journey* to the sea took three hours.
+2|n|treasure|a collection of valuable things|The pirates buried the *treasure*.
+2|n|champion|the winner of a contest|The *champion* held up the golden cup.
+3|a|nervous|a little afraid or worried|I felt *nervous* before the show.
+3|v|hesitate|to wait before doing something because you are not sure|Do not *hesitate* to ask for help.
+3|v|recognize|to know someone or something because you have seen it before|I *recognize* that song.`.split('\n').map(l=>{const[a,b,w,d,s]=l.split('|');return{lv:+a,pos:b,w,d,s}});
 const EWY=`1|big|large,huge|small,tiny|size
 1|small|little,tiny|big,huge|size
 1|fast|quick,speedy|slow,late|speed
@@ -3845,13 +3868,90 @@ const EWM=`1|fast, speedy|quick|fast
 3|sturdy, solid|strong|strong
 3|damp, moist|wet|wet
 3|rapid, swift|fast|fast`.split('\n').map(l=>{const[a,l1,r,t]=l.split('|');return{lv:+a,l:l1,r,t,mm:1}});
+const EWO=`1|hot|cold|temp
+1|big|small|size
+1|tall|short|size
+1|fast|slow|speed
+1|happy|sad|feel
+1|day|night|time
+1|up|down|dir
+1|full|empty|amount
+1|old|new|time
+1|hard|soft|touch
+1|light|dark|lite
+1|wet|dry|wet
+1|clean|dirty|clean
+1|loud|quiet|sound
+1|in|out|inout
+2|brave|afraid|feel
+2|rough|smooth|touch
+2|thick|thin|size
+2|shallow|deep|size
+2|strong|weak|power
+2|early|late|time
+2|ancient|modern|time
+2|generous|selfish|manner
+2|polite|rude|manner
+2|rich|poor|money
+2|sharp|blunt|touch
+2|difficult|easy|diff
+2|push|pull|force
+2|begin|end|time
+2|arrive|leave|goto
+2|accept|refuse|resp
+3|increase|decrease|amount
+3|victory|defeat|win
+3|expand|shrink|size
+3|permit|forbid|allow
+3|visible|invisible|vis
+3|temporary|permanent|time
+3|common|rare|freq
+3|nervous|calm|feel
+3|cautious|careless|care`.split('\n').map(l=>{const[a,w,o,t]=l.split('|');return{lv:+a,w,o,t}});
+const EWD=`1|fruits|food|apple,banana,pear,grape,melon,cherry
+1|vegetables|food|carrot,potato,onion,cabbage,pea,cucumber
+1|colours|abs|red,blue,green,yellow,pink,purple
+1|body parts|ppl|arm,leg,head,knee,foot,elbow
+1|clothes|thing|hat,shirt,sock,coat,dress,scarf
+1|family members|ppl|mother,father,sister,brother,aunt,uncle
+1|farm animals|nat|cow,pig,sheep,hen,goat,horse
+1|toys|thing|doll,kite,puzzle,teddy,robot,train set
+1|weather words|nat|rain,snow,wind,sunshine,fog,storm
+1|things at school|thing|pencil,ruler,desk,book,eraser,backpack
+2|wild animals|nat|lion,tiger,bear,wolf,zebra,giraffe
+2|vehicles|thing|car,bus,train,plane,bike,boat
+2|furniture|thing|chair,table,bed,sofa,shelf,wardrobe
+2|birds|nat|eagle,owl,duck,parrot,swan,sparrow
+2|sea animals|nat|shark,whale,crab,dolphin,octopus,seal
+2|insects|nat|ant,bee,fly,ladybird,beetle,butterfly
+2|shapes|abs|circle,square,triangle,oval,star,rectangle
+2|things in the kitchen|thing|spoon,fork,plate,knife,bowl,pan
+2|drinks|food|milk,juice,tea,water,lemonade,cocoa
+2|jobs|ppl|doctor,teacher,farmer,pilot,baker,builder
+3|feelings|abs|happy,sad,angry,proud,nervous,excited
+3|musical instruments|thing|piano,violin,drum,flute,guitar,trumpet
+3|trees|nat|oak,pine,birch,maple,willow,spruce
+3|planets|nat|Earth,Mars,Venus,Jupiter,Saturn,Mercury
+3|tools|thing|hammer,saw,drill,spanner,screwdriver,shovel
+3|sports|abs|football,tennis,swimming,skiing,running,basketball`.split('\n').map(l=>{const[a,c,d,w]=l.split('|');return{lv:+a,c,d,w:w.split(',')}});
+const EWC=EWV.filter(x=>x.s.includes('*'+x.w+'*'));
+function ewOppItem(e){const L=EW.lv,nd=L==1?2:3,ds=shuf(EWO.filter(x=>x.t!=e.t&&x.o!=e.o&&x.w!=e.o&&x.o!=e.w)).map(x=>x.o).filter((w,k,a)=>a.indexOf(w)==k).slice(0,nd),opt=[e.o,...ds],o=shuf(opt),i=ewInfo('opp'),why=`<b>${esc(e.w)}</b> ↔ <b>${esc(e.o)}</b>`;
+ return{t:'opp',ti:i[2],ins:i[5],q:`<div class="ewlab">Which word means the opposite of…</div><div class="ewbig">${esc(e.w)} <button class="alt ewsp" onclick="ewSay()" aria-label="Hear the word">🔊</button></div>`,o,a:o.indexOf(e.o),why,say:e.w,key:'o:'+e.w,tr:[],done:0,sum:why}}
+function ewOddItem(e){const L=EW.lv,mine=shuf(e.w).slice(0,3),ods=shuf(EWD.filter(x=>x.d!=e.d).flatMap(x=>x.w)),odd=ods[0],opt=shuf([...mine,odd]),i=ewInfo('odd'),why=`<b>${esc(odd)}</b> does not belong. The others are ${esc(e.c)}.`;
+ return{t:'odd',ti:i[2],ins:i[5],q:`<div class="ewlab">Which word does <b>not</b> belong with the others?</div>`,o:opt,a:opt.indexOf(odd),why,say:odd,key:'d:'+e.c,tr:[],done:0,sum:`${esc(e.c)}: ${mine.map(esc).join(', ')} ≠ <b>${esc(odd)}</b>`}}
+function ewClozeItem(e){const L=EW.lv,nd=L==1?2:3,ds=shuf(EWV.filter(x=>x.pos==e.pos&&x.w!=e.w)).slice(0,nd).map(x=>x.w),o=shuf([e.w,...ds]),i=ewInfo('cloze'),why=`<b>${esc(e.w)}</b> – ${esc(e.d)}`,sen=esc(e.s).replace(/\*(.+?)\*/,'<span class="slot f">_____</span>');
+ return{t:'cloze',ti:i[2],ins:i[5],q:`<div class="ewlab">Which word fits the sentence?</div><div class="ewsen">${sen}</div><div class="ewdef" style="margin-top:.4rem"><small>Clue: it means “${esc(e.d)}”</small></div>`,o,a:o.indexOf(e.w),why,say:e.w,key:'w:'+e.w,tr:[],done:0,sum:`${esc(e.s).replace(/\*(.+?)\*/,'<b>$1</b>')}`}}
 const EWT=[
  ['spell','🎧','Spelling by ear','Hear the word, then type or write it','#12a05c','Listen to the word and spell it.'],
+ ['spelllt','🇱🇹','Rašyba iš klausos','Išgirsk lietuvišką žodį ir užrašyk','#c2255c','Klausyk žodžio ir parašyk jį.'],
  ['defs','📝','Word definitions','Pick the best meaning for the word','#2f6fed','Select the best definition for each word.'],
  ['mean','🔍','Words & meanings','Read the meaning, find the word','#19b38a','Pick the word that matches the meaning.'],
  ['ctx','🧩','Context clues','Use the sentence to work out the meaning','#ff8a3d','Choose the correct meaning of each word in bold.'],
+ ['cloze','🔤','Fill the gap','Pick the word that fits the sentence','#1c7ed6','Choose the word that completes the sentence.'],
  ['syn','🔁','Similar meanings','Find the word that means the same','#7b61ff','Pick the word that means almost the same.'],
+ ['opp','↔️','Opposites','Find the word that means the opposite','#e8590c','Pick the word that means the opposite.'],
  ['swap','✏️','Choose the right word','Swap a plain word for a better one','#ff6b8b','Improve each sentence: tap a word from the word bank to replace the bold word.'],
+ ['odd','🧐','Odd one out','Which word does not belong?','#5f3dc4','Find the word that does not belong with the others.'],
  ['shade','🌡️','Shades of meaning','Order words from weakest to strongest','#e0a800','Put the three words in order from weakest to strongest.'],
  ['join','🔗','Meaningful sentences','Join the two halves of a sentence','#0e9aa7','Tap the start of a sentence, then tap the part that finishes it.'],
  ['match','🪢','Match similar words','Match two words to the word that means the same','#d63a66','Match each pair of words to the one word with a similar meaning.']];
@@ -3867,7 +3967,7 @@ function ewHub(){const st=ewSt();$('ew').innerHTML=`<div class="rhead"><h2>📚 
  <div class="row" style="justify-content:center;gap:.5rem">${[1,2,3].map(n=>`<button class="${st.lv==n?'go':'alt'}" onclick="ewLevel(${n})">${['Easy','Medium','Hard'][n-1]}</button>`).join('')}</div>
  <div class="ewg">${EWT.map(([id,e,n,d,c])=>`<button class="ewc" style="--c:${c}" onclick="ewStart('${id}')"><span class="ewe">${e}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div>
  <div class="row" style="justify-content:center"><button class="go" style="font-size:1.1rem;min-height:3.2rem" onclick="ewStart('mix')">🎲 Mixed round</button></div>
- <div class="row" style="justify-content:center"><button class="alt" onclick="spEdit()">✏️ My spelling words (${spMine().length})${ewSt().only?' · only mine':''}</button></div>
+ <div class="row" style="justify-content:center"><button class="alt" onclick="spEdit('en')">✏️ My English spelling words (${spMine('en').length})${ewSt().only?' · only mine':''}</button> <button class="alt" onclick="spEdit('lt')">✏️ Mano lietuviški žodžiai (${spMine('lt').length})${ewSt().onlyL?' · tik mano':''}</button></div>
  <p style="text-align:center"><small>Each round has about 5–8 questions. You earn ⭐ for answers you get right the first time.</small></p>`}
 function ewLevel(n){ewSt().lv=n;save();ewHub()}
 function ewChItem(t,e){const L=EW.lv,nd=t=='mean'?(L==1?2:3):(L==1?1:2),ds=shuf(EWV.filter(x=>x.pos==e.pos&&x.w!=e.w)).slice(0,nd),i=ewInfo(t),sen=esc(e.s).replace(/\*(.+?)\*/g,'<b>$1</b>'),why=`<b>${esc(e.w)}</b> – ${esc(e.d)}`;
@@ -3878,9 +3978,12 @@ function ewChItem(t,e){const L=EW.lv,nd=t=='mean'?(L==1?2:3):(L==1?1:2),ds=shuf(
  return{t,ti:i[2],ins:i[5],q,o,a,why,say:e.w,key:'w:'+e.w,tr:[],done:0,sum:why}}
 function ewSynItem(e){const L=EW.lv,nd=L==1?2:3,ok=P(e.s),opp=shuf(e.o).slice(0,1),oth=shuf(EWY.filter(x=>x.g!=e.g).flatMap(x=>x.s)).filter(w=>!e.s.includes(w)&&w!=e.w&&!opp.includes(w)),ds=[...opp,...oth].slice(0,nd),opt=[ok,...ds],o=shuf(opt),i=ewInfo('syn');
  return{t:'syn',ti:i[2],ins:i[5],q:`<div class="ewlab">Which word means almost the same as…</div><div class="ewbig">${esc(e.w)} <button class="alt ewsp" onclick="ewSay()" aria-label="Hear the word">🔊</button></div>`,o,a:o.indexOf(ok),why:`<b>${esc(e.w)}</b> ≈ ${e.s.map(esc).join(', ')}`,say:e.w,key:'s:'+e.w,tr:[],done:0,sum:`<b>${esc(e.w)}</b> ≈ ${e.s.map(esc).join(', ')}`}}
-function ewStart(t){const st=ewSt(),L=st.lv,mix=t=='mix';EW={t,k:'c',it:[],i:0,ok:0,tot:0,mis:0,over:0,lv:L,msg:'',shk:'',earn:0,act:0,bank:[],used:[],rord:[],sl:null,sr:null};if(t=='spell')return spStart();
+function ewStart(t){const st=ewSt(),L=st.lv,mix=t=='mix';EW={t,k:'c',it:[],i:0,ok:0,tot:0,mis:0,over:0,lv:L,msg:'',shk:'',earn:0,act:0,bank:[],used:[],rord:[],sl:null,sr:null};if(t=='spell')return spStart('en');if(t=='spelllt')return spStart('lt');
  const ty=mix?'mix':t;
  if(ty=='mix'||ty=='defs'||ty=='mean'||ty=='ctx'){const es=ewPick(ewPool(EWV,L),8,x=>'w:'+x.w,L);const kinds=['defs','mean','ctx'];EW.it=es.map((e,j)=>mix?(j%4==3?ewSynItem(ewPick(ewPool(EWY,L),1,x=>'s:'+x.w,L)[0]):ewChItem(kinds[j%3],e)):ewChItem(t,e));if(mix)EW.it=shuf(EW.it);EW.tot=EW.it.length}
+ else if(t=='opp'){EW.it=ewPick(ewPool(EWO,L),8,x=>'o:'+x.w,L).map(ewOppItem);EW.tot=EW.it.length}
+ else if(t=='odd'){EW.it=ewPick(ewPool(EWD,L),6,x=>'d:'+x.c,L).map(ewOddItem);EW.tot=EW.it.length}
+ else if(t=='cloze'){EW.it=ewPick(ewPool(EWC,L),8,x=>'w:'+x.w,L).map(ewClozeItem);EW.tot=EW.it.length}
  else if(t=='syn'){EW.it=ewPick(ewPool(EWY,L),8,x=>'s:'+x.w,L).map(ewSynItem);EW.tot=EW.it.length}
  else if(t=='swap'){EW.k='x';EW.it=ewPick(ewPool(EWX,L),5,x=>'x:'+x.p+'>'+x.b,L).map(x=>({...x,done:0,err:0,key:'x:'+x.p+'>'+x.b}));EW.bank=shuf(EW.it.map(x=>x.b));EW.tot=EW.it.length}
  else if(t=='shade'){EW.k='s';EW.it=ewPick(ewPool(EWL,L),5,x=>'l:'+x.w[0],L).map(x=>{let ch=shuf(x.w);while(ch.join()==x.w.join())ch=shuf(x.w);return{w:x.w,ch,pk:[],err:0,done:0,key:'l:'+x.w[0]}});EW.tot=EW.it.length}
@@ -3924,7 +4027,7 @@ function ewJ(side,j){if(EW.it[j].done)return;if(side==0)EW.sl=EW.sl==j?null:j;el
  if(EW.sl!=null&&EW.sr!=null){const a=EW.sl,b=EW.sr;if(a==b){const it=EW.it[a];it.done=1;if(!it.err)EW.ok++;ewKey(it.key,!it.err);EW.msg='';snd.ok();setTimeout(()=>say(ewJT(it).replace(' = ',' means '),0,'e'),100)}else{EW.it[a].err++;EW.mis++;snd.no();EW.shk='r'+b;EW.msg=EW.t=='match'?'Those do not mean the same. Think about what each word means.':'Those two do not fit together. Read both parts and think about the meaning.'}EW.sl=EW.sr=null}ewDraw()}
 /* finish */
 function ewFinish(){const st=ewSt(),t=new Date().toDateString();if(!st.day||st.day.d!==t)st.day={d:t,n:0};const frac=EW.tot?EW.ok/EW.tot:0,base=[12,18,26][EW.lv-1];let earn=0,capped=false;
- if(frac>0){touchStreak();cheer(4);if(st.day.n<8){earn=Math.max(1,Math.round(base*frac))+(frac==1?4:0);st.day.n++;S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}}else capped=true}
+ if(frac>0){touchStreak();if(frac>=.5)fxMark(EW.lg=='lt'&&EW.k=='p'?'read':'eng');cheer(4);if(st.day.n<8){earn=Math.max(1,Math.round(base*frac))+(frac==1?4:0);st.day.n++;S.pts+=earn;if(stageOf(S.pts)>stageOf(S.pts-earn)){NEW.push('stage');PS=stageOf(S.pts-earn)}}else capped=true}
  st.r=(st.r||0)+1;EW.earn=earn;EW.capped=capped;EW.over=1;save();ewEnd();if(earn)cel(frac==1?'🌟 Perfect round!':'📚 Round complete!','+'+earn+' ⭐')}
 function ewSummary(){if(EW.k=='p')return EW.it.map(x=>`<b>${esc(x.w)}</b>${x.s?' – '+esc(x.s):''}`).join('<br>');if(EW.k=='c')return EW.it.map(x=>x.sum).join('<br>');if(EW.k=='x')return EW.it.map(x=>`${esc(x.p)} → <b>${esc(x.b)}</b>`).join('<br>');if(EW.k=='s')return EW.it.map(x=>x.w.map(esc).join(' → ')).join('<br>');return EW.it.map(x=>esc(ewJT(x))).join('<br>')}
 function ewEnd(){const p=EW.tot?EW.ok/EW.tot:0;$('ew').innerHTML=`<div class="rhead"><h2>📚 English words</h2><b class="pill">Round done</b></div>
@@ -3993,45 +4096,126 @@ const SPW=`1|cat|The cat sat on the mat.
 3|together|We play together.
 3|beautiful|What a beautiful flower!
 3|brother|My brother is eight years old.`.split('\n').map(l=>{const[a,w,s]=l.split('|');return{lv:+a,w,s}});
+const SPL=`1|katė|Katė guli ant sofos.
+1|šuo|Šuo loja kieme.
+1|saulė|Šiandien šviečia saulė.
+1|namas|Mūsų namas yra didelis.
+1|medis|Prie namo auga medis.
+1|gėlė|Ant stalo stovi gėlė.
+1|duona|Duona yra skani.
+1|pienas|Pienas yra baltas.
+1|vanduo|Vanduo yra šaltas.
+1|kiškis|Kiškis mėgsta morkas.
+1|lapė|Lapė yra gudri.
+1|žuvis|Žuvis plaukia vandenyje.
+1|knyga|Knyga guli ant stalo.
+1|stalas|Stalas yra medinis.
+1|kėdė|Kėdė stovi prie stalo.
+1|mama|Mama gamina vakarienę.
+1|tėtis|Tėtis dirba sode.
+1|sesuo|Mano sesuo yra graži.
+1|brolis|Brolis žaidžia kieme.
+1|lietus|Lauke lyja lietus.
+1|sniegas|Žiemą krenta sniegas.
+1|žiema|Žiema yra šalta.
+1|obuolys|Obuolys yra raudonas.
+1|ranka|Ranka turi penkis pirštus.
+2|mokykla|Mokykla yra šalia parko.
+2|draugas|Mano draugas gyvena netoli.
+2|mokytoja|Mokytoja skaito pasaką.
+2|pieštukas|Pieštukas yra ant stalo.
+2|sąsiuvinis|Sąsiuvinis yra mėlynas.
+2|ledai|Ledai yra šalti ir skanūs.
+2|šokoladas|Šokoladas yra saldus.
+2|kiaušinis|Kiaušinis yra ovalus.
+2|voverė|Voverė šokinėja medyje.
+2|varlė|Varlė šokinėja prie tvenkinio.
+2|drugelis|Drugelis turi gražius sparnus.
+2|šaukštas|Šaukštas guli lėkštėje.
+2|žaislas|Žaislas yra dėžėje.
+2|ąžuolas|Ąžuolas yra didelis medis.
+2|ežeras|Ežeras yra gilus ir tylus.
+2|pusryčiai|Pusryčiai yra skanūs.
+2|žvaigždė|Danguje šviečia žvaigždė.
+2|vasara|Vasara yra šilta.
+2|kamuolys|Kamuolys ritasi per kiemą.
+2|paukštis|Paukštis sėdi ant šakos.
+2|gandras|Gandras stovi ant vienos kojos.
+3|gimtadienis|Šiandien mano gimtadienis.
+3|vaivorykštė|Po lietaus pasirodė vaivorykštė.
+3|biblioteka|Biblioteka yra pilna knygų.
+3|vakarienė|Vakarienė jau paruošta.
+3|šaldytuvas|Šaldytuvas stovi virtuvėje.
+3|automobilis|Automobilis važiuoja greitai.
+3|lėktuvas|Lėktuvas skrenda aukštai.
+3|kaimynas|Kaimynas yra malonus.
+3|šventė|Kalėdos yra graži šventė.
+3|eglutė|Eglutė spindi žiburėliais.
+3|krepšinis|Krepšinis yra smagus žaidimas.
+3|pamoka|Pamoka prasideda aštuntą valandą.
+3|atostogos|Atostogos prasideda vasarą.
+3|voras|Voras audžia tinklą.`.split('\n').map(l=>{const[a,w,s]=l.split('|');return{lv:+a,w,s}});
+const spLT=()=>EW.lg=='lt';
+const SPT={en:{hear:'🔊 Hear the word',slow:'🐢 Slowly',sen:'💬 In a sentence',chk:'Check ✓',next:'Next ➜',fin:'Finish ✓',ph:'type the word',type:'⌨️ Type it',wr:'✍️ Write it by hand',insT:'Listen, then type the word.',insW:'Listen, then write the word with your finger or a pen.',done:"✅ I'm done writing",clear:'🧽 Clear',yes:'👍 Yes, the same',no:'🔁 Not quite',ai:'🤖 Check my writing',here:'Here is the word:',same:'Is your writing the same? Letter by letter?',gu:'A grown-up can check with you.'},
+ lt:{hear:'🔊 Klausyti',slow:'🐢 Lėtai',sen:'💬 Sakinyje',chk:'Tikrinti ✓',next:'Toliau ➜',fin:'Baigti ✓',ph:'įrašyk žodį',type:'⌨️ Rašyti klaviatūra',wr:'✍️ Rašyti ranka',insT:'Išgirsk žodį ir jį įrašyk.',insW:'Išgirsk žodį ir užrašyk jį pirštu arba rašikliu.',done:'✅ Baigiau rašyti',clear:'🧽 Ištrinti',yes:'👍 Taip, vienodai',no:'🔁 Dar ne visai',ai:'🤖 Patikrink mano raštą',here:'Štai žodis:',same:'Ar parašei lygiai taip pat, raidė po raidės?',gu:'Suaugęs gali patikrinti kartu.'}};
+const spStrip=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const spV=(t,sl)=>spLT()?say(t,!!sl):say(t,sl?1:0,'e');
+const spBank=lg=>lg=='lt'?SPL:SPW,spKey=lg=>lg=='lt'?'spwl':'spw',spOnlyK=lg=>lg=='lt'?'onlyL':'only';
 function spMode(){return ewSt().mode=='write'?'write':'type'}
+function spMine(lg){return(S[spKey(lg||'en')]||[]).filter(x=>x&&x.w)}
 function spSet(m){ewSt().mode=m;save();if(EW.k=='p'&&!EW.it.some(x=>x.done)){EW.mode=m;ewDraw()}else ewHub()}
-function spMine(){return(S.spw||[]).filter(x=>x&&x.w)}
-function spEdit(){const st=ewSt(),my=spMine();$('ew').innerHTML=`<div class="rhead"><h2>✏️ My spelling words</h2><b class="pill">${my.length} words</b></div>
- <p>Add the words he needs to learn to write, one word on each line. You can add a sentence after a <b>|</b> sign, for example:<br><code>because | I smile because I am happy.</code></p>
- <textarea id="spwt" rows="10" style="width:100%;font:600 1.1rem/1.5 var(--f-head);padding:.6rem;border:2px solid var(--blue);border-radius:var(--r-s)" aria-label="My spelling words" placeholder="friend&#10;because | I smile because I am happy.&#10;ice cream">${esc(my.map(x=>x.s?x.w+' | '+x.s:x.w).join('\n'))}</textarea>
- <label style="display:flex;gap:.5rem;align-items:center;margin:.7rem 0"><input type="checkbox" id="spon" ${st.only?'checked':''}> <span>Practise <b>only</b> my words (otherwise they are mixed in with the other words)</span></label>
- <div class="row" style="justify-content:center;gap:.5rem"><button class="go" onclick="spSave()">Save ✓</button><button class="alt" onclick="ewHub()">Cancel</button></div>
- <p><small>Use letters only (a–z). Capital letters do not matter. Words are saved in this browser and are included in your backup.</small></p>`}
-function spSave(){const seen=new Set(),out=[];($('spwt').value||'').split('\n').forEach(l=>{const[a,...r]=l.split('|');const w=(a||'').trim().toLowerCase().replace(/[^a-z' -]/g,'').replace(/\s+/g,' ').trim(),s=r.join('|').trim();if(w&&w.length<=24&&!seen.has(w)){seen.add(w);out.push({w,s})}});S.spw=out.slice(0,200);ewSt().only=!!$('spon').checked&&out.length>0;save();ewHub()}
-function spStart(){const L=ewSt().lv,m=spMode(),my=spMine().map(x=>({...x,lv:L,mine:1})),only=ewSt().only&&my.length;let pool;
- if(only)pool=ewPick(my,6,x=>'p:'+x.w,L);else{const a=ewPick(my,Math.min(3,my.length),x=>'p:'+x.w,L),b=ewPick(ewPool(SPW,L).filter(x=>!my.some(y=>y.w==x.w)),6-a.length,x=>'p:'+x.w,L);pool=shuf([...a,...b])}
- EW.k='p';EW.mode=m;EW.it=pool.map(x=>({...x,key:'p:'+x.w,tries:0,done:0,good:0,rev:0,img:'',ai:'',typed:''}));EW.tot=EW.it.length;ewDraw()}
-function spSay(s){const it=EW.it[EW.i];if(!it)return;if(s==2)say(it.s,0,'e');else say(it.w,s,'e')}
+function spEdit(lg){const st=ewSt(),my=spMine(lg),L=lg=='lt';$('ew').innerHTML=`<div class="rhead"><h2>✏️ ${L?'Mano lietuviški žodžiai':'My spelling words'}</h2><b class="pill">${my.length} ${L?'žodžiai':'words'}</b></div>
+ <p>${L?'Parašyk žodžius, kuriuos reikia išmokti rašyti, po vieną eilutėje. Po ženklo <b>|</b> gali parašyti sakinį.':'Add the words he needs to learn to write, one word on each line. You can add a sentence after a <b>|</b> sign, for example:'}<br><code>${L?'obuolys | Obuolys yra raudonas.':'because | I smile because I am happy.'}</code></p>
+ <textarea id="spwt" rows="10" style="width:100%;font:600 1.1rem/1.5 var(--f-head);padding:.6rem;border:2px solid var(--blue);border-radius:var(--r-s)" aria-label="My spelling words">${esc(my.map(x=>x.s?x.w+' | '+x.s:x.w).join('\n'))}</textarea>
+ <label style="display:flex;gap:.5rem;align-items:center;margin:.7rem 0"><input type="checkbox" id="spon" ${st[spOnlyK(lg)]?'checked':''}> <span>${L?'Mokytis <b>tik</b> mano žodžių':'Practise <b>only</b> my words (otherwise they are mixed in with the other words)'}</span></label>
+ <div class="row" style="justify-content:center;gap:.5rem"><button class="go" onclick="spSave('${lg}')">${L?'Išsaugoti':'Save'} ✓</button><button class="alt" onclick="ewHub()">${L?'Atšaukti':'Cancel'}</button></div>
+ <p><small>${L?'Galima naudoti lietuviškas raides. Didžiosios raidės nesvarbu.':'Use letters only (a–z). Capital letters do not matter. Words are saved in this browser and are included in your backup.'}</small></p>`}
+function spSave(lg){const seen=new Set(),out=[],re=lg=='lt'?/[^a-ząčęėįšųūž' -]/g:/[^a-z' -]/g;($('spwt').value||'').split('\n').forEach(l=>{const[a,...r]=l.split('|');const w=(a||'').trim().toLowerCase().replace(re,'').replace(/\s+/g,' ').trim(),s=r.join('|').trim();if(w&&w.length<=24&&!seen.has(w)){seen.add(w);out.push({w,s})}});S[spKey(lg)]=out.slice(0,200);ewSt()[spOnlyK(lg)]=!!$('spon').checked&&out.length>0;save();ewHub()}
+function spStart(lg){lg=lg||'en';const L=ewSt().lv,m=spMode(),my=spMine(lg).map(x=>({...x,lv:L,mine:1})),only=ewSt()[spOnlyK(lg)]&&my.length;let pool;
+ if(only)pool=ewPick(my,6,x=>'p:'+x.w,L);else{const a=ewPick(my,Math.min(3,my.length),x=>'p:'+x.w,L),b=ewPick(ewPool(spBank(lg),L).filter(x=>!my.some(y=>y.w==x.w)),6-a.length,x=>'p:'+x.w,L);pool=shuf([...a,...b])}
+ EW.k='p';EW.lg=lg;EW.mode=m;EW.it=pool.map(x=>({...x,key:'p:'+x.w,tries:0,done:0,good:0,rev:0,img:'',ai:'',typed:''}));EW.tot=EW.it.length;ewDraw()}
+function spSay(s){const it=EW.it[EW.i];if(!it)return;if(s==2)spV(it.s,0);else spV(it.w,s)}
 function spLetters(w,t){return[...w].map((c,i)=>`<span style="color:${t&&t[i]==c?'#2f9e44':'#d6336c'}">${esc(c)}</span>`).join('')}
-function ewDrawP(){const it=EW.it[EW.i],last=EW.i+1>=EW.it.length,wr=EW.mode=='write',i=ewInfo('spell');
- const hear=`<div class="row" style="justify-content:center;gap:.5rem;margin:.6rem 0"><button class="go" style="font-size:1.2rem;min-height:3.4rem" onclick="spSay(0)">🔊 Hear the word</button><button class="alt" onclick="spSay(1)">🐢 Slowly</button>${it.s?'<button class="alt" onclick="spSay(2)">💬 In a sentence</button>':''}</div>`;
- const tg=`<div class="row" style="justify-content:center;gap:.4rem;margin:.3rem 0"><button class="${!wr?'go':'alt'}" onclick="spSet('type')" ${EW.it.some(x=>x.done)?'disabled':''}>⌨️ Type it</button><button class="${wr?'go':'alt'}" onclick="spSet('write')" ${EW.it.some(x=>x.done)?'disabled':''}>✍️ Write it by hand</button></div>`;
+function spIns(c){const e=$('spi');if(!e)return;const a=e.selectionStart==null?e.value.length:e.selectionStart,b=e.selectionEnd==null?a:e.selectionEnd;e.value=e.value.slice(0,a)+c+e.value.slice(b);e.focus();try{e.setSelectionRange(a+1,a+1)}catch(x){}}
+function ewDrawP(){const it=EW.it[EW.i],last=EW.i+1>=EW.it.length,wr=EW.mode=='write',lt=spLT(),T=SPT[lt?'lt':'en'],i=ewInfo(lt?'spelllt':'spell');
+ const hear=`<div class="row" style="justify-content:center;gap:.5rem;margin:.6rem 0"><button class="go" style="font-size:1.2rem;min-height:3.4rem" onclick="spSay(0)">${T.hear}</button><button class="alt" onclick="spSay(1)">${T.slow}</button>${it.s?`<button class="alt" onclick="spSay(2)">${T.sen}</button>`:''}</div>`;
+ const lock=EW.it.some(x=>x.done)?'disabled':'';
+ const tg=`<div class="row" style="justify-content:center;gap:.4rem;margin:.3rem 0"><button class="${!wr?'go':'alt'}" onclick="spSet('type')" ${lock}>${T.type}</button><button class="${wr?'go':'alt'}" onclick="spSet('write')" ${lock}>${T.wr}</button></div>`;
+ const nx=`<div class="row" style="justify-content:center;margin-top:1rem"><button class="go" style="font-size:1.1rem;min-height:3.2rem;min-width:10rem" onclick="ewNext()">${last?T.fin:T.next}</button></div>`;
  let body='';
  if(!wr){
-  if(it.done){body=`<div class="fb ${it.good?'good':''}"><b>${it.good?P(['🎉 Yes!','✅ Correct!','🌟 Well done!']):'📖 This is how to spell it:'}</b><div class="ewbig" style="margin:.3rem 0">${it.good?esc(it.w):spLetters(it.w,it.typed)}</div>${it.good?'':`<small>You wrote: ${esc(it.typed)||'–'}</small>`}</div><div class="row" style="justify-content:center;margin-top:1rem"><button class="go" style="font-size:1.1rem;min-height:3.2rem;min-width:10rem" onclick="ewNext()">${last?'Finish ✓':'Next ➜'}</button></div>`}
-  else body=`<div style="text-align:center;margin:.6rem 0"><input id="spi" class="spi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="type the word" aria-label="Type the word you heard" onkeydown="if(event.key=='Enter'){event.preventDefault();spCheck()}"> <button class="go" style="min-height:3.2rem" onclick="spCheck()">Check ✓</button></div>`+(it.tries?`<div class="fb">💡 Not quite. Listen again! It has <b>${it.w.length}</b> letters and starts with <b>${esc(it.w[0])}</b>.</div>`:'');
+  if(it.done){body=`<div class="fb ${it.good?'good':''}"><b>${it.good?P(lt?['🎉 Taip!','✅ Teisingai!','🌟 Šaunu!']:['🎉 Yes!','✅ Correct!','🌟 Well done!']):(lt?'📖 Štai kaip rašoma:':'📖 This is how to spell it:')}</b><div class="ewbig" style="margin:.3rem 0">${it.good?esc(it.w):spLetters(it.w,it.typed)}</div>${it.good?'':`<small>${lt?'Tu parašei':'You wrote'}: ${esc(it.typed)||'–'}</small>`}</div>`+nx}
+  else{const near=it.tries&&lt&&spStrip(it.typed)==spStrip(it.w);body=`<div style="text-align:center;margin:.6rem 0"><input id="spi" class="spi" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${T.ph}" aria-label="${T.ph}" onkeydown="if(event.key=='Enter'){event.preventDefault();spCheck()}"> <button class="go" style="min-height:3.2rem" onclick="spCheck()">${T.chk}</button></div>`+(lt?`<div class="row" style="justify-content:center;gap:.3rem">${[...'ąčęėįšųūž'].map(c=>`<button class="alt" style="min-width:2.6rem;min-height:2.6rem;padding:.1rem .4rem;font-size:1.2rem" onclick="spIns('${c}')">${c}</button>`).join('')}</div>`:'')+(it.tries?`<div class="fb">💡 ${near?'Beveik! Patikrink lietuviškas raides (ą č ę ė į š ų ū ž).':lt?`Dar ne visai. Paklausyk dar kartą! Žodis turi <b>${it.w.length}</b> raides ir prasideda raide <b>${esc(it.w[0])}</b>.`:`Not quite. Listen again! It has <b>${it.w.length}</b> letters and starts with <b>${esc(it.w[0])}</b>.`}</div>`:'')}
  }else{
-  if(!it.rev)body=`<canvas id="spc" class="spc" width="700" height="280" aria-label="Write the word here"></canvas><div class="row" style="justify-content:center;gap:.5rem"><button class="alt" onclick="spClear()">🧽 Clear</button><button class="go" style="min-height:3.2rem" onclick="spDone()">✅ I'm done writing</button></div>`;
-  else body=`<div class="fb ${it.done&&it.good?'good':''}"><b>Here is the word:</b><div class="ewbig" style="margin:.3rem 0">${esc(it.w)}</div>${it.img?`<img src="${it.img}" alt="Your writing" class="spc" style="aspect-ratio:auto">`:''}${it.ai?`<p>${it.ai}</p>`:''}</div>`+(it.done?`<div class="row" style="justify-content:center;margin-top:1rem"><button class="go" style="font-size:1.1rem;min-height:3.2rem;min-width:10rem" onclick="ewNext()">${last?'Finish ✓':'Next ➜'}</button></div>`:`<p style="text-align:center"><b>Is your writing the same? Letter by letter?</b><br><small>A grown-up can check with you.</small></p><div class="row" style="justify-content:center;gap:.5rem"><button class="go" onclick="spSelf(1)">👍 Yes, the same</button><button class="alt" onclick="spSelf(0)">🔁 Not quite</button>${S.key?`<button class="alt" onclick="spAI()" ${it.ai=='…'?'disabled':''}>🤖 Check my writing</button>`:''}</div>`);
+  if(!it.rev)body=`<canvas id="spc" class="spc" width="700" height="280" aria-label="${T.wr}"></canvas><div class="row" style="justify-content:center;gap:.5rem"><button class="alt" onclick="spClear()">${T.clear}</button><button class="go" style="min-height:3.2rem" onclick="spDone()">${T.done}</button></div>`;
+  else body=`<div class="fb ${it.done&&it.good?'good':''}"><b>${T.here}</b><div class="ewbig" style="margin:.3rem 0">${esc(it.w)}</div>${it.img?`<img src="${it.img}" alt="" class="spc" style="aspect-ratio:auto">`:''}${it.ai?`<p>${it.ai}</p>`:''}</div>`+(it.done?nx:`<p style="text-align:center"><b>${T.same}</b><br><small>${T.gu}</small></p><div class="row" style="justify-content:center;gap:.5rem"><button class="go" onclick="spSelf(1)">${T.yes}</button><button class="alt" onclick="spSelf(0)">${T.no}</button>${S.key?`<button class="alt" onclick="spAI()" ${it.ai=='…'?'disabled':''}>${T.ai}</button>`:''}</div>`);
  }
- $('ew').innerHTML=ewHead(i[2],wr?'Listen, then write the word with your finger or a pen.':'Listen, then type the word.')+(EW.it.some(x=>x.done)?'':tg)+hear+body+ewFoot();
+ $('ew').innerHTML=ewHead(i[2],wr?T.insW:T.insT)+(EW.it.some(x=>x.done)?'':tg)+hear+body+ewFoot();
  if(!wr&&!it.done)setTimeout(()=>{const e=$('spi');if(e)e.focus()},50);if(wr&&!it.rev)spInit();
- if(!it.said){it.said=1;setTimeout(()=>say(it.w,0,'e'),250)}}
-function spCheck(){const it=EW.it[EW.i],e=$('spi');if(!it||it.done||!e)return;const v=e.value.trim().toLowerCase();if(!v)return;it.typed=v;if(v==it.w){it.done=1;it.good=1;if(!it.tries)EW.ok++;ewKey(it.key,!it.tries);snd.ok();setTimeout(()=>say(it.w,0,'e'),150)}else{it.tries++;EW.mis++;snd.no();if(it.tries>=2){it.done=1;ewKey(it.key,false);setTimeout(()=>say(it.w,1,'e'),200)}}ewDraw()}
+ if(!it.said){it.said=1;setTimeout(()=>spV(it.w,0),250)}}
+function spCheck(){const it=EW.it[EW.i],e=$('spi');if(!it||it.done||!e)return;const v=e.value.trim().toLowerCase();if(!v)return;it.typed=v;if(v==it.w){it.done=1;it.good=1;if(!it.tries)EW.ok++;ewKey(it.key,!it.tries);snd.ok();setTimeout(()=>spV(it.w,0),150)}else{it.tries++;EW.mis++;snd.no();if(it.tries>=2){it.done=1;ewKey(it.key,false);setTimeout(()=>spV(it.w,1),200)}}ewDraw()}
 function spInit(){const c=$('spc');if(!c)return;const g=c.getContext('2d');spBg(g,c);let d=0,lx=0,ly=0;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
- c.onpointerdown=e=>{d=1;c.setPointerCapture(e.pointerId);[lx,ly]=pt(e);g.beginPath();g.arc(lx,ly,3.5,0,7);g.fillStyle='#1d2b4f';g.fill();e.preventDefault()};
+ c.onpointerdown=e=>{d=1;c.setPointerCapture(e.pointerId);[lx,ly]=pt(e);g.beginPath();g.arc(lx,ly,3.5,0,7);g.fillStyle='#1d2b4f';g.fill();EW.it[EW.i].ink=1;e.preventDefault()};
  c.onpointermove=e=>{if(!d)return;const[x,y]=pt(e);g.strokeStyle='#1d2b4f';g.lineWidth=7;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(lx,ly);g.lineTo(x,y);g.stroke();lx=x;ly=y;EW.it[EW.i].ink=1;e.preventDefault()};
  c.onpointerup=c.onpointercancel=()=>{d=0}}
 function spBg(g,c){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#cfe3ff';g.lineWidth=2;[70,140,210].forEach(y=>{g.beginPath();g.moveTo(0,y);g.lineTo(c.width,y);g.stroke()});g.strokeStyle='#ffc9c9';g.setLineDash([8,8]);g.beginPath();g.moveTo(0,140);g.lineTo(c.width,140);g.stroke();g.setLineDash([])}
 function spClear(){const c=$('spc');if(!c)return;spBg(c.getContext('2d'),c);EW.it[EW.i].ink=0}
-function spDone(){const it=EW.it[EW.i],c=$('spc');if(!c)return;if(!it.ink){EW.msg='';snd.no();return}it.img=c.toDataURL('image/jpeg',.8);it.rev=1;ewDraw();setTimeout(()=>say(it.w,1,'e'),200)}
+function spDone(){const it=EW.it[EW.i],c=$('spc');if(!c)return;if(!it.ink){snd.no();return}it.img=c.toDataURL('image/jpeg',.8);it.rev=1;ewDraw();setTimeout(()=>spV(it.w,1),200)}
 function spSelf(ok){const it=EW.it[EW.i];if(it.done)return;it.done=1;it.good=ok;if(ok&&!it.tries)EW.ok++;if(!ok)EW.mis++;ewKey(it.key,!!ok);ok?snd.ok():snd.no();ewDraw()}
-async function spAI(){const it=EW.it[EW.i];if(!it||it.done||!it.img)return;it.ai='…';ewDraw();try{const t=(await gemImg('This is a young child\'s handwriting of one English word on a lined page. Read the letters exactly as written. Do NOT correct spelling. Reply with only the lowercase word, nothing else. If you cannot read it, reply ?',it.img.split(',')[1])).trim().toLowerCase().replace(/[^a-z?]/g,'');if(t==it.w){it.ai='🤖 I can read it: <b>'+esc(t)+'</b>. Perfect!';it.done=1;it.good=1;if(!it.tries)EW.ok++;ewKey(it.key,true);snd.ok()}else{it.ai='🤖 I read: <b>'+esc(t||'?')+'</b>. Compare with the word above, then tap your answer.';it.tries++}}catch(e){it.ai='🤖 Could not check right now. Please check it yourself.'}ewDraw()}
+async function spAI(){const it=EW.it[EW.i];if(!it||it.done||!it.img)return;const lt=spLT();it.ai='…';ewDraw();try{const t=(await gemImg(`This is a young child's handwriting of one ${lt?'Lithuanian':'English'} word on a lined page. Read the letters exactly as written${lt?', including any Lithuanian accents and dots':''}. Do NOT correct spelling. Reply with only the lowercase word, nothing else. If you cannot read it, reply ?`,it.img.split(',')[1])).trim().toLowerCase().replace(lt?/[^a-ząčęėįšųūž?]/g:/[^a-z?]/g,'');if(t==it.w){it.ai='🤖 '+(lt?'Perskaičiau':'I can read it')+': <b>'+esc(t)+'</b>. '+(lt?'Puiku!':'Perfect!');it.done=1;it.good=1;if(!it.tries)EW.ok++;ewKey(it.key,true);snd.ok()}else{it.ai='🤖 '+(lt?'Perskaičiau':'I read')+': <b>'+esc(t||'?')+'</b>. '+(lt?'Palygink su žodžiu viršuje ir pasirink.':'Compare with the word above, then tap your answer.');it.tries++}}catch(e){it.ai='🤖 '+(lt?'Dabar nepavyko patikrinti. Patikrink pats.':'Could not check right now. Please check it yourself.')}ewDraw()}
+
+
+/* ---------- Daily combo (bonus for doing different kinds of practice) ---------- */
+var FXN='';
+const FXI=[['math','🔢','Maths'],['read','📖','Reading'],['eng','📝','English']];
+function fxCur(){const t=new Date().toDateString();return S.fx&&S.fx.d===t?S.fx:{d:t,a:{},p:0}}
+function fxAdd(n){S.pts+=n;if(stageOf(S.pts)>stageOf(S.pts-n)){NEW.push('stage');PS=stageOf(S.pts-n)}}
+function fxMark(c){const f=S.fx=fxCur();if(f.a[c])return;f.a[c]=1;const n=Object.keys(f.a).length;let m='';
+ if(n>=2&&f.p<2){f.p=2;fxAdd(20);m='🎯 Combo! Two kinds of practice today: +20 ⭐'}
+ if(n>=3&&f.p<3){f.p=3;fxAdd(40);giveTreat(1);m='🏆 Triple combo! Maths, reading and English today: +40 ⭐ and a treat!'}
+ if(m)FXN=m;save();try{qstDraw()}catch(e){}}
+function qstDraw(){const e=$('qst');if(!e)return;const f=fxCur(),n=Object.keys(f.a).length;
+ e.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap"><b>🎯 Today's combo</b><small>${n>=3?'🏆 All done, well done!':'Do 2 different things: +20 ⭐ · all 3: +40 ⭐ and a treat'}</small></div><div class="row" style="justify-content:center;gap:.6rem;margin-top:.5rem">${FXI.map(([k,em,nm])=>`<span class="pill" style="${f.a[k]?'background:var(--mint-t);border:2px solid var(--mint)':'opacity:.7'}">${f.a[k]?'✅':em} ${nm}</span>`).join('')}</div>`}
 
 /* ---------- Flashcards (spaced repetition) ---------- */
 var FC={q:[],cur:null,flip:0,done:0,good:0,nw:0,dk:[],extra:0};
