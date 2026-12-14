@@ -3328,7 +3328,7 @@ function pcm2wav(b64,rate=24000){const bin=atob(b64);let n=bin.length>>1;const c
 const GP=new Map();
 function gemUrl(text,voice,lang='lt'){const key=voice+'|'+lang+'|'+text;if(GP.has(key))return GP.get(key);const p=(async()=>{if(!S.key){$('keyM').classList.remove('hide');throw new Error('Add your API key first (🔑 button).')}
  const ms=[...new Set(['gemini-3.8-flash-lite-tts','gemini-3.8-flash-tts',...(typeof modelList=='function'?modelList():[]).filter(m=>/tts/.test(m)&&!/pro/.test(m))])].slice(0,4);let err;
- for(const m of ms){try{const j=await call(`models/${m}:generateContent`,{method:'POST',body:JSON.stringify({contents:[{parts:[{text:lang=='lt'?'Say in clear, natural Lithuanian, calmly: '+text:text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}})}),p=j.candidates?.[0]?.content?.parts?.find(x=>x.inlineData||x.inline_data),d=p&&(p.inlineData||p.inline_data);if(d)return pcm2wav(d.data,+((/rate=(\d+)/.exec(d.mimeType||d.mime_type||'')||[])[1])||24000)}catch(x){err=x}}
+ for(const m of ms){try{const j=await call(`models/${m}:generateContent`,{method:'POST',body:JSON.stringify({contents:[{parts:[{text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}})}),p=j.candidates?.[0]?.content?.parts?.find(x=>x.inlineData||x.inline_data),d=p&&(p.inlineData||p.inline_data);if(d)return pcm2wav(d.data,+((/rate=(\d+)/.exec(d.mimeType||d.mime_type||'')||[])[1])||24000)}catch(x){err=x}}
  throw err||new Error('No audio returned')})();GP.set(key,p);p.catch(()=>GP.delete(key));if(GP.size>80)GP.delete(GP.keys().next().value);return p}
 async function gemSay(text,voice,slow,done,lang='lt'){const t=ST;try{const url=await gemUrl(text,voice,lang);if(t!==ST)return;['vw','vw2','vw3'].forEach(i=>$(i).classList.add('hide'));const a=new Audio(url);a.playbackRate=slow?.8:1;a.onended=()=>done&&done();au=a;await a.play()}catch(e){if(t!==ST)return;gSay(text,slow,done,lang);warn(`<b>Gemini voice unavailable</b> (${esc(e.message)}). Used the Google voice instead.`)}}
 /* Google Translate's Lithuanian voice (needs internet) */
@@ -3621,7 +3621,198 @@ const EWV=`1|v|knit|to make a scarf or sweater by looping yarn with needles|Gran
 2|n|champion|the winner of a contest|The *champion* held up the golden cup.
 3|a|nervous|a little afraid or worried|I felt *nervous* before the show.
 3|v|hesitate|to wait before doing something because you are not sure|Do not *hesitate* to ask for help.
-3|v|recognize|to know someone or something because you have seen it before|I *recognize* that song.`.split('\n').map(l=>{const[a,b,w,d,s]=l.split('|');return{lv:+a,pos:b,w,d,s}});
+3|v|recognize|to know someone or something because you have seen it before|I *recognize* that song.
+1|n|puppy|a baby dog|The *puppy* chewed my slipper.
+1|n|kitten|a baby cat|The *kitten* drank milk from a saucer.
+1|n|bunny|a young rabbit|A little *bunny* hopped across the grass.
+1|n|nest|a home that a bird builds|The bird sat in its *nest*.
+1|n|beach|sandy land beside the sea|We built a sandcastle on the *beach*.
+1|n|river|a long stream of water that flows to the sea|The *river* flows past our village.
+1|n|bridge|something built to cross over water|We walked across the *bridge*.
+1|n|castle|a big old building with thick walls|The king lived in a *castle*.
+1|n|pond|a small pool of water|Ducks swam on the *pond*.
+1|n|rainbow|an arch of colours in the sky|A *rainbow* appeared after the rain.
+1|n|cloud|a white or grey shape in the sky|A fluffy *cloud* floated by.
+1|n|breeze|a gentle, light wind|A cool *breeze* blew through the window.
+1|n|pillow|a soft thing for your head in bed|I hugged my *pillow* and fell asleep.
+1|n|blanket|a warm cover for a bed|Mum put a *blanket* over me.
+1|n|basket|a container made of woven strips|She put the apples in a *basket*.
+1|n|bucket|a round container with a handle|Fill the *bucket* with sand.
+1|n|ladder|steps you climb up to reach high places|He climbed the *ladder* to the roof.
+1|n|key|a small metal thing that opens a lock|I lost the *key* to the door.
+1|n|coin|a small round piece of metal money|I found a shiny *coin* on the road.
+1|n|parcel|something wrapped up to be sent or given|A *parcel* came in the post.
+1|n|picnic|a meal eaten outdoors|We had a *picnic* in the park.
+1|n|candle|a stick of wax that burns to give light|She lit a *candle* on the cake.
+1|n|giant|a very, very big person in stories|The *giant* took huge steps.
+1|n|dragon|a big fire-breathing creature in stories|The *dragon* guarded the cave.
+1|n|clown|a funny person in the circus|The *clown* made everyone laugh.
+1|n|pirate|a sea robber in stories|The *pirate* had a wooden leg.
+1|a|cozy|warm, comfortable and safe|The cabin was *cozy* by the fire.
+1|a|shiny|bright, because light bounces off it|She wore *shiny* shoes.
+1|a|fluffy|soft and light like wool|The *fluffy* kitten played with a ball.
+1|a|fresh|new, clean or just made|I like *fresh* bread.
+1|a|strong|having a lot of power|The *strong* man lifted the rock.
+1|a|weak|not strong|The sick bird was too *weak* to fly.
+1|a|quick|taking very little time|Take a *quick* look at this picture.
+1|a|slow|not fast|The snail is very *slow*.
+1|a|lonely|sad because you are alone|The puppy felt *lonely* at night.
+1|a|proud|very pleased with what you or others did|I am *proud* of my little sister.
+1|a|careful|thinking about what you do so nothing goes wrong|Be *careful* with the hot soup.
+1|a|silly|funny in a foolish way|The clown wore a *silly* hat.
+1|a|lazy|not wanting to work or move|The *lazy* cat slept all day.
+1|a|messy|not tidy|My room is *messy* today.
+1|a|rich|having a lot of money|The *rich* king had a golden crown.
+1|a|wild|living in nature, not tamed|A *wild* fox lives in the woods.
+1|v|wave|to move your hand to say hello or goodbye|I will *wave* to my friend.
+1|v|pull|to move something towards you|Please *pull* the door open.
+1|v|push|to move something away from you|It is easy to *push* the empty cart.
+1|v|catch|to take hold of something that is moving|Can you *catch* the ball?
+1|v|throw|to send something through the air with your hand|Please *throw* the ball to me.
+1|v|climb|to go up using your hands and feet|Monkeys *climb* trees very fast.
+1|v|hug|to hold someone close with your arms|I *hug* my grandma when she visits.
+1|v|giggle|to laugh in a silly, quiet way|The babies *giggle* at the funny face.
+1|v|sneeze|to blow air out of your nose suddenly|Pepper makes me *sneeze*.
+1|v|dig|to make a hole in the ground|Dogs love to *dig* in the garden.
+1|v|splash|to hit water so it flies about|The children *splash* in the puddles.
+1|v|tiptoe|to walk quietly on your toes|I *tiptoe* so I do not wake the baby.
+1|v|snore|to make a noisy sound while sleeping|Grandpa likes to *snore* in his chair.
+1|v|bake|to cook in an oven|We will *bake* a cake today.
+1|v|stir|to mix with a spoon|*Stir* the soup so it does not burn.
+1|v|bounce|to spring back after hitting something|The ball will *bounce* on the floor.
+1|v|travel|to go from one place to another|We *travel* to the sea every summer.
+1|v|sparkle|to shine with tiny flashes of light|Stars *sparkle* in the night sky.
+1|v|shiver|to shake because you are cold|I *shiver* when the wind is icy.
+1|v|yawn|to open your mouth wide when you are tired|I *yawn* at bedtime.
+1|v|stretch|to make your body or something longer|I *stretch* my arms when I wake up.
+1|v|polish|to rub something to make it shine|Dad will *polish* his shoes.
+1|v|collect|to bring things together to keep|I *collect* shells from the beach.
+1|v|count|to say numbers in order|Let us *count* to ten.
+1|v|wish|to hope for something|I *wish* for a puppy.
+1|v|promise|to say you will really do something|I *promise* to be home by six.
+2|n|canyon|a deep valley with steep sides|The river cut a deep *canyon*.
+2|n|desert|a very dry place with little rain|Camels walk across the hot *desert*.
+2|n|glacier|a huge, slow river of ice|The *glacier* melts a little every summer.
+2|n|volcano|a mountain that can send out hot rock|Smoke rose from the *volcano*.
+2|n|lighthouse|a tall tower with a light to guide ships|The *lighthouse* shone over the sea.
+2|n|harbor|a safe place where ships stay|The boats rested in the *harbor*.
+2|n|meadow|a field of grass and wild flowers|Bees buzzed over the *meadow*.
+2|n|orchard|a garden full of fruit trees|We picked pears in the *orchard*.
+2|n|market|a place where people buy and sell things|Mum buys fresh fish at the *market*.
+2|n|festival|a special time of celebration|The town has a music *festival* every summer.
+2|n|parade|a line of people walking to celebrate|We watched the *parade* go down the street.
+2|n|costume|clothes you wear to look like someone else|She wore a bear *costume* to the party.
+2|n|instrument|a thing used to play music|The violin is a beautiful *instrument*.
+2|n|orchestra|a large group of people playing music together|The *orchestra* played at the theatre.
+2|n|audience|the people who watch or listen to a show|The *audience* clapped loudly.
+2|n|scientist|a person who studies how things work|The *scientist* looked through a microscope.
+2|n|explorer|a person who travels to find new places|The *explorer* crossed the icy land.
+2|n|inventor|a person who makes something new|The *inventor* built a flying machine.
+2|n|captain|the leader of a ship or a team|The *captain* steered the ship.
+2|n|hero|a person who does something very brave|The firefighter was a *hero*.
+2|n|neighborhood|the area around where you live|Our *neighborhood* has a lovely park.
+2|n|library|a place where you can borrow books|I returned my books to the *library*.
+2|n|souvenir|something you keep to remember a trip|I bought a small *souvenir* in Paris.
+2|n|backpack|a bag you carry on your back|My *backpack* is full of books.
+2|n|umbrella|a cover you hold over you in the rain|Take an *umbrella* because it may rain.
+2|n|compass|a tool that shows direction|The *compass* needle points north.
+2|n|lantern|a lamp you can carry|They carried a *lantern* through the dark woods.
+2|n|puzzle|a game where you fit pieces together|We finished the *puzzle* in one hour.
+2|n|recipe|instructions for cooking a dish|Grandma wrote down her cake *recipe*.
+2|n|vegetable|a plant that we eat, like a carrot|Eat a *vegetable* with every meal.
+2|n|insect|a small animal with six legs|An *insect* landed on my hand.
+2|n|reptile|a cold-blooded animal with scaly skin|A snake is a *reptile*.
+2|a|colorful|having many bright colours|The parrot has *colorful* feathers.
+2|a|cheerful|happy and full of good spirits|The *cheerful* girl sang all day.
+2|a|clever|quick at learning and thinking|The *clever* fox found a way out.
+2|a|selfish|caring only about yourself|It is *selfish* to keep all the sweets.
+2|a|patient|able to wait calmly|Be *patient* while the cake bakes.
+2|a|honest|telling the truth|An *honest* boy returned the lost wallet.
+2|a|cruel|very unkind and causing pain|It is *cruel* to hurt animals.
+2|a|nearby|not far away|There is a shop *nearby*.
+2|a|narrow|small from one side to the other|We walked along a *narrow* path.
+2|a|steep|rising or falling sharply|The hill was too *steep* to cycle up.
+2|a|silent|making no sound at all|The forest was *silent* at night.
+2|a|crowded|full of people|The bus was *crowded* this morning.
+2|a|spotless|perfectly clean|She left the kitchen *spotless*.
+2|a|stormy|with strong wind, rain or thunder|It was a dark and *stormy* night.
+2|a|ripe|ready to eat, about fruit|The *ripe* banana was sweet.
+2|a|rare|not found very often|A snow leopard is a *rare* animal.
+2|a|wealthy|having a lot of money or riches|The *wealthy* merchant owned many ships.
+2|v|decorate|to make something look nice with extra things|We *decorate* the tree with lights.
+2|v|repair|to fix something that is broken|Dad will *repair* my bike.
+2|v|measure|to find the size or amount of something|*Measure* the table with a ruler.
+2|v|spill|to let liquid fall out by accident|Try not to *spill* your milk.
+2|v|tremble|to shake because you are scared or cold|The puppy began to *tremble* in the storm.
+2|v|complain|to say that you are not happy about something|Do not *complain* about the soup.
+2|v|whistle|to make a high sound by blowing through your lips|He can *whistle* a tune.
+2|v|announce|to tell something to everyone|The teacher will *announce* the winner.
+2|v|escape|to get away from a place|The rabbit managed to *escape* from the cage.
+2|v|chase|to run after something to catch it|The dog likes to *chase* the ball.
+2|v|tidy|to make a place neat|Please *tidy* your room.
+2|v|prepare|to get ready or make ready|We *prepare* dinner together.
+2|v|celebrate|to do something special for a happy day|We *celebrate* my birthday with cake.
+2|v|improve|to get better or make something better|Reading every day will *improve* your spelling.
+2|v|replace|to put something new in the place of something old|I need to *replace* the broken light.
+2|v|squeeze|to press something tightly|*Squeeze* the lemon to get the juice.
+2|v|crumble|to break into small pieces|The old wall began to *crumble*.
+2|v|shelter|to keep safe from weather or danger|The trees *shelter* us from the rain.
+2|v|surprise|to cause someone to feel sudden wonder|I want to *surprise* Mum with flowers.
+2|v|swallow|to move food from your mouth to your stomach|Chew well before you *swallow*.
+2|v|glide|to move smoothly without effort|The swan will *glide* across the lake.
+2|v|prefer|to like one thing better than another|I *prefer* tea to coffee.
+2|v|rush|to hurry|Do not *rush* when you cross the road.
+2|v|worry|to feel that something bad may happen|Please do not *worry* about me.
+2|v|search|to look carefully to find something|We *search* for shells on the beach.
+2|v|disappear|to go out of sight|The magician made the coin *disappear*.
+2|v|believe|to think something is true|I *believe* you.
+3|n|environment|the world of nature around us|We should protect the *environment*.
+3|n|temperature|how hot or cold something is|The *temperature* dropped at night.
+3|n|energy|the power to do work or to move|The sun gives us *energy*.
+3|n|invention|something new that someone makes for the first time|The telephone was a great *invention*.
+3|n|experiment|a test to find out something|We did an *experiment* with magnets.
+3|n|curiosity|a strong wish to know about things|Her *curiosity* made her ask many questions.
+3|n|courage|the strength to face something scary|It takes *courage* to try something new.
+3|n|honesty|telling the truth|*Honesty* is important in friendship.
+3|n|friendship|the bond between friends|Their *friendship* lasted many years.
+3|n|celebration|a happy event for a special reason|The *celebration* went on all night.
+3|n|competition|a contest where people try to win|She won first prize in the *competition*.
+3|n|difference|the way in which things are not the same|Can you see the *difference* between the two pictures?
+3|n|information|facts that tell you about something|I looked up *information* about whales.
+3|n|imagination|the ability to make pictures in your mind|He has a wonderful *imagination*.
+3|n|disaster|a terrible event that causes great harm|The flood was a *disaster* for the town.
+3|n|tradition|a custom passed down over many years|Lighting candles is a family *tradition*.
+3|n|opinion|what you think about something|In my *opinion*, summer is the best season.
+3|n|passenger|a person who travels in a vehicle but does not drive|Each *passenger* needs a ticket.
+3|n|survivor|a person who lives through a danger|The *survivor* was found on the island.
+3|n|volunteer|a person who works without being paid|A *volunteer* helped at the animal shelter.
+3|n|memory|something you remember from the past|I have a happy *memory* of that trip.
+3|a|ridiculous|very silly and hard to believe|He wore a *ridiculous* hat.
+3|a|furious|extremely angry|She was *furious* when the glass broke.
+3|a|anxious|worried and a little afraid|I felt *anxious* before the test.
+3|a|enthusiastic|very excited and interested|The *enthusiastic* fans cheered loudly.
+3|a|reliable|able to be trusted|My friend is *reliable* and always on time.
+3|a|spacious|having a lot of room|The *spacious* hall held a hundred people.
+3|a|cautious|careful to avoid danger|Be *cautious* when you cross the icy road.
+3|a|fascinating|so interesting that you cannot look away|The film about space was *fascinating*.
+3|a|miserable|very unhappy|He felt *miserable* in the cold rain.
+3|a|immediate|happening right away|The doctor gave *immediate* help.
+3|a|dazzling|so bright that it is hard to look at|The *dazzling* sun hurt my eyes.
+3|a|ferocious|fierce and dangerous|A *ferocious* lion roared at the crowd.
+3|v|astonish|to surprise very much|The magician will *astonish* the crowd.
+3|v|persuade|to get someone to agree by giving reasons|I will *persuade* Dad to let us camp.
+3|v|struggle|to try very hard against difficulty|They *struggle* to carry the heavy box.
+3|v|encourage|to give someone hope and courage|The coach will *encourage* the team.
+3|v|prevent|to stop something from happening|Washing your hands can *prevent* illness.
+3|v|collapse|to fall down suddenly|The old bridge may *collapse*.
+3|v|inspect|to look at something very carefully|The teacher will *inspect* our work.
+3|v|transform|to change completely|A caterpillar will *transform* into a butterfly.
+3|v|investigate|to try to find out the facts|Detectives *investigate* the mystery.
+3|v|demonstrate|to show how something works|The chef will *demonstrate* how to bake bread.
+3|v|abandon|to leave something behind for good|Do not *abandon* your pet.
+3|v|consider|to think carefully about something|Please *consider* my idea.
+3|v|inhabit|to live in a place|Penguins *inhabit* cold lands.
+3|v|conserve|to save and protect from waste|We should *conserve* water.`.split('\n').map(l=>{const[a,b,w,d,s]=l.split('|');return{lv:+a,pos:b,w,d,s}});
 const EWY=`1|big|large,huge|small,tiny|size
 1|small|little,tiny|big,huge|size
 1|fast|quick,speedy|slow,late|speed
@@ -4095,7 +4286,82 @@ const SPW=`1|cat|The cat sat on the mat.
 3|because|I smile because I am happy.
 3|together|We play together.
 3|beautiful|What a beautiful flower!
-3|brother|My brother is eight years old.`.split('\n').map(l=>{const[a,w,s]=l.split('|');return{lv:+a,w,s}});
+3|brother|My brother is eight years old.
+1|bat|The bat flies at night.
+1|bag|My bag is heavy.
+1|bee|A bee sits on the flower.
+1|bird|The bird sings a song.
+1|boat|The boat floats on the lake.
+1|bear|The bear sleeps all winter.
+1|bell|Ring the bell at noon.
+1|coat|Put on your coat.
+1|corn|We grow corn on the farm.
+1|egg|I ate an egg for breakfast.
+1|farm|The cow lives on a farm.
+1|goat|The goat eats grass.
+1|gift|I got a gift for my birthday.
+1|hill|We ran up the hill.
+1|kite|The kite flies high.
+1|lamp|Turn on the lamp.
+1|leaf|A leaf fell from the tree.
+1|lion|The lion is the king of animals.
+1|nest|The bird is in the nest.
+1|rain|The rain is falling.
+1|ring|She has a gold ring.
+1|rope|Pull the rope.
+1|sand|The sand is warm.
+1|ship|The ship sails the sea.
+1|snow|The snow is white.
+1|sock|I lost a sock.
+1|soup|The soup is hot.
+1|toy|I play with my toy.
+1|van|A van drives by.
+1|wind|The wind is cold.
+2|banana|A monkey eats a banana.
+2|basket|Put the apples in a basket.
+2|bridge|We cross the bridge.
+2|candle|Light the candle.
+2|carrot|A rabbit eats a carrot.
+2|castle|The king lives in a castle.
+2|cheese|I like cheese on bread.
+2|cloud|A cloud is in the sky.
+2|dragon|The dragon breathes fire.
+2|flower|The flower smells sweet.
+2|forest|A fox lives in the forest.
+2|grass|The grass is wet.
+2|island|We swim near the island.
+2|jacket|Wear your jacket.
+2|market|We buy fruit at the market.
+2|monkey|The monkey climbs the tree.
+2|mountain|We climbed the mountain.
+2|pillow|My pillow is soft.
+2|pocket|The coin is in my pocket.
+2|rabbit|The rabbit hops fast.
+2|river|The river is long.
+2|rocket|The rocket flies to space.
+2|sheep|The sheep gives wool.
+2|spider|A spider spins a web.
+2|sweet|The candy is sweet.
+2|tiger|The tiger has stripes.
+2|turtle|The turtle walks slowly.
+2|winter|It is cold in winter.
+3|adventure|We went on an adventure.
+3|breakfast|I eat breakfast at seven.
+3|chocolate|I love hot chocolate.
+3|dinosaur|The dinosaur lived long ago.
+3|giraffe|The giraffe has a long neck.
+3|hospital|The doctor works in a hospital.
+3|journey|The journey was long.
+3|playground|We play in the playground.
+3|pumpkin|A pumpkin grows on a vine.
+3|sandwich|I ate a cheese sandwich.
+3|saturday|We visit Grandma on Saturday.
+3|surprise|The party was a surprise.
+3|swimming|I like swimming in summer.
+3|treasure|Pirates hide treasure.
+3|vegetables|Eat your vegetables.
+3|weekend|We rest at the weekend.
+3|dictionary|Look it up in the dictionary.`.split('\n').map(l=>{const[a,w,s]=l.split('|');return{lv:+a,w,s}});
 const SPL=`1|katė|Katė guli ant sofos.
 1|šuo|Šuo loja kieme.
 1|saulė|Šiandien šviečia saulė.
@@ -4154,7 +4420,80 @@ const SPL=`1|katė|Katė guli ant sofos.
 3|krepšinis|Krepšinis yra smagus žaidimas.
 3|pamoka|Pamoka prasideda aštuntą valandą.
 3|atostogos|Atostogos prasideda vasarą.
-3|voras|Voras audžia tinklą.`.split('\n').map(l=>{const[a,w,s]=l.split('|');return{lv:+a,w,s}});
+3|voras|Voras audžia tinklą.
+1|batas|Batas stovi prie durų.
+1|bitė|Bitė skrenda prie gėlės.
+1|dantis|Dantis yra baltas.
+1|dangus|Dangus yra mėlynas.
+1|dėžė|Žaislas guli dėžėje.
+1|dovana|Gimtadienį gavau dovaną.
+1|eglė|Miške auga eglė.
+1|katinas|Katinas gaudo pelę.
+1|kepurė|Žiemą nešioju kepurę.
+1|kojinė|Pamečiau vieną kojinę.
+1|kriaušė|Kriaušė yra saldi.
+1|lova|Aš miegu savo lovoje.
+1|lašiša|Lašiša plaukia upe.
+1|mėnuo|Naktį šviečia mėnuo.
+1|morka|Kiškis valgo morką.
+1|pelė|Pelė slepiasi skylėje.
+1|pyragas|Mama iškepė pyragą.
+1|rytas|Rytas yra šviesus.
+1|sūris|Sūris yra geltonas.
+1|upė|Upė teka į jūrą.
+1|vėjas|Lauke pučia vėjas.
+1|vilkas|Vilkas gyvena miške.
+1|žąsis|Žąsis plaukia tvenkinyje.
+1|žemė|Žemė yra apvali.
+1|ausis|Ausis girdi garsus.
+1|akis|Akis mato spalvas.
+1|burna|Burna turi dantis.
+1|koja|Koja eina į priekį.
+1|nosis|Nosis užuodžia gėlę.
+2|bičiulis|Bičiulis atėjo į svečius.
+2|dviratis|Dviratis stovi garaže.
+2|kaimas|Močiutė gyvena kaime.
+2|kelionė|Kelionė buvo ilga.
+2|kiemas|Vaikai žaidžia kieme.
+2|kopūstas|Kopūstas auga darže.
+2|laikrodis|Laikrodis rodo laiką.
+2|miškas|Miškas yra žalias.
+2|pelėda|Pelėda ūkia naktį.
+2|pieva|Pievoje žydi gėlės.
+2|pavasaris|Pavasaris yra gražus.
+2|ruduo|Rudenį krenta lapai.
+2|saldainis|Saldainis yra saldus.
+2|sūpynės|Vaikai supasi sūpynėse.
+2|sviestas|Sviestas tirpsta ant duonos.
+2|šaltinis|Šaltinis yra tyras.
+2|tiltas|Tiltas kerta upę.
+2|turgus|Turguje perkame vaisių.
+2|vabalas|Vabalas ropoja lapu.
+2|vėžlys|Vėžlys eina lėtai.
+2|žirafa|Žirafa turi ilgą kaklą.
+2|žvejys|Žvejys žvejoja upėje.
+2|žibutė|Pavasarį pražysta žibutė.
+2|beždžionė|Beždžionė laipioja medžiu.
+2|bulvė|Bulvė auga žemėje.
+2|burbulas|Burbulas sprogo ore.
+3|aitvaras|Aitvaras skrenda aukštai.
+3|dramblys|Dramblys yra labai didelis.
+3|gyvūnas|Gyvūnas gyvena miške.
+3|kalendorius|Kalendorius kabo ant sienos.
+3|knygynas|Knygyne yra daug knygų.
+3|laiškas|Gavau laišką iš draugo.
+3|mokinys|Mokinys skaito knygą.
+3|piešinys|Piešinys kabo ant sienos.
+3|sąžiningas|Sąžiningas vaikas sako tiesą.
+3|spalvos|Vaivorykštė turi septynias spalvas.
+3|stebuklas|Kalėdos yra stebuklų metas.
+3|tvenkinys|Tvenkinyje plaukia žuvys.
+3|vėliava|Vėliava plazda vėjyje.
+3|žvirblis|Žvirblis čiulba ant stogo.
+3|saulėgrąža|Saulėgrąža visada žiūri į saulę.
+3|šviesoforas|Šviesoforas rodo raudoną šviesą.
+3|ledynas|Ledynas yra labai senas.
+3|pasaka|Mama skaito pasaką.`.split('\n').map(l=>{const[a,w,s]=l.split('|');return{lv:+a,w,s}});
 const spLT=()=>EW.lg=='lt';
 const SPT={en:{hear:'🔊 Hear the word',slow:'🐢 Slowly',sen:'💬 In a sentence',chk:'Check ✓',next:'Next ➜',fin:'Finish ✓',ph:'type the word',type:'⌨️ Type it',wr:'✍️ Write it by hand',insT:'Listen, then type the word.',insW:'Listen, then write the word with your finger or a pen.',done:"✅ I'm done writing",clear:'🧽 Clear',yes:'👍 Yes, the same',no:'🔁 Not quite',ai:'🤖 Check my writing',here:'Here is the word:',same:'Is your writing the same? Letter by letter?',gu:'A grown-up can check with you.'},
  lt:{hear:'🔊 Klausyti',slow:'🐢 Lėtai',sen:'💬 Sakinyje',chk:'Tikrinti ✓',next:'Toliau ➜',fin:'Baigti ✓',ph:'įrašyk žodį',type:'⌨️ Rašyti klaviatūra',wr:'✍️ Rašyti ranka',insT:'Išgirsk žodį ir jį įrašyk.',insW:'Išgirsk žodį ir užrašyk jį pirštu arba rašikliu.',done:'✅ Baigiau rašyti',clear:'🧽 Ištrinti',yes:'👍 Taip, vienodai',no:'🔁 Dar ne visai',ai:'🤖 Patikrink mano raštą',here:'Štai žodis:',same:'Ar parašei lygiai taip pat, raidė po raidės?',gu:'Suaugęs gali patikrinti kartu.'}};
@@ -4173,7 +4512,9 @@ function spEdit(lg){const st=ewSt(),my=spMine(lg),L=lg=='lt';$('ew').innerHTML=`
 function spSave(lg){const seen=new Set(),out=[],re=lg=='lt'?/[^a-ząčęėįšųūž' -]/g:/[^a-z' -]/g;($('spwt').value||'').split('\n').forEach(l=>{const[a,...r]=l.split('|');const w=(a||'').trim().toLowerCase().replace(re,'').replace(/\s+/g,' ').trim(),s=r.join('|').trim();if(w&&w.length<=24&&!seen.has(w)){seen.add(w);out.push({w,s})}});S[spKey(lg)]=out.slice(0,200);ewSt()[spOnlyK(lg)]=!!$('spon').checked&&out.length>0;save();ewHub()}
 function spStart(lg){lg=lg||'en';const L=ewSt().lv,m=spMode(),my=spMine(lg).map(x=>({...x,lv:L,mine:1})),only=ewSt()[spOnlyK(lg)]&&my.length;let pool;
  if(only)pool=ewPick(my,6,x=>'p:'+x.w,L);else{const a=ewPick(my,Math.min(3,my.length),x=>'p:'+x.w,L),b=ewPick(ewPool(spBank(lg),L).filter(x=>!my.some(y=>y.w==x.w)),6-a.length,x=>'p:'+x.w,L);pool=shuf([...a,...b])}
- EW.k='p';EW.lg=lg;EW.mode=m;EW.it=pool.map(x=>({...x,key:'p:'+x.w,tries:0,done:0,good:0,rev:0,img:'',ai:'',typed:''}));EW.tot=EW.it.length;ewDraw()}
+ EW.k='p';EW.lg=lg;EW.mode=m;EW.it=pool.map(x=>({...x,key:'p:'+x.w,tries:0,done:0,good:0,rev:0,img:'',ai:'',typed:''}));EW.tot=EW.it.length;spPre();ewDraw()}
+function spGem(){const pref=S.voice||'auto';if(pref.startsWith('g:'))return pref.slice(2);if(spLT()&&pref==='auto'&&S.key&&!ltDev())return'Kore';return null}
+function spPre(){const g=spGem();if(!g||!S.key)return;const lg=spLT()?'lt':'en';for(let k=EW.i;k<Math.min(EW.it.length,EW.i+3);k++){try{gemUrl(EW.it[k].w,g,lg).catch(()=>{})}catch(e){}}}
 function spSay(s){const it=EW.it[EW.i];if(!it)return;if(s==2)spV(it.s,0);else spV(it.w,s)}
 function spLetters(w,t){return[...w].map((c,i)=>`<span style="color:${t&&t[i]==c?'#2f9e44':'#d6336c'}">${esc(c)}</span>`).join('')}
 function spIns(c){const e=$('spi');if(!e)return;const a=e.selectionStart==null?e.value.length:e.selectionStart,b=e.selectionEnd==null?a:e.selectionEnd;e.value=e.value.slice(0,a)+c+e.value.slice(b);e.focus();try{e.setSelectionRange(a+1,a+1)}catch(x){}}
@@ -4192,15 +4533,15 @@ function ewDrawP(){const it=EW.it[EW.i],last=EW.i+1>=EW.it.length,wr=EW.mode=='w
  }
  $('ew').innerHTML=ewHead(i[2],wr?T.insW:T.insT)+(EW.it.some(x=>x.done)?'':tg)+hear+body+ewFoot();
  if(!wr&&!it.done)setTimeout(()=>{const e=$('spi');if(e)e.focus()},50);if(wr&&!it.rev)spInit();
- if(!it.said){it.said=1;setTimeout(()=>spV(it.w,0),250)}}
-function spCheck(){const it=EW.it[EW.i],e=$('spi');if(!it||it.done||!e)return;const v=e.value.trim().toLowerCase();if(!v)return;it.typed=v;if(v==it.w){it.done=1;it.good=1;if(!it.tries)EW.ok++;ewKey(it.key,!it.tries);snd.ok();setTimeout(()=>spV(it.w,0),150)}else{it.tries++;EW.mis++;snd.no();if(it.tries>=2){it.done=1;ewKey(it.key,false);setTimeout(()=>spV(it.w,1),200)}}ewDraw()}
+ if(!it.said){it.said=1;spV(it.w,0)}spPre()}
+function spCheck(){const it=EW.it[EW.i],e=$('spi');if(!it||it.done||!e)return;const v=e.value.trim().toLowerCase();if(!v)return;it.typed=v;if(v==it.w){it.done=1;it.good=1;if(!it.tries)EW.ok++;ewKey(it.key,!it.tries);snd.ok()}else{it.tries++;EW.mis++;snd.no();if(it.tries>=2){it.done=1;ewKey(it.key,false);setTimeout(()=>spV(it.w,1),200)}}ewDraw()}
 function spInit(){const c=$('spc');if(!c)return;const g=c.getContext('2d');spBg(g,c);let d=0,lx=0,ly=0;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
  c.onpointerdown=e=>{d=1;c.setPointerCapture(e.pointerId);[lx,ly]=pt(e);g.beginPath();g.arc(lx,ly,3.5,0,7);g.fillStyle='#1d2b4f';g.fill();EW.it[EW.i].ink=1;e.preventDefault()};
  c.onpointermove=e=>{if(!d)return;const[x,y]=pt(e);g.strokeStyle='#1d2b4f';g.lineWidth=7;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(lx,ly);g.lineTo(x,y);g.stroke();lx=x;ly=y;EW.it[EW.i].ink=1;e.preventDefault()};
  c.onpointerup=c.onpointercancel=()=>{d=0}}
 function spBg(g,c){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#cfe3ff';g.lineWidth=2;[70,140,210].forEach(y=>{g.beginPath();g.moveTo(0,y);g.lineTo(c.width,y);g.stroke()});g.strokeStyle='#ffc9c9';g.setLineDash([8,8]);g.beginPath();g.moveTo(0,140);g.lineTo(c.width,140);g.stroke();g.setLineDash([])}
 function spClear(){const c=$('spc');if(!c)return;spBg(c.getContext('2d'),c);EW.it[EW.i].ink=0}
-function spDone(){const it=EW.it[EW.i],c=$('spc');if(!c)return;if(!it.ink){snd.no();return}it.img=c.toDataURL('image/jpeg',.8);it.rev=1;ewDraw();setTimeout(()=>spV(it.w,1),200)}
+function spDone(){const it=EW.it[EW.i],c=$('spc');if(!c)return;if(!it.ink){snd.no();return}it.img=c.toDataURL('image/jpeg',.8);it.rev=1;ewDraw()}
 function spSelf(ok){const it=EW.it[EW.i];if(it.done)return;it.done=1;it.good=ok;if(ok&&!it.tries)EW.ok++;if(!ok)EW.mis++;ewKey(it.key,!!ok);ok?snd.ok():snd.no();ewDraw()}
 async function spAI(){const it=EW.it[EW.i];if(!it||it.done||!it.img)return;const lt=spLT();it.ai='…';ewDraw();try{const t=(await gemImg(`This is a young child's handwriting of one ${lt?'Lithuanian':'English'} word on a lined page. Read the letters exactly as written${lt?', including any Lithuanian accents and dots':''}. Do NOT correct spelling. Reply with only the lowercase word, nothing else. If you cannot read it, reply ?`,it.img.split(',')[1])).trim().toLowerCase().replace(lt?/[^a-ząčęėįšųūž?]/g:/[^a-z?]/g,'');if(t==it.w){it.ai='🤖 '+(lt?'Perskaičiau':'I can read it')+': <b>'+esc(t)+'</b>. '+(lt?'Puiku!':'Perfect!');it.done=1;it.good=1;if(!it.tries)EW.ok++;ewKey(it.key,true);snd.ok()}else{it.ai='🤖 '+(lt?'Perskaičiau':'I read')+': <b>'+esc(t||'?')+'</b>. '+(lt?'Palygink su žodžiu viršuje ir pasirink.':'Compare with the word above, then tap your answer.');it.tries++}}catch(e){it.ai='🤖 '+(lt?'Dabar nepavyko patikrinti. Patikrink pats.':'Could not check right now. Please check it yourself.')}ewDraw()}
 
